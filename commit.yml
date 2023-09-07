@@ -2,28 +2,316 @@
 branches: {
   }
 fileChange:
-  /README.en.md:
-    newFile: !uuid 'cce4657daa4475154ef2c6849595979477efc286'
-    oldFile: !uuid '7294cd1147df1c20b33a63774b50fa84714e709e'
-  /README.md:
-    newFile: !uuid 'bf5296c2431286edbcbea10e1706a3f1cc93b4a0'
-    oldFile: !uuid '2631c1c7bf7d887c420be7560341157ca1472b14'
   /webman:
-    newFile: !uuid 'e93c470fe69e17e98ae53b1c5b5d2da9c6122227'
-    oldFile: !uuid '6fc0361b9c6c6d6a3944bec57c6ad0774d6f2b85'
+    newFile: !uuid '71c08fe1742ae65aa9862cec578847a6aa311eff'
+    oldFile: !uuid 'e93c470fe69e17e98ae53b1c5b5d2da9c6122227'
+  /webman/app:
+    newFile: !uuid 'f5ac7e6d8365ccd75561c54f90fa31a1e94114bd'
+    oldFile: !uuid '59817e51920a4c05348f60476e19d2fa00ffa661'
+  /webman/app/controller:
+    newFile: !uuid 'adcdffa8013491cd3a4994b5142ad7b834ac46d3'
+    oldFile: !uuid '28c7426a8a878a7621e215d0d390322cc2fe3c54'
+  /webman/app/controller/Admin:
+    newFile: !uuid 'e1df765390934fad9602430518f79a92d69bd5f9'
+    oldFile: null
+  /webman/app/controller/Admin/AdminController.php:
+    newFile: !uuid '5eca24d1a3959eb2c800e49e6aab19d3a4d3ea80'
+    oldFile: null
+  /webman/app/controller/Admin/AdminGroupController.php:
+    newFile: !uuid 'e7ef55ccd4c7b705b9ac63a6196e289ba7a902bd'
+    oldFile: null
+  /webman/app/controller/Admin/AdminLogController.php:
+    newFile: !uuid 'b6d01d9e0cd3fb86b6a9f9d1c270e065432028b9'
+    oldFile: null
+  /webman/app/controller/Admin/AdminPermissionController.php:
+    newFile: !uuid 'd6f97d0d35832098882734793ca3f133faeb7456'
+    oldFile: null
+  /webman/app/controller/Admin/BannerCateController.php:
+    newFile: !uuid '65e8d3369a1284e10f2e075fecd17b92e8f1bb5f'
+    oldFile: null
+  /webman/app/controller/Admin/BannerController.php:
+    newFile: !uuid 'ec3810ba8843efa8ea6ee94606749979bc610ca0'
+    oldFile: null
+  /webman/app/controller/Admin/ConfigController.php:
+    newFile: !uuid '8ea0b23b6a1da25a6b68e504caced64fa6bd3603'
+    oldFile: null
+  /webman/app/controller/Admin/DownloadCateController.php:
+    newFile: !uuid 'c8236c107d8c99cea63312bddefb9c40b71c5241'
+    oldFile: null
+  /webman/app/controller/Admin/DownloadController.php:
+    newFile: !uuid '4ef026d559d6a3d1d99e36ff0c6d2befcc48e158'
+    oldFile: null
+  /webman/app/controller/Admin/FeedbackController.php:
+    newFile: !uuid '0bc7abe096ab5cb06407186ab9e371133e91e100'
+    oldFile: null
+  /webman/app/controller/Admin/FileController.php:
+    newFile: !uuid 'bc85a25f5aca533b37505bbc157ceab664e38724'
+    oldFile: null
+  /webman/app/controller/Admin/FriendLinkController.php:
+    newFile: !uuid '7fccef068b0cf707b7ca9ff851bf41bc9c21c5ff'
+    oldFile: null
+  /webman/app/controller/Admin/IndexController.php:
+    newFile: !uuid '2352f3f35a9ef0f8228c2ad52e8588d8a15a76d4'
+    oldFile: null
+  /webman/app/controller/Admin/JobOffersController.php:
+    newFile: !uuid 'ff8a670ef12a63e06374c10cfa95aed65e9efb4e'
+    oldFile: null
+  /webman/app/controller/Admin/LangController.php:
+    newFile: !uuid 'aa4a7ef4ae740dace3ae3924ffa302ad1b7f67ce'
+    oldFile: null
+  /webman/app/controller/Admin/MessageController.php:
+    newFile: !uuid 'f992f96504ec3abc5fa4f4056d6c571303975110'
+    oldFile: null
+  /webman/app/controller/Admin/NewsCateController.php:
+    newFile: !uuid 'fa128c0da5548a859edf0f89719829eb5fe15ebf'
+    oldFile: null
+  /webman/app/controller/Admin/NewsController.php:
+    newFile: !uuid 'ebd5721bf5ecfdc40e1f5f8d0da7b7f50f1e5514'
+    oldFile: null
+  /webman/app/controller/Admin/PlatformController.php:
+    newFile: !uuid '6152bdf5625bb4e1292b0906e342cf0b9afa912e'
+    oldFile: null
+  /webman/app/controller/Admin/ProductCateController.php:
+    newFile: !uuid '61afb82e269337a7f6c1090b049b30219d9481d0'
+    oldFile: null
+  /webman/app/controller/Admin/ProductController.php:
+    newFile: !uuid 'eb4fa0c942e0e6ebb63f76d63fb398d17809f0d0'
+    oldFile: null
+  /webman/app/controller/Admin/RequestLogController.php:
+    newFile: !uuid 'efca5d5c2b741d62033f7977221b325b4abf0253'
+    oldFile: null
+  /webman/app/controller/Admin/SeoController.php:
+    newFile: !uuid '7dc10322c4e5e5d73b5f4ea7f9dc11c369337728'
+    oldFile: null
+  /webman/app/controller/Admin/VideoCateController.php:
+    newFile: !uuid '8cb81e9130e73a7d8bf8a42b01bb6557fb5e4410'
+    oldFile: null
+  /webman/app/controller/Admin/VideoController.php:
+    newFile: !uuid '2fa8f9080f1b46be346541cc11a0b2556c5812ff'
+    oldFile: null
+  /webman/app/controller/IndexController.php:
+    newFile: null
+    oldFile: !uuid '435a18299b0593e09f5fb9ad8293830ee406b1f8'
+  /webman/app/controller/Open:
+    newFile: !uuid '45dbd19cb1afd8b1db7d02d5f13af74327e2bb1b'
+    oldFile: null
+  /webman/app/controller/Open/IndexController.php:
+    newFile: !uuid 'd55c20791f1458ff8baec4a585ae868cf2dfab92'
+    oldFile: null
+  /webman/app/controller/Web:
+    newFile: !uuid 'f77a17371b5426c4bb7bbf8d9e387bfc3eb12a6e'
+    oldFile: null
+  /webman/app/controller/Web/IndexController.php:
+    newFile: !uuid '3f0df240ae616dcd5657778e6977150d8d0fe8c9'
+    oldFile: null
+  /webman/app/controller/Web/TestController.php:
+    newFile: !uuid '2c9d57a1ab6befce95a531969d07dd5d5548c69d'
+    oldFile: null
+  /webman/app/functions.php:
+    newFile: !uuid '083233b5d1aa41a98a965abb20d3a93c6d6158cb'
+    oldFile: !uuid '5c9c58dacdc270a775130325a08f15af713e1ba9'
+  /webman/app/middleware:
+    newFile: !uuid 'a8d0dc95810b09af74f148ac316d56904f575a12'
+    oldFile: !uuid '065f30d65f886650e71166de166122309bc9539f'
+  /webman/app/middleware/CrossDomain.php:
+    newFile: !uuid 'f64907fb4e77722fb37557e79d6e65ca763c72d9'
+    oldFile: null
+  /webman/app/model:
+    newFile: !uuid '8210ff006fd6b3aa69e1eb830e34f5480a62c856'
+    oldFile: !uuid '1ac1a7ad9a1e2fe634e98e7af645098e9ebd5fa6'
+  /webman/app/model/Admin.php:
+    newFile: !uuid '3e96d727a6d52fb48e57d0b52bb569b5a28ed76d'
+    oldFile: null
+  /webman/app/model/AdminGroup.php:
+    newFile: !uuid '6dce52b31e8f2b57096aaec68445fe83190ee0fb'
+    oldFile: null
+  /webman/app/model/AdminLog.php:
+    newFile: !uuid 'd5b1b2c1f40fe2a63bac1b2b8ab0c1a19db2bf23'
+    oldFile: null
+  /webman/app/model/AdminPermission.php:
+    newFile: !uuid '9160ec0db0c7477ae5edf92bf569d155714940b9'
+    oldFile: null
+  /webman/app/model/Banner.php:
+    newFile: !uuid '0ee6b2192e6d52f7541f9ed75cf83c8e3fcc5112'
+    oldFile: null
+  /webman/app/model/BannerCate.php:
+    newFile: !uuid 'a40e9b7db56dfc9813e534a5c16df3447404bbef'
+    oldFile: null
+  /webman/app/model/Config.php:
+    newFile: !uuid 'fdffc37dbe919857ee678f0ea98aa380b9695a03'
+    oldFile: null
+  /webman/app/model/Download.php:
+    newFile: !uuid '4e2046b53c73ddf675d2d839605f9e0dc3ee976b'
+    oldFile: null
+  /webman/app/model/DownloadCate.php:
+    newFile: !uuid 'a2b26bc3f3170f64dc207c27d1d76debe7fbf9b8'
+    oldFile: null
+  /webman/app/model/Feedback.php:
+    newFile: !uuid '44536c6572b818e4935b2ef5b13430532fe861e3'
+    oldFile: null
+  /webman/app/model/File.php:
+    newFile: !uuid '1bd7b01584b440dff9dac2a88300798480c0863b'
+    oldFile: null
+  /webman/app/model/FriendLink.php:
+    newFile: !uuid '1ac977d2316443d7391f2bec8943bbbd17a9b36b'
+    oldFile: null
+  /webman/app/model/JobOffers.php:
+    newFile: !uuid '58da4f48a588c6c974588b2b26de24980be21050'
+    oldFile: null
+  /webman/app/model/Lang.php:
+    newFile: !uuid 'bbbae0ce228620b598ed9440d6ae54a52fcfe122'
+    oldFile: null
+  /webman/app/model/Message.php:
+    newFile: !uuid 'a9e6a9e7e5556f917a4772eded52008029a18f99'
+    oldFile: null
+  /webman/app/model/News.php:
+    newFile: !uuid '8c212bf1f0dddd696d3f36ba5d5a430263b65cb8'
+    oldFile: null
+  /webman/app/model/NewsCate.php:
+    newFile: !uuid '41b9ff0b2c090730f2d7eb386e02d093dcb8c6b9'
+    oldFile: null
+  /webman/app/model/Platform.php:
+    newFile: !uuid '20bc3aaf425a2014e6869ae9310024571012ba6b'
+    oldFile: null
+  /webman/app/model/Product.php:
+    newFile: !uuid '6b90e8c1bbb68c79d3df89458296a001bf452bf7'
+    oldFile: null
+  /webman/app/model/ProductCate.php:
+    newFile: !uuid 'ddc2ac1b89e0c89ea78013307ab463aced65a294'
+    oldFile: null
+  /webman/app/model/RequestLog.php:
+    newFile: !uuid '2909557a6e34eb7ab755f131301cb8189bcf2032'
+    oldFile: null
+  /webman/app/model/Seo.php:
+    newFile: !uuid 'f06b6ca797213ca9bab7db81a6cd41e0f31da55e'
+    oldFile: null
+  /webman/app/model/Test.php:
+    newFile: null
+    oldFile: !uuid '92d70e38d6bfda0f0bf28ec52e38f471a753a89e'
+  /webman/app/model/Video.php:
+    newFile: !uuid '3b1913ff6ea52bb33d3337db53426f86db1de461'
+    oldFile: null
+  /webman/app/model/VideoCate.php:
+    newFile: !uuid 'b11090a2b232b220d4aa9cde9e3df65224d2e5be'
+    oldFile: null
+  /webman/app/service:
+    newFile: !uuid 'a959e096ef07523980ee63e38cd6414da8e441ca'
+    oldFile: null
+  /webman/app/service/Admin:
+    newFile: !uuid 'f2cf10a9626ed1ec74962df694c3c44d561b1ceb'
+    oldFile: null
+  /webman/app/service/Admin/AdminGroupService.php:
+    newFile: !uuid 'b6aed04a02fe30987b325e4ad195d7a7a2f6b6fa'
+    oldFile: null
+  /webman/app/service/Admin/AdminLogService.php:
+    newFile: !uuid '7719bb411f97e20b605ba90b5ec6a53e86b01dde'
+    oldFile: null
+  /webman/app/service/Admin/AdminPermissionService.php:
+    newFile: !uuid '512079101dc4e46ebe98e0958afa464c7c5f0f67'
+    oldFile: null
+  /webman/app/service/Admin/AdminService.php:
+    newFile: !uuid '9a8d738a30f678ba02ec03c91362fb9b1ae81243'
+    oldFile: null
+  /webman/app/service/Admin/BannerCateService.php:
+    newFile: !uuid 'a9ca97ae27557d32aaebaf268a05e063f84aad23'
+    oldFile: null
+  /webman/app/service/Admin/BannerService.php:
+    newFile: !uuid 'aaac5fcc394199482f66f15c36b0e13e3de181b5'
+    oldFile: null
+  /webman/app/service/Admin/CommonService.php:
+    newFile: !uuid '0a81c381c3c57a14cb9746b543be6ec923516366'
+    oldFile: null
+  /webman/app/service/Admin/ConfigService.php:
+    newFile: !uuid 'e4e30fe119bfd4cf5c99972591bec08dc0ebbe82'
+    oldFile: null
+  /webman/app/service/Admin/DownloadCateService.php:
+    newFile: !uuid 'a9d97f41c094b1f06a800f7d2d17bd947a4f67d2'
+    oldFile: null
+  /webman/app/service/Admin/DownloadService.php:
+    newFile: !uuid '2fdea3bf5b49a31b721754f3a14fb2d175933fa8'
+    oldFile: null
+  /webman/app/service/Admin/FeedbackService.php:
+    newFile: !uuid 'd36ecb795c5306a023a368f2eeb7624bfde920e3'
+    oldFile: null
+  /webman/app/service/Admin/FileService.php:
+    newFile: !uuid '6c541f78e6958a684e734fa1d02dacfa002bebe1'
+    oldFile: null
+  /webman/app/service/Admin/FriendLinkService.php:
+    newFile: !uuid '563ced37827ec955f7d429327a61a72e5cd786ed'
+    oldFile: null
+  /webman/app/service/Admin/JobOffersService.php:
+    newFile: !uuid 'd48bd43e37887638cc865d5cfbb0d228a71ae45e'
+    oldFile: null
+  /webman/app/service/Admin/LangService.php:
+    newFile: !uuid 'e8a606249ec325f2b25c8c07f8a266c89e1ef790'
+    oldFile: null
+  /webman/app/service/Admin/LoginService.php:
+    newFile: !uuid '5099e1be5f3595c41222835a55fcf22b806166f3'
+    oldFile: null
+  /webman/app/service/Admin/MessageService.php:
+    newFile: !uuid '1b73da615f4f8d4c9fffb42c2622d628b7efd649'
+    oldFile: null
+  /webman/app/service/Admin/NewsCateService.php:
+    newFile: !uuid '83189a4635cf90f8ee1009e687f1cbfb4d5c09c4'
+    oldFile: null
+  /webman/app/service/Admin/NewsService.php:
+    newFile: !uuid 'de93719c7511b25244e7fd81d24eb854cbb5c276'
+    oldFile: null
+  /webman/app/service/Admin/PlatformService.php:
+    newFile: !uuid '93a1d4bc92d5eadc8c8060a4d100d28fe945faa4'
+    oldFile: null
+  /webman/app/service/Admin/ProductCateService.php:
+    newFile: !uuid '38f69d3d025260273b826016221664845fdd511f'
+    oldFile: null
+  /webman/app/service/Admin/ProductService.php:
+    newFile: !uuid '728ce8c38c01f0c0ac31bd0cfefffd3689b6e123'
+    oldFile: null
+  /webman/app/service/Admin/RequestLogService.php:
+    newFile: !uuid 'ca4a04794dfb98b0d3402bd942be1153dfc52c6a'
+    oldFile: null
+  /webman/app/service/Admin/SeoService.php:
+    newFile: !uuid '419d3f3749608a44f8988a064fa77698ca20707f'
+    oldFile: null
+  /webman/app/service/Admin/VideoCateService.php:
+    newFile: !uuid '7bdc14272f8d491c3863475235daa85ebd7d368c'
+    oldFile: null
+  /webman/app/service/Admin/VideoService.php:
+    newFile: !uuid '60840d8497b8e789cecdbb14f53af4055158e740'
+    oldFile: null
+  /webman/app/service/Web:
+    newFile: !uuid 'de4486f074f3a6ea96b0f0426193e16774818f29'
+    oldFile: null
+  /webman/app/service/Web/.gitignore:
+    newFile: !uuid '030785391c214c9d09f5d948dfb6d8f1b6f55247'
+    oldFile: null
+  /webman/app/util:
+    newFile: !uuid '05c5ee3d7329541594ee1d31164bc331d2586105'
+    oldFile: null
+  /webman/app/util/GlobalCode.php:
+    newFile: !uuid '12956dc50070adef16ae985baa05247e1ce99ebe'
+    oldFile: null
+  /webman/app/util/GlobalMsg.php:
+    newFile: !uuid '757f184fd208a79f491ad974cb59dc35fc3a2bf0'
+    oldFile: null
+  /webman/app/util/Http.php:
+    newFile: !uuid 'c0be6a1a600e642707476d94b7e52d67c6581dbc'
+    oldFile: null
+  /webman/app/util/RedisCode.php:
+    newFile: !uuid '71ce9b6a02e3318eff12ec1e63484eec639f0d61'
+    oldFile: null
+  /webman/app/util/ResponseTrait.php:
+    newFile: !uuid 'eb6e8758144eb175366d333fd48fe5476521ff2b'
+    oldFile: null
   /webman/composer.json:
-    newFile: !uuid '021c6c4e331b67a5aa0943ffbcbfd25b34a7ac00'
-    oldFile: !uuid '2bf1db960a56f2fb3847bc58b3b83eed49d49e27'
-  /webman/composer.lock:
-    newFile: !uuid '43b9f6847e479412b4e442929ca64516dbc54aa6'
-    oldFile: !uuid '777ee73b6edac5cdfadac6cf13cc6d19cb062772'
+    newFile: !uuid 'cf6766299a2adb8d96fcc0329d62959e1b243a94'
+    oldFile: !uuid '021c6c4e331b67a5aa0943ffbcbfd25b34a7ac00'
   /webman/config:
-    newFile: !uuid '1f6dcec68544399eb2cbb3eba2442ea437e5ae3c'
-    oldFile: !uuid '0eecfd26bcb36c32e9cd82c88e859aba4f603ab6'
-  /webman/config/database.php:
-    newFile: !uuid '672d07eecb2677d365c71e9a82342e452eac7e53'
-    oldFile: !uuid '7dc463a6ca95328d889c19e8adb3e61d639d09b8'
-gitCommitId: !uuid '1a51e31264ee5d669008ab95afd7574fda7c72ed'
+    newFile: !uuid '186e7c4466c295fb8af08ce6a3b9f545aa4f8e7b'
+    oldFile: !uuid '1f6dcec68544399eb2cbb3eba2442ea437e5ae3c'
+  /webman/config/route.php:
+    newFile: !uuid 'eb0d4cdc058ed59a89ff2b1d593632c13ee2ff53'
+    oldFile: !uuid 'a5064fca9946cc30b8a0e2594a0b4dc0b92d4f73'
+gitCommitId: !uuid '2861a88d3bc974933aa9c282ec2ac80edd2d6f2f'
 renames: {
   }
-revisionId: 4
+revisionId: 5
