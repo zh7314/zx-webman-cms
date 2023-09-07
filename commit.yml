@@ -2,1243 +2,169 @@
 branches: {
   }
 fileChange:
-  /README.en.md:
-    newFile: !uuid '7294cd1147df1c20b33a63774b50fa84714e709e'
-    oldFile: !uuid '477cc352d7686df2f2912fbf0b9998c7648eb2ed'
-  /README.md:
-    newFile: !uuid '2631c1c7bf7d887c420be7560341157ca1472b14'
-    oldFile: !uuid '1914fe37f4d1646759f02703a9cb8786841490fb'
-  /scui:
-    newFile: !uuid 'f7d123b03263684e030cb6450f25106c9246cf18'
-    oldFile: null
-  /scui/.editorconfig:
-    newFile: !uuid 'd0eb685464693dbae7cea6818cb670a81724021d'
-    oldFile: null
-  /scui/.env:
-    newFile: !uuid '72d1f095a65c67b520820e86fcb1044e01d415a2'
-    oldFile: null
-  /scui/.env.development:
-    newFile: !uuid '0c31170847c1e46047030bfcc6c9b0047d53bbd6'
-    oldFile: null
-  /scui/.env.production:
-    newFile: !uuid '31187cc7f4364d5a8bee07ec999b069889c71818'
-    oldFile: null
-  /scui/.gitignore:
-    newFile: !uuid 'aa8904e67494d3ee8e824a11c9dcd87ef487a427'
-    oldFile: null
-  /scui/LICENSE:
-    newFile: !uuid '5e00a41712deea8e5ed4958fb056c8ed85d46506'
-    oldFile: null
-  /scui/README.md:
-    newFile: !uuid '0196fdde5a7146efaee0bf2d59f37af585755502'
-    oldFile: null
-  /scui/babel.config.js:
-    newFile: !uuid 'a673655525792e082074b93c0bd4baaf7d6a3ac0'
-    oldFile: null
-  /scui/jsconfig.json:
-    newFile: !uuid '7d137ee98fea9473ecf52c6bdc557513e0e9cd12'
-    oldFile: null
-  /scui/package-lock.json:
-    newFile: !uuid 'e77a793e244a25aca602c038a6a4a0ab106cdcd6'
-    oldFile: null
-  /scui/package.json:
-    newFile: !uuid '9deecc85e057f1b077ca9359a1d0d52ee986c33f'
-    oldFile: null
-  /scui/public:
-    newFile: !uuid '04d987150e52449ce115afb6da29ed599fdaac13'
-    oldFile: null
-  /scui/public/code:
-    newFile: !uuid 'edeab3cf923a4a4e9775f94a624b0ba664751e90'
-    oldFile: null
-  /scui/public/code/list:
-    newFile: !uuid 'af7183b9b861391d8f8ede6b8f56b400fed13801'
-    oldFile: null
-  /scui/public/code/list/index.vue:
-    newFile: !uuid 'f81fabdc16ee5ad77e22346174b6de1e693395d5'
-    oldFile: null
-  /scui/public/code/list/save.vue:
-    newFile: !uuid 'f8f15c77c8de8cd262796972d299957b85d58497'
-    oldFile: null
-  /scui/public/config.js:
-    newFile: !uuid '4715664c7357dfd35f0a7ffa0f49a1a13e353c21'
-    oldFile: null
-  /scui/public/favicon.ico:
-    newFile: !uuid '23156d86854c1f13310dc40bffdbce46cecebb4c'
-    oldFile: null
-  /scui/public/img:
-    newFile: !uuid 'a29177832b4ccd309d22808aa39fe5bcb8c5e250'
-    oldFile: null
-  /scui/public/img/404.png:
-    newFile: !uuid '47197ec7caf753873d1ce38bd4928b71e86c707e'
-    oldFile: null
-  /scui/public/img/auth_banner.jpg:
-    newFile: !uuid '449b0ad5ab961193d14503c733d55596545332cf'
-    oldFile: null
-  /scui/public/img/avatar.jpg:
-    newFile: !uuid 'b8a3cf3c3b2066a373c20f149be8b9e549a91f5a'
-    oldFile: null
-  /scui/public/img/avatar2.gif:
-    newFile: !uuid '6fade970abb73b7c13f39895ab49807ce985d84c'
-    oldFile: null
-  /scui/public/img/avatar3.gif:
-    newFile: !uuid '495fe43363d1435a47c06d0784f58dca51fa1762'
-    oldFile: null
-  /scui/public/img/loginbg.svg:
-    newFile: !uuid '5f81c5b2a5abcef79c1d22accd81d4e6d0998a9a'
-    oldFile: null
-  /scui/public/img/logo-r.png:
-    newFile: !uuid '9f8fba91bca40d7495a33e0bdf15ab332fa6bac3'
-    oldFile: null
-  /scui/public/img/logo.png:
-    newFile: !uuid '7a2fb283dedb8786d757c30641f28d4fe9a38c97'
-    oldFile: null
-  /scui/public/img/no-widgets.svg:
-    newFile: !uuid '6425e10d92a35443bb7aa723c90441f3e4fa1bc1'
-    oldFile: null
-  /scui/public/img/tasks-example.png:
-    newFile: !uuid '0f135913c6ab7ddb041e9b6f982e8160be481f25'
-    oldFile: null
-  /scui/public/img/ver.svg:
-    newFile: !uuid '2885160c1762238bd79c174b5fd0f3b3160e1af1'
-    oldFile: null
-  /scui/public/index.html:
-    newFile: !uuid '658584a8d90e049328695803b5f1dc485263c44c'
-    oldFile: null
-  /scui/public/tinymce:
-    newFile: !uuid '9eda4012d160a63dccf4041ef01d7d276a9978f0'
-    oldFile: null
-  /scui/public/tinymce/langs:
-    newFile: !uuid '377cee58e5049a0daecc70ff7d48b516418d1f5e'
-    oldFile: null
-  /scui/public/tinymce/langs/zh_CN.js:
-    newFile: !uuid '18a9955dd02ef3a53a82581b2c972e801cabc5ea'
-    oldFile: null
-  /scui/public/tinymce/skins:
-    newFile: !uuid '29b9b3b319e21228bada98d0a7e4bd52420ab176'
-    oldFile: null
-  /scui/public/tinymce/skins/content:
-    newFile: !uuid 'e8ada11de4720a7e8379513f69889e88f558d5cc'
-    oldFile: null
-  /scui/public/tinymce/skins/content/dark:
-    newFile: !uuid '30a45a6d5fa78c75e9a5fe948c76539d934421c1'
-    oldFile: null
-  /scui/public/tinymce/skins/content/dark/content.css:
-    newFile: !uuid 'e098436bb35dceda7ef76a0e84aa70e1e57f967d'
-    oldFile: null
-  /scui/public/tinymce/skins/content/dark/content.min.css:
-    newFile: !uuid 'cb228ff26a6e317ccd111898fa9cc0a4e22af946'
-    oldFile: null
-  /scui/public/tinymce/skins/content/default:
-    newFile: !uuid 'cdbd66a1bb946ffacb0dce941b68239532798e3a'
-    oldFile: null
-  /scui/public/tinymce/skins/content/default/content.css:
-    newFile: !uuid 'defd389ee37b9fac33750d8ece2f8ef89b5e43bf'
-    oldFile: null
-  /scui/public/tinymce/skins/content/default/content.min.css:
-    newFile: !uuid '84c43df62f73ecb8389c2be87c6b6e3cc8ae4c51'
-    oldFile: null
-  /scui/public/tinymce/skins/content/document:
-    newFile: !uuid 'b245d4da05bfa0c6c8d5969b529e2e33f9913f4a'
-    oldFile: null
-  /scui/public/tinymce/skins/content/document/content.css:
-    newFile: !uuid 'fcf24a98e8d22817bcd0b8a3f7eae316def46d02'
-    oldFile: null
-  /scui/public/tinymce/skins/content/document/content.min.css:
-    newFile: !uuid 'f6c4ec3005a577a22b492cac1a7c9a1a96cc122d'
-    oldFile: null
-  /scui/public/tinymce/skins/content/tinymce-5:
-    newFile: !uuid 'cdbd66a1bb946ffacb0dce941b68239532798e3a'
-    oldFile: null
-  /scui/public/tinymce/skins/content/tinymce-5-dark:
-    newFile: !uuid '5e4f12331239fa44acb0b41ea23eb9fb9e9b9975'
-    oldFile: null
-  /scui/public/tinymce/skins/content/tinymce-5-dark/content.css:
-    newFile: !uuid '1a005837b44b2c2904df9823b221e4c1118c38f9'
-    oldFile: null
-  /scui/public/tinymce/skins/content/tinymce-5-dark/content.min.css:
-    newFile: !uuid '1a1e5e8b937ccf7b68605c93d9aa04037da04a90'
-    oldFile: null
-  /scui/public/tinymce/skins/content/tinymce-5/content.css:
-    newFile: !uuid 'defd389ee37b9fac33750d8ece2f8ef89b5e43bf'
-    oldFile: null
-  /scui/public/tinymce/skins/content/tinymce-5/content.min.css:
-    newFile: !uuid '84c43df62f73ecb8389c2be87c6b6e3cc8ae4c51'
-    oldFile: null
-  /scui/public/tinymce/skins/content/writer:
-    newFile: !uuid '432e3a59d1e68a4634a66bfeb3a3ca222c6fe675'
-    oldFile: null
-  /scui/public/tinymce/skins/content/writer/content.css:
-    newFile: !uuid 'f1b9787de20e5c494380b447857d16fb47edd6f2'
-    oldFile: null
-  /scui/public/tinymce/skins/content/writer/content.min.css:
-    newFile: !uuid 'ff741c668c7d864cb9ead25aac54374293c4a30b'
-    oldFile: null
-  /scui/public/tinymce/skins/ui:
-    newFile: !uuid 'b24aef3220d39a88c6415feeb2aa21088d649339'
-    oldFile: null
-  /scui/public/tinymce/skins/ui/oxide:
-    newFile: !uuid '43b10a41119f23217e5a3255aa6fb37468e3c3de'
-    oldFile: null
-  /scui/public/tinymce/skins/ui/oxide-dark:
-    newFile: !uuid '67775dd9ccf70ee7fb63bb5f455619af064ee7cd'
-    oldFile: null
-  /scui/public/tinymce/skins/ui/oxide-dark/content.css:
-    newFile: !uuid '641f705a933910f985df109746fcb3f51a85ed96'
-    oldFile: null
-  /scui/public/tinymce/skins/ui/oxide-dark/content.inline.css:
-    newFile: !uuid '496346cc8165e159cc81b4863bf7ec76a2b4637e'
-    oldFile: null
-  /scui/public/tinymce/skins/ui/oxide-dark/content.inline.min.css:
-    newFile: !uuid '01194ad15bf626868e61f5a8b1f90d7db3f36e49'
-    oldFile: null
-  /scui/public/tinymce/skins/ui/oxide-dark/content.min.css:
-    newFile: !uuid '5c3ef39cd799b63516bd54803bbd18f26faf651c'
-    oldFile: null
-  /scui/public/tinymce/skins/ui/oxide-dark/skin.css:
-    newFile: !uuid '45edaf3009e3ca848e9e56ea4d0d8ed81f977009'
-    oldFile: null
-  /scui/public/tinymce/skins/ui/oxide-dark/skin.min.css:
-    newFile: !uuid 'f02568e003ec0f0245495532f7ab145972329c8b'
-    oldFile: null
-  /scui/public/tinymce/skins/ui/oxide-dark/skin.shadowdom.css:
-    newFile: !uuid '8835d4188805e8eba589e2772ee5569c72fd1195'
-    oldFile: null
-  /scui/public/tinymce/skins/ui/oxide-dark/skin.shadowdom.min.css:
-    newFile: !uuid 'eb4b7f48270c91efb86ab9abb6ab4935574e48f7'
-    oldFile: null
-  /scui/public/tinymce/skins/ui/oxide/content.css:
-    newFile: !uuid 'ba4214897c657c093e7f57694dce00ff0c388331'
-    oldFile: null
-  /scui/public/tinymce/skins/ui/oxide/content.inline.css:
-    newFile: !uuid '496346cc8165e159cc81b4863bf7ec76a2b4637e'
-    oldFile: null
-  /scui/public/tinymce/skins/ui/oxide/content.inline.min.css:
-    newFile: !uuid '01194ad15bf626868e61f5a8b1f90d7db3f36e49'
-    oldFile: null
-  /scui/public/tinymce/skins/ui/oxide/content.min.css:
-    newFile: !uuid 'f041315723ff886b161c7343eb730cc9b87c56e6'
-    oldFile: null
-  /scui/public/tinymce/skins/ui/oxide/skin.css:
-    newFile: !uuid '4a4e16f88bfe21e0e5042cd55c1dc8093a2898e5'
-    oldFile: null
-  /scui/public/tinymce/skins/ui/oxide/skin.min.css:
-    newFile: !uuid '8dd2409445d34aa1d2354f6242f215757488dc23'
-    oldFile: null
-  /scui/public/tinymce/skins/ui/oxide/skin.shadowdom.css:
-    newFile: !uuid '8835d4188805e8eba589e2772ee5569c72fd1195'
-    oldFile: null
-  /scui/public/tinymce/skins/ui/oxide/skin.shadowdom.min.css:
-    newFile: !uuid 'eb4b7f48270c91efb86ab9abb6ab4935574e48f7'
-    oldFile: null
-  /scui/public/tinymce/skins/ui/tinymce-5:
-    newFile: !uuid 'a48e05c41c7344e8f540eee9a9f5948346de93bf'
-    oldFile: null
-  /scui/public/tinymce/skins/ui/tinymce-5-dark:
-    newFile: !uuid '1f66d21e52ee4e2ffa666c6fffcd5d9053ed8457'
-    oldFile: null
-  /scui/public/tinymce/skins/ui/tinymce-5-dark/content.css:
-    newFile: !uuid '641f705a933910f985df109746fcb3f51a85ed96'
-    oldFile: null
-  /scui/public/tinymce/skins/ui/tinymce-5-dark/content.inline.css:
-    newFile: !uuid '496346cc8165e159cc81b4863bf7ec76a2b4637e'
-    oldFile: null
-  /scui/public/tinymce/skins/ui/tinymce-5-dark/content.inline.min.css:
-    newFile: !uuid '01194ad15bf626868e61f5a8b1f90d7db3f36e49'
-    oldFile: null
-  /scui/public/tinymce/skins/ui/tinymce-5-dark/content.min.css:
-    newFile: !uuid '5c3ef39cd799b63516bd54803bbd18f26faf651c'
-    oldFile: null
-  /scui/public/tinymce/skins/ui/tinymce-5-dark/skin.css:
-    newFile: !uuid '02fcb0c1402b444d2ea077e32a88c3d15709a054'
-    oldFile: null
-  /scui/public/tinymce/skins/ui/tinymce-5-dark/skin.min.css:
-    newFile: !uuid 'c0a1088e60c1a1173f9e9adaa41c36f3a7d2f156'
-    oldFile: null
-  /scui/public/tinymce/skins/ui/tinymce-5-dark/skin.shadowdom.css:
-    newFile: !uuid '8835d4188805e8eba589e2772ee5569c72fd1195'
-    oldFile: null
-  /scui/public/tinymce/skins/ui/tinymce-5-dark/skin.shadowdom.min.css:
-    newFile: !uuid 'eb4b7f48270c91efb86ab9abb6ab4935574e48f7'
-    oldFile: null
-  /scui/public/tinymce/skins/ui/tinymce-5/content.css:
-    newFile: !uuid 'ba4214897c657c093e7f57694dce00ff0c388331'
-    oldFile: null
-  /scui/public/tinymce/skins/ui/tinymce-5/content.inline.css:
-    newFile: !uuid '496346cc8165e159cc81b4863bf7ec76a2b4637e'
-    oldFile: null
-  /scui/public/tinymce/skins/ui/tinymce-5/content.inline.min.css:
-    newFile: !uuid '01194ad15bf626868e61f5a8b1f90d7db3f36e49'
-    oldFile: null
-  /scui/public/tinymce/skins/ui/tinymce-5/content.min.css:
-    newFile: !uuid 'f041315723ff886b161c7343eb730cc9b87c56e6'
-    oldFile: null
-  /scui/public/tinymce/skins/ui/tinymce-5/skin.css:
-    newFile: !uuid '909162a4428136f6b0e1903dd06b21c303a8c575'
-    oldFile: null
-  /scui/public/tinymce/skins/ui/tinymce-5/skin.min.css:
-    newFile: !uuid 'dbeef2ff132abd6b9c2354738485c93e88f8ce46'
-    oldFile: null
-  /scui/public/tinymce/skins/ui/tinymce-5/skin.shadowdom.css:
-    newFile: !uuid '8835d4188805e8eba589e2772ee5569c72fd1195'
-    oldFile: null
-  /scui/public/tinymce/skins/ui/tinymce-5/skin.shadowdom.min.css:
-    newFile: !uuid 'eb4b7f48270c91efb86ab9abb6ab4935574e48f7'
-    oldFile: null
-  /scui/src:
-    newFile: !uuid 'f58987693168743a47a08fdc25057a6ee56191f0'
-    oldFile: null
-  /scui/src/App.vue:
-    newFile: !uuid '95e4987ade0c314bad5a105df6d8d90acf1670bf'
-    oldFile: null
-  /scui/src/api:
-    newFile: !uuid '1964c83f70f48183d4a6e135f6eb4ee527f83ba6'
-    oldFile: null
-  /scui/src/api/index.js:
-    newFile: !uuid 'd9d60b5b186bec223a7823eb24127cafd5e59c9c'
-    oldFile: null
-  /scui/src/api/model:
-    newFile: !uuid 'f3cc23e92e8012ad6f261501641752ce7db9f897'
-    oldFile: null
-  /scui/src/api/model/auth.js:
-    newFile: !uuid 'b326d72011c938658cc4d4a292be7ed8d5a76a9a'
-    oldFile: null
-  /scui/src/api/model/common.js:
-    newFile: !uuid '0343baa96416a1e2dc57c8e321899c1b18ffb3bd'
-    oldFile: null
-  /scui/src/api/model/system.js:
-    newFile: !uuid 'ad356a06c2b815688c8413f98ce1ffc61db9db06'
-    oldFile: null
-  /scui/src/api/model/website.js:
-    newFile: !uuid 'e74a5d0396c9527a8f3df2553fc4180ca502c47f'
-    oldFile: null
-  /scui/src/assets:
-    newFile: !uuid 'c9ecb3c209b3e856923f2b02332788f11bfc80c4'
-    oldFile: null
-  /scui/src/assets/icons:
-    newFile: !uuid '05933907e299071b19bcdc55c11f26a310609bbd'
-    oldFile: null
-  /scui/src/assets/icons/BugFill.vue:
-    newFile: !uuid 'b5556c757896ff0f6a7aec861111f164cf06b23c'
-    oldFile: null
-  /scui/src/assets/icons/BugLine.vue:
-    newFile: !uuid '69c44dfd151cfa17c032ebd07828a208b465839c'
-    oldFile: null
-  /scui/src/assets/icons/Code.vue:
-    newFile: !uuid 'abc4a9b0ad74c0c70418327c05325fa559c93dbd'
-    oldFile: null
-  /scui/src/assets/icons/Download.vue:
-    newFile: !uuid 'd208859ebeb0a4cfff896f4a2d99f28b4f9afb0e'
-    oldFile: null
-  /scui/src/assets/icons/FileExcel.vue:
-    newFile: !uuid '8de3c4baa0e1733096ae76a875bd8d3a446378ec'
-    oldFile: null
-  /scui/src/assets/icons/FilePpt.vue:
-    newFile: !uuid '24a2a6e77206c2c7aaf496526e5732a8c91efb9c'
-    oldFile: null
-  /scui/src/assets/icons/FileWord.vue:
-    newFile: !uuid 'f16e6794b9d03fcda3f0b50b8f3b65bb251f4a40'
-    oldFile: null
-  /scui/src/assets/icons/Organization.vue:
-    newFile: !uuid 'b95fe4717ae8c9d11e2f840b71e166367d3e027a'
-    oldFile: null
-  /scui/src/assets/icons/Upload.vue:
-    newFile: !uuid '9afd9196e0e435d5a68e50fb38b26503df9e2a02'
-    oldFile: null
-  /scui/src/assets/icons/Vue.vue:
-    newFile: !uuid '172a3e4048c6e73588f1d212d6f2b5a1ccceee0d'
-    oldFile: null
-  /scui/src/assets/icons/Wechat.vue:
-    newFile: !uuid '422f98ca3bafd830838cf3c0334710cfcdb732a1'
-    oldFile: null
-  /scui/src/assets/icons/index.js:
-    newFile: !uuid '44b159cd01f3504199c71e54046b2362311dffd5'
-    oldFile: null
-  /scui/src/components:
-    newFile: !uuid '9a19d0eb7f7ed4d6df9085c341b2bf6812c3e4b3'
-    oldFile: null
-  /scui/src/components/HelloWorld.vue:
-    newFile: !uuid 'a066607ae494bd6960e23bb3ee0379a0f37d4d4e'
-    oldFile: null
-  /scui/src/components/scCodeEditor:
-    newFile: !uuid 'f230cb4e2dbd8c8d3cfc7e361bd73330bb24890c'
-    oldFile: null
-  /scui/src/components/scCodeEditor/index.vue:
-    newFile: !uuid '64545eac42a6556808fa4ec0aac1093d42557888'
-    oldFile: null
-  /scui/src/components/scContextmenu:
-    newFile: !uuid '908ac5ffa67b1e0d45f0f98765c679e382a207e4'
-    oldFile: null
-  /scui/src/components/scContextmenu/index.vue:
-    newFile: !uuid 'b6cb4c72cc70cd182122c872669af13cb3a6ab42'
-    oldFile: null
-  /scui/src/components/scContextmenu/item.vue:
-    newFile: !uuid 'e626f0ce1533f6ee4692c999488ee2c46dcffe57'
-    oldFile: null
-  /scui/src/components/scCron:
-    newFile: !uuid 'dd334ed8a02a9690485d15cf611bb54036fe54f2'
-    oldFile: null
-  /scui/src/components/scCron/index.vue:
-    newFile: !uuid 'a1169ed6d35b2b534a02ad0950fb01611721e7bc'
-    oldFile: null
-  /scui/src/components/scCropper:
-    newFile: !uuid '0a524db1bddfc328dd42887f93acac5b08753721'
-    oldFile: null
-  /scui/src/components/scCropper/index.vue:
-    newFile: !uuid '5dae69cf4f15717db019544c082b67ea18e8bc31'
-    oldFile: null
-  /scui/src/components/scDialog:
-    newFile: !uuid '899f27521e6f538af0862bb18288fbd807a96de8'
-    oldFile: null
-  /scui/src/components/scDialog/index.vue:
-    newFile: !uuid '8589faef5ff13fbb508ce88466f77c4a1c96a636'
-    oldFile: null
-  /scui/src/components/scEcharts:
-    newFile: !uuid '0659df495845b4f242e9bb53e46001ab9bec3a5c'
-    oldFile: null
-  /scui/src/components/scEcharts/echarts-theme-T.js:
-    newFile: !uuid 'ed1c6cc35d17777c6301bafb3cb1115c3a821388'
-    oldFile: null
-  /scui/src/components/scEcharts/index.vue:
-    newFile: !uuid 'e82a549900e5a8009ab09edabbcf48a50012f9bf'
-    oldFile: null
-  /scui/src/components/scEditor:
-    newFile: !uuid '47258fd8192019d7e30a2acf2143e68bbf7b03da'
-    oldFile: null
-  /scui/src/components/scEditor/index.vue:
-    newFile: !uuid 'bfe57faf4c890559c125adb79b75f67a5a2a581d'
-    oldFile: null
-  /scui/src/components/scFileExport:
-    newFile: !uuid '0530af88ee348c122d4fb31cfa016fcd796111ae'
-    oldFile: null
-  /scui/src/components/scFileExport/column.vue:
-    newFile: !uuid '74483d06d02266bc051e9e9dc39888ea3a927eb1'
-    oldFile: null
-  /scui/src/components/scFileExport/index.vue:
-    newFile: !uuid 'f8a5c7f5f0ed21d74876ffc235b6d8572e4c8478'
-    oldFile: null
-  /scui/src/components/scFileImport:
-    newFile: !uuid 'd4dc8ce778da26b71de9ac4fcfc954c0292a83f9'
-    oldFile: null
-  /scui/src/components/scFileImport/index.vue:
-    newFile: !uuid '34a38506c1a266df10497281d84ac2728d020f7a'
-    oldFile: null
-  /scui/src/components/scFileSelect:
-    newFile: !uuid '1b7e8db25455e987634dffbe164b295bc6d7cf26'
-    oldFile: null
-  /scui/src/components/scFileSelect/index.vue:
-    newFile: !uuid '45fc2547110e8740d855f001b410ff4ab28b6052'
-    oldFile: null
-  /scui/src/components/scFilterBar:
-    newFile: !uuid 'cc46a99e1f1bae9d6c61b1467e8d6e98e7d2c920'
-    oldFile: null
-  /scui/src/components/scFilterBar/index.vue:
-    newFile: !uuid '124a31300209a5aae29b869402f4b2c35099de06'
-    oldFile: null
-  /scui/src/components/scFilterBar/my.vue:
-    newFile: !uuid '198aecc7acdcfaba577ac98c9fdd3c8d5ed4d1e0'
-    oldFile: null
-  /scui/src/components/scFilterBar/pinyin.js:
-    newFile: !uuid '4c6d78d979b89aa7cf49c097f280591c6dbf7c41'
-    oldFile: null
-  /scui/src/components/scFilterBar/pySelect.vue:
-    newFile: !uuid '0ffe439dab6f7d531a62f700e1c6af407e8df601'
-    oldFile: null
-  /scui/src/components/scForm:
-    newFile: !uuid '9b2f34cf2529012c47e1727d90d2821d8b7487bb'
-    oldFile: null
-  /scui/src/components/scForm/index.vue:
-    newFile: !uuid '91d5cf57e7de7970d72a56d2cc8e3e6194b1e18c'
-    oldFile: null
-  /scui/src/components/scForm/items:
-    newFile: !uuid '61b8b017d953a2a4a201200b03e4b8d02e887b4b'
-    oldFile: null
-  /scui/src/components/scForm/items/tableselect.vue:
-    newFile: !uuid '16417500323ffccac48a0bad51f09483c3d62bee'
-    oldFile: null
-  /scui/src/components/scFormTable:
-    newFile: !uuid 'bf75fa700cfb9b28c130358ecf590eab1dfeed3f'
-    oldFile: null
-  /scui/src/components/scFormTable/index.vue:
-    newFile: !uuid 'd36d6a7a0f0069f522bbc7f088d1b5f1f8ee50ba'
-    oldFile: null
-  /scui/src/components/scIconSelect:
-    newFile: !uuid '3784cd840f41bfcab6ce19e3d5f60ba40c57ddc0'
-    oldFile: null
-  /scui/src/components/scIconSelect/index.vue:
-    newFile: !uuid '991d25aefe7d8e3ea6be1d0c42373a4ed0fb8977'
-    oldFile: null
-  /scui/src/components/scMini:
-    newFile: !uuid 'a6ba62072389deda1d361b541e4dc852a59b262c'
-    oldFile: null
-  /scui/src/components/scMini/scStatusIndicator.vue:
-    newFile: !uuid '3fe75fc54b960cc653fd06eac0b8c2f50b74e4da'
-    oldFile: null
-  /scui/src/components/scMini/scTrend.vue:
-    newFile: !uuid '038ca652ca4f67bb7fd827a5bf6c60459c5edc1a'
-    oldFile: null
-  /scui/src/components/scPageHeader:
-    newFile: !uuid 'c5e87d3aa09a4c197583fe095dc0492bb009f71a'
-    oldFile: null
-  /scui/src/components/scPageHeader/index.vue:
-    newFile: !uuid '2d4731b62cca9cac4bbb9a4f807ecb59494dc1cd'
-    oldFile: null
-  /scui/src/components/scPasswordStrength:
-    newFile: !uuid 'd47c3b6a5b296636ac0ab3a9a1d311a4196e14f3'
-    oldFile: null
-  /scui/src/components/scPasswordStrength/index.vue:
-    newFile: !uuid '6bfbd8cc421b4094eb799de7ad2b87ab7cd14966'
-    oldFile: null
-  /scui/src/components/scQrCode:
-    newFile: !uuid '1902476c90730e4e5f4ba6fa1d094a35cafed540'
-    oldFile: null
-  /scui/src/components/scQrCode/index.vue:
-    newFile: !uuid '111fa2740f1de8f702dd8cebc08cdc89766f63b8'
-    oldFile: null
-  /scui/src/components/scSelect:
-    newFile: !uuid 'caf489e3d58adbf5985964c5ba0e7a3777bd9142'
-    oldFile: null
-  /scui/src/components/scSelect/index.vue:
-    newFile: !uuid 'da00232bdb24ec3b2b983fc97721a9f8375ace0a'
-    oldFile: null
-  /scui/src/components/scSelectFilter:
-    newFile: !uuid 'b163555a23c566b61c0d5a94bab19cee57add589'
-    oldFile: null
-  /scui/src/components/scSelectFilter/index.vue:
-    newFile: !uuid '39ce06f6c631f2825e6429aaf96124f5c4179bac'
-    oldFile: null
-  /scui/src/components/scStatistic:
-    newFile: !uuid 'b4eda9aca20a30a18327d718eaaa76d661ab6113'
-    oldFile: null
-  /scui/src/components/scStatistic/index.vue:
-    newFile: !uuid '1ea6f83c4499986ae6e4c0ec7f8c1421fdd72204'
-    oldFile: null
-  /scui/src/components/scTable:
-    newFile: !uuid '6a6669fbda735c757b9d5c566ae3b0c1517ab9a6'
-    oldFile: null
-  /scui/src/components/scTable/column.js:
-    newFile: !uuid 'b71ce06c19f23b7f90bc5182c1987c1188184392'
-    oldFile: null
-  /scui/src/components/scTable/columnSetting.vue:
-    newFile: !uuid 'c4f5f703337d8d5dcff963878af5b8cc02ebf64e'
-    oldFile: null
-  /scui/src/components/scTable/index.vue:
-    newFile: !uuid 'df6323a2a417c6381d0d20b40b9e84e3994fb229'
-    oldFile: null
-  /scui/src/components/scTableSelect:
-    newFile: !uuid '6f03714456bae1f036c9da544ca7294474f10ee8'
-    oldFile: null
-  /scui/src/components/scTableSelect/index.vue:
-    newFile: !uuid 'efb97f4a40e38f4e528a19dd4274fe09e505888a'
-    oldFile: null
-  /scui/src/components/scTitle:
-    newFile: !uuid '2bdba7611d956464f570e206350232fbe74a4395'
-    oldFile: null
-  /scui/src/components/scTitle/index.vue:
-    newFile: !uuid '3be201cec42e14996badfd75c5461153f9a04e7b'
-    oldFile: null
-  /scui/src/components/scUpload:
-    newFile: !uuid '4fdd27b23e6d52afdbc9484b2d47467fec49bd35'
-    oldFile: null
-  /scui/src/components/scUpload/file.vue:
-    newFile: !uuid '8e9c4ffbabb192aabba9c5e64766a1d6eb4c8cc9'
-    oldFile: null
-  /scui/src/components/scUpload/index.vue:
-    newFile: !uuid 'bd6263a905f30f19b3c52838c7732f63cb56724f'
-    oldFile: null
-  /scui/src/components/scUpload/multiple.vue:
-    newFile: !uuid '0b425bf2ed48e0354ec0d2db9e52b80f019b3c61'
-    oldFile: null
-  /scui/src/components/scVideo:
-    newFile: !uuid '9be601f8d540fe36ceb9ad00aad2e72e66dde84b'
-    oldFile: null
-  /scui/src/components/scVideo/index.vue:
-    newFile: !uuid 'c99f697f8f302bea2db61aab2f572e408966bee7'
-    oldFile: null
-  /scui/src/components/scWaterMark:
-    newFile: !uuid 'f22727f58580ac456a143a1134fabb1dd9d5116e'
-    oldFile: null
-  /scui/src/components/scWaterMark/index.vue:
-    newFile: !uuid 'bf2791df07c83ef721266b7d1053b943205b6749'
-    oldFile: null
-  /scui/src/components/scWorkflow:
-    newFile: !uuid '517434529d454b3e40e28d826d8362e97cc27dfc'
-    oldFile: null
-  /scui/src/components/scWorkflow/index.vue:
-    newFile: !uuid '9114a14568c7cdccc69a95ff2ff1e0402c88713a'
-    oldFile: null
-  /scui/src/components/scWorkflow/nodeWrap.vue:
-    newFile: !uuid '143d15770dc05130cd03f62c88aa2d6233f5b934'
-    oldFile: null
-  /scui/src/components/scWorkflow/nodes:
-    newFile: !uuid '1d459db9e04de3bd790b3b002ef63690bed83850'
-    oldFile: null
-  /scui/src/components/scWorkflow/nodes/addNode.vue:
-    newFile: !uuid '428ae6c897a0eab178727638e7cf5529e03fc3e1'
-    oldFile: null
-  /scui/src/components/scWorkflow/nodes/approver.vue:
-    newFile: !uuid '78a85b0ad5d3171e1f750e212c637caee1a4ce29'
-    oldFile: null
-  /scui/src/components/scWorkflow/nodes/branch.vue:
-    newFile: !uuid 'dd34975c8bf8ed7b752e710e05daa78e18009cd6'
-    oldFile: null
-  /scui/src/components/scWorkflow/nodes/promoter.vue:
-    newFile: !uuid '4eaba67e732eb43f7aa813924280cf9fc0aecd1f'
-    oldFile: null
-  /scui/src/components/scWorkflow/nodes/send.vue:
-    newFile: !uuid 'c5559791d91dd6a85c520bc8d2991e3e5c500863'
-    oldFile: null
-  /scui/src/components/scWorkflow/select.vue:
-    newFile: !uuid 'aa1e30a9f34432e47decb27e632e9cd29d828a55'
-    oldFile: null
-  /scui/src/config:
-    newFile: !uuid '14bbfd71d185e7f956941f8a8a717c3a0896a176'
-    oldFile: null
-  /scui/src/config/fileSelect.js:
-    newFile: !uuid '6159f3d46666c5adbf47cd978e44689b7b0937c2'
-    oldFile: null
-  /scui/src/config/filterBar.js:
-    newFile: !uuid '1f225771e074c258d37d86d92f2cec72cf56dfbe'
-    oldFile: null
-  /scui/src/config/iconSelect.js:
-    newFile: !uuid '0064aab7cf7c8b8db45266e980bb93ccb31bb294'
-    oldFile: null
-  /scui/src/config/index.js:
-    newFile: !uuid 'bf025e64c9b9d9abcccdae97161caa2a7df25283'
-    oldFile: null
-  /scui/src/config/myConfig.js:
-    newFile: !uuid 'c83b3529d9eddab3059d458a9709f8626f017adc'
-    oldFile: null
-  /scui/src/config/route.js:
-    newFile: !uuid '8084d85c0f861e589e47161cbb35301934eaa30a'
-    oldFile: null
-  /scui/src/config/select.js:
-    newFile: !uuid '4fcc643fc75730ee60129c2fa8a4c2daa582fd23'
-    oldFile: null
-  /scui/src/config/table.js:
-    newFile: !uuid '493b9a4b3ca021c11a4a889314e5a41a947cb097'
-    oldFile: null
-  /scui/src/config/tableSelect.js:
-    newFile: !uuid '0d955f0532d878cdf2965b78b7b749a8a90370c0'
-    oldFile: null
-  /scui/src/config/upload.js:
-    newFile: !uuid '0da976f0121857723e8915914615e8ea6dd50473'
-    oldFile: null
-  /scui/src/config/workflow.js:
-    newFile: !uuid '5acf81cb70e259d0215f479a3d0b5bf9c28003a7'
-    oldFile: null
-  /scui/src/directives:
-    newFile: !uuid '72404ab1320027d24383568316d47976566ec371'
-    oldFile: null
-  /scui/src/directives/auth.js:
-    newFile: !uuid '1fe3ad8bc65202c3aef54373393cf056e185d79f'
-    oldFile: null
-  /scui/src/directives/auths.js:
-    newFile: !uuid '5d3914233cbd7aad3ac1a6601e0cb62070b1c417'
-    oldFile: null
-  /scui/src/directives/authsAll.js:
-    newFile: !uuid 'fee3a7e12494348d35c9c652f34f12bf28aedce8'
-    oldFile: null
-  /scui/src/directives/copy.js:
-    newFile: !uuid 'b3bab1c97ef2d19c8ea55060f1a99f8acdcfd64e'
-    oldFile: null
-  /scui/src/directives/role.js:
-    newFile: !uuid '185419d43a9ac3d6d5e50b3ec026b87c10a7df84'
-    oldFile: null
-  /scui/src/directives/time.js:
-    newFile: !uuid '1eb9e1defbf6ab3bb0b373336e087a1189e67f35'
-    oldFile: null
-  /scui/src/layout:
-    newFile: !uuid 'c1d7c86d8aa4080aaf2f81ab67045db31f0048f1'
-    oldFile: null
-  /scui/src/layout/components:
-    newFile: !uuid 'c85785bb1df0ad8fdc4da20a142bbb94ba9b48c9'
-    oldFile: null
-  /scui/src/layout/components/NavMenu.vue:
-    newFile: !uuid '85c69a3990e316cd9610344dd06969714c626eeb'
-    oldFile: null
-  /scui/src/layout/components/iframeView.vue:
-    newFile: !uuid 'b5dad8f0b771b2a8fff16e15b550586d3f572fb1'
-    oldFile: null
-  /scui/src/layout/components/search.vue:
-    newFile: !uuid '2a59f4a9a31e092cf03cc96919ec25ecd6fc9ded'
-    oldFile: null
-  /scui/src/layout/components/setting.vue:
-    newFile: !uuid '6fbd7f966ed9287ae152aad3a6dbd6ed3a4c0bb0'
-    oldFile: null
-  /scui/src/layout/components/sideM.vue:
-    newFile: !uuid '416f3de5604856712d425ecc0c1e022f2b308d60'
-    oldFile: null
-  /scui/src/layout/components/tags.vue:
-    newFile: !uuid 'e4a1bba1cb1b14fc545650304f767709e3d042a1'
-    oldFile: null
-  /scui/src/layout/components/tasks.vue:
-    newFile: !uuid '73fe25e74dd53c2f8701ae1844dd2dedad286f0e'
-    oldFile: null
-  /scui/src/layout/components/topbar.vue:
-    newFile: !uuid '44a92b1d74b755bdb9e513d71509f98bd71556da'
-    oldFile: null
-  /scui/src/layout/components/userbar.vue:
-    newFile: !uuid '9e1475c2e2fb563c8d1d38acf842aeb689eee42d'
-    oldFile: null
-  /scui/src/layout/index.vue:
-    newFile: !uuid '64513c8fd4387a231b931e1354236ab79b2bf742'
-    oldFile: null
-  /scui/src/layout/other:
-    newFile: !uuid 'f6c7aa0164a40842c67b04f81ffdae9dff5be095'
-    oldFile: null
-  /scui/src/layout/other/404.vue:
-    newFile: !uuid 'fd115c96ea8757d799c90006558b5777243b03bd'
-    oldFile: null
-  /scui/src/layout/other/autoExit.js:
-    newFile: !uuid 'dd5418079563d55795edf565489c38dcf51d03e1'
-    oldFile: null
-  /scui/src/layout/other/empty.vue:
-    newFile: !uuid '10a56de10220c78f000cb2d7c0d70229acc2cc04'
-    oldFile: null
-  /scui/src/locales:
-    newFile: !uuid '4209e8c0a416f8b1860b6db6fe743cc338b0de1a'
-    oldFile: null
-  /scui/src/locales/index.js:
-    newFile: !uuid 'b369556bb8277a3c916af9cd3dcdcdf65957afe0'
-    oldFile: null
-  /scui/src/locales/lang:
-    newFile: !uuid 'd36fb941335587895b36e7e2abba9bcb20a826c1'
-    oldFile: null
-  /scui/src/locales/lang/en.js:
-    newFile: !uuid '6ed9cceca1fa7283f84228aeb42169ce4df4ad1d'
-    oldFile: null
-  /scui/src/locales/lang/zh-cn.js:
-    newFile: !uuid '722be2ccf542526c85fb0825b94f22661238deb8'
-    oldFile: null
-  /scui/src/main.js:
-    newFile: !uuid '609246abf250f4ddbda654a17aec0794ebdd4405'
-    oldFile: null
-  /scui/src/router:
-    newFile: !uuid '3da9567e392aae084b81d9769b9cb7b9553d54f3'
-    oldFile: null
-  /scui/src/router/index.js:
-    newFile: !uuid '6c19175bd1f881bc55c65b601a0a6f8935c44b83'
-    oldFile: null
-  /scui/src/router/scrollBehavior.js:
-    newFile: !uuid '27209496d30d6a11c46ea877b86e4c9945272b63'
-    oldFile: null
-  /scui/src/router/systemRouter.js:
-    newFile: !uuid 'dbb517b3a82d1fff9f6efffc72ec58364b84b6e7'
-    oldFile: null
-  /scui/src/scui.js:
-    newFile: !uuid '751dc1a1b2ceac999b1ee4e23704294124d93647'
-    oldFile: null
-  /scui/src/store:
-    newFile: !uuid 'c62d02b0c49dae3ff94dd9aa7a1e762bc2d620ae'
-    oldFile: null
-  /scui/src/store/index.js:
-    newFile: !uuid '7dc98ce2d4fb33835c049bcef6a6c1845c69b240'
-    oldFile: null
-  /scui/src/store/modules:
-    newFile: !uuid '9e4dce0fac812534db61f20b43422a07978c74f7'
-    oldFile: null
-  /scui/src/store/modules/global.js:
-    newFile: !uuid '71be3f49db45e0a048abbba3703c4a037a4a6495'
-    oldFile: null
-  /scui/src/store/modules/iframe.js:
-    newFile: !uuid 'bbe1d005d2d185872993f39b12281b18b7eb61f8'
-    oldFile: null
-  /scui/src/store/modules/keepAlive.js:
-    newFile: !uuid '1433cd9039de30545ccf7bc9014dcb9fb21462df'
-    oldFile: null
-  /scui/src/store/modules/viewTags.js:
-    newFile: !uuid '914d0657d777bfeadcf32601b5057af80b7eb987'
-    oldFile: null
-  /scui/src/style:
-    newFile: !uuid '630b87d348dca21f3c60f772e301b161e0eff47e'
-    oldFile: null
-  /scui/src/style/app.scss:
-    newFile: !uuid '2fcc9cadf87acdf7902945bae8c4d8e025774a1c'
-    oldFile: null
-  /scui/src/style/dark.scss:
-    newFile: !uuid '72e2ee347daa9e337b94709d2c46ad3f39705eac'
-    oldFile: null
-  /scui/src/style/fix.scss:
-    newFile: !uuid '22627d7c97715fa9f89bc934525e9a94352ee84d'
-    oldFile: null
-  /scui/src/style/media.scss:
-    newFile: !uuid '8a51cee7d717153061e9ff7193368d050f08ce2b'
-    oldFile: null
-  /scui/src/style/pages.scss:
-    newFile: !uuid 'fe8667267e5b7e715329cc28a5ece2cb6206791c'
-    oldFile: null
-  /scui/src/style/style.scss:
-    newFile: !uuid 'b826d29505993420ff9414c5552dca0f4708dd18'
-    oldFile: null
-  /scui/src/utils:
-    newFile: !uuid 'cc8938680d50c6e6d6f094379d271506baf10417'
-    oldFile: null
-  /scui/src/utils/color.js:
-    newFile: !uuid '7141e7ff0feb6e28defc96a31c3cea9d8ad758cc'
-    oldFile: null
-  /scui/src/utils/db.js:
-    newFile: !uuid '33c4a63e98d1aaca5297c429f1ebda3f01fea452'
-    oldFile: null
-  /scui/src/utils/errorHandler.js:
-    newFile: !uuid 'bbabdcc535c48de802a6064081bdcd6750dffb15'
-    oldFile: null
-  /scui/src/utils/formatRoutes.js:
-    newFile: !uuid '5bb1a0905577b69ef41351566eb6df67a6712517'
-    oldFile: null
-  /scui/src/utils/load.js:
-    newFile: !uuid 'f8054ceb31571b3ec16e78fca79d501205aa5200'
-    oldFile: null
-  /scui/src/utils/permission.js:
-    newFile: !uuid 'a50c0e0f51c99846405232292d99475904f61cde'
-    oldFile: null
-  /scui/src/utils/print.js:
-    newFile: !uuid 'e0671f011a3f1d295dc1093c7e14e0860f0e855b'
-    oldFile: null
-  /scui/src/utils/request.js:
-    newFile: !uuid '8542d0b3bdcffab2ea1dc64cf4f430af61d77550'
-    oldFile: null
-  /scui/src/utils/template.js:
-    newFile: !uuid 'bf64e5e29c764a2e7190648e359ff8813630c210'
-    oldFile: null
-  /scui/src/utils/tool.js:
-    newFile: !uuid '9edb0d844447526a53becd3d5662149517b26dee'
-    oldFile: null
-  /scui/src/utils/useTabs.js:
-    newFile: !uuid '7f35a08dcfa866a85ee9bc383215a83c01ea3d39'
-    oldFile: null
-  /scui/src/utils/verificate.js:
-    newFile: !uuid '2b3a83470f801d15759c6fabb775fe6781844628'
-    oldFile: null
-  /scui/src/views:
-    newFile: !uuid 'd3adb4992352692310c22ff4a54754b8acc964b4'
-    oldFile: null
-  /scui/src/views/home:
-    newFile: !uuid '1b36354aa1325a820ba0c65ca3efbe6f7ab4cc4d'
-    oldFile: null
-  /scui/src/views/home/dashboard:
-    newFile: !uuid '8493371fe698cbfd98b19cabf5d75f2c7891a4af'
-    oldFile: null
-  /scui/src/views/home/dashboard/index.vue:
-    newFile: !uuid 'dae58c7cbde5c8c66cfb76f5a38601da50637de1'
-    oldFile: null
-  /scui/src/views/home/dashboard/widgets:
-    newFile: !uuid 'e656457ca0960e3d6a9a7abd92faa0ec9b9c14e0'
-    oldFile: null
-  /scui/src/views/home/dashboard/widgets/components:
-    newFile: !uuid 'a407499ffbba32dc85512a4ccbddb4fb26beac69'
-    oldFile: null
-  /scui/src/views/home/dashboard/widgets/components/about.vue:
-    newFile: !uuid 'c85a8d3a692a54f5a3b3a16b3d93ad6cd8e4285e'
-    oldFile: null
-  /scui/src/views/home/dashboard/widgets/components/echarts.vue:
-    newFile: !uuid '00a7a72ca5f857241e5f0486a494830f8d9d26bd'
-    oldFile: null
-  /scui/src/views/home/dashboard/widgets/components/index.js:
-    newFile: !uuid '6339c521d68dd1875636450f4ff1375cc4cdbf9d'
-    oldFile: null
-  /scui/src/views/home/dashboard/widgets/components/progress.vue:
-    newFile: !uuid 'f02c0f55b1ba811cf499110e9b0643a78f964edd'
-    oldFile: null
-  /scui/src/views/home/dashboard/widgets/components/time.vue:
-    newFile: !uuid 'c01babf68d604888a585ba9364196a0fb66d32b9'
-    oldFile: null
-  /scui/src/views/home/dashboard/widgets/components/ver.vue:
-    newFile: !uuid '8e6e12a9ee46ac75ef6238a80af37701bdfd3937'
-    oldFile: null
-  /scui/src/views/home/dashboard/widgets/components/welcome.vue:
-    newFile: !uuid '8d4aadcb516d7c4f46fcfe6c77c22a2f30819dbf'
-    oldFile: null
-  /scui/src/views/home/dashboard/widgets/index.vue:
-    newFile: !uuid 'c1908f784d16f470345801747200722de7bb42b4'
-    oldFile: null
-  /scui/src/views/home/dashboard/work:
-    newFile: !uuid 'fde8a5f9c69453032f3d5dd5c44565737f0f10bb'
-    oldFile: null
-  /scui/src/views/home/dashboard/work/components:
-    newFile: !uuid '8d92caacb845e9edb7c3510adc6f1a168b8ff5f5'
-    oldFile: null
-  /scui/src/views/home/dashboard/work/components/myapp.vue:
-    newFile: !uuid '569ca3b58d3462f3ae93f70276cf7f97a1e57b9e'
-    oldFile: null
-  /scui/src/views/home/dashboard/work/index.vue:
-    newFile: !uuid 'c1a090f51ff992ecc64af24ee9c20ab331c3c572'
-    oldFile: null
-  /scui/src/views/home/userCenter:
-    newFile: !uuid '2026d84e343dab84baddb3c64a325ae79ac5bc2a'
-    oldFile: null
-  /scui/src/views/home/userCenter/index.vue:
-    newFile: !uuid '6681a26fb511cd4657cacb039ad5b8a20b0fb06d'
-    oldFile: null
-  /scui/src/views/home/userCenter/user:
-    newFile: !uuid 'e943eff5f56a51f2cadf19a81d5965a53a40cd28'
-    oldFile: null
-  /scui/src/views/home/userCenter/user/account.vue:
-    newFile: !uuid '721e177b4d4fce9cf2d3ef9c1e1348436317ce13'
-    oldFile: null
-  /scui/src/views/home/userCenter/user/logs.vue:
-    newFile: !uuid '17e3a0ef70a82ac1c4698f1297aec903d2fe3041'
-    oldFile: null
-  /scui/src/views/home/userCenter/user/password.vue:
-    newFile: !uuid '1b9f65e1ae5118934b96d99eea70b4e34b1b5cb4'
-    oldFile: null
-  /scui/src/views/home/userCenter/user/pushSettings.vue:
-    newFile: !uuid '0befd9ccd08cc5a640bd4a7a8302927f4d74c89c'
-    oldFile: null
-  /scui/src/views/home/userCenter/user/seting.vue:
-    newFile: !uuid '488ed9e7dc61ef85e69999cd9ffd12d7ccbcf253'
-    oldFile: null
-  /scui/src/views/home/userCenter/user/space.vue:
-    newFile: !uuid '00b8fdf58fcd84d94a72400a748579ac1bd6a5f6'
-    oldFile: null
-  /scui/src/views/home/userCenter/user/upToEnterprise.vue:
-    newFile: !uuid '72c12f455c4b7b887d030aacc6d4e1db3505d858'
-    oldFile: null
-  /scui/src/views/login:
-    newFile: !uuid 'aeea304f783cfc4bf8f64401b397b9df317f79f6'
-    oldFile: null
-  /scui/src/views/login/components:
-    newFile: !uuid '518139de45879b9d0165a4597c4dded60dfeb347'
-    oldFile: null
-  /scui/src/views/login/components/commonPage.vue:
-    newFile: !uuid 'a44a794ec461ebcc36567ecd2e371ce296f6204f'
-    oldFile: null
-  /scui/src/views/login/components/passwordForm.vue:
-    newFile: !uuid 'addb982ddc9ba58ef654e8d8870c37fdd73a62b9'
-    oldFile: null
-  /scui/src/views/login/components/phoneForm.vue:
-    newFile: !uuid 'abb03f91be7b1316460482dd8d72b6622780ec56'
-    oldFile: null
-  /scui/src/views/login/index.vue:
-    newFile: !uuid 'c0c8b4c83b558375cc095fccee8035dae8ea0e00'
-    oldFile: null
-  /scui/src/views/login/resetPassword.vue:
-    newFile: !uuid '098dc37c4d79240969fc901ecb2c4ac65dc36a24'
-    oldFile: null
-  /scui/src/views/login/userRegister.vue:
-    newFile: !uuid 'ab501fe9f280bc9455160ab6994e2d37c36647de'
-    oldFile: null
-  /scui/src/views/system:
-    newFile: !uuid 'b264a18ff4a228c275f353e8aa7f2bc5bf498e7b'
-    oldFile: null
-  /scui/src/views/system/admin:
-    newFile: !uuid '4332c3d90beabea703cfb6f238a6b88e2ab5df6b'
-    oldFile: null
-  /scui/src/views/system/admin/add.vue:
-    newFile: !uuid 'c17bf4df57a5ad956418395cf2459e6d43d292c8'
-    oldFile: null
-  /scui/src/views/system/admin/group.vue:
-    newFile: !uuid '4fbb7c94134d9d931fddbc029e93ece79018f68b'
-    oldFile: null
-  /scui/src/views/system/admin/index.vue:
-    newFile: !uuid '54a41d7cd56a97141b88b35487e7f0c2b914b1a6'
-    oldFile: null
-  /scui/src/views/system/admin/save.vue:
-    newFile: !uuid '25497b2cad2968e301b72a2bcc2013dda9f439b4'
-    oldFile: null
-  /scui/src/views/system/apiLog:
-    newFile: !uuid 'abcce5e381e99ebb8e006db5aa8223e85bb98068'
-    oldFile: null
-  /scui/src/views/system/apiLog/index.vue:
-    newFile: !uuid '61694bda8e0cddfc9c3471514ef73752c89b9629'
-    oldFile: null
-  /scui/src/views/system/apiLog/info.vue:
-    newFile: !uuid '4d0dff36c1f08de5987c2e4f04068d203cb31006'
-    oldFile: null
-  /scui/src/views/system/config:
-    newFile: !uuid 'e1eb11ebf2f036ed0f2f303db1a45721c9bc9a7c'
-    oldFile: null
-  /scui/src/views/system/config/index.vue:
-    newFile: !uuid '29489f6408b3663f0c8bed41fb7e067d896834cc'
-    oldFile: null
-  /scui/src/views/system/group:
-    newFile: !uuid 'a3f59310e595d8f4a87bf039bea8a5c98dbdb8be'
-    oldFile: null
-  /scui/src/views/system/group/add.vue:
-    newFile: !uuid 'f381f9504d8eed8aefd2e547886ff662ddc500c8'
-    oldFile: null
-  /scui/src/views/system/group/index.vue:
-    newFile: !uuid '33391a4e9171cf03525b70dae3058f47785d501f'
-    oldFile: null
-  /scui/src/views/system/group/permission.vue:
-    newFile: !uuid 'e39fcce66e8201485002d6dad5a7768e93def9bd'
-    oldFile: null
-  /scui/src/views/system/group/save.vue:
-    newFile: !uuid '77b0573724ea9818fe7a51dffd5212c98403748f'
-    oldFile: null
-  /scui/src/views/system/log:
-    newFile: !uuid 'a701b74224902112e494bfe9a54a3bc16ebb91c6'
-    oldFile: null
-  /scui/src/views/system/log/index.vue:
-    newFile: !uuid '263d4392d3221ce547858982f5f4c73da6f57d6f'
-    oldFile: null
-  /scui/src/views/system/log/info.vue:
-    newFile: !uuid '3d3edcdd5d771cca13620d720ed4b793974bfaa1'
-    oldFile: null
-  /scui/src/views/system/permission:
-    newFile: !uuid 'f18603faebd8c7942066da6dac4d23c588ed5d00'
-    oldFile: null
-  /scui/src/views/system/permission/add.vue:
-    newFile: !uuid 'bfb3912531bfe499fc5ac5aee48a423b1b0e83aa'
-    oldFile: null
-  /scui/src/views/system/permission/index.vue:
-    newFile: !uuid '1261655cb7cd09d25fdc0c294a1b251b00a234b9'
-    oldFile: null
-  /scui/src/views/system/permission/save.vue:
-    newFile: !uuid '77b3ebee8c9dda5d88b7323deb63001a4f1301e9'
-    oldFile: null
-  /scui/src/views/website:
-    newFile: !uuid '9aa2dc91284efc6ef9574d50a7e43c6f82b5db53'
-    oldFile: null
-  /scui/src/views/website/banner:
-    newFile: !uuid 'd23317195ed120668544e734dec2466cd0cb862c'
-    oldFile: null
-  /scui/src/views/website/banner/add.vue:
-    newFile: !uuid 'c43c50207178fed3016d1722c702960c452db93d'
-    oldFile: null
-  /scui/src/views/website/banner/index.vue:
-    newFile: !uuid 'ad96e2cad73cb475fd1aaa4bbff6c95c5fca7c4b'
-    oldFile: null
-  /scui/src/views/website/banner/save.vue:
-    newFile: !uuid 'b34b0e70f016d4eb09ae23937f0c6a73e0fafa96'
-    oldFile: null
-  /scui/src/views/website/bannerCate:
-    newFile: !uuid 'd77fb309772ce6743838cc6e86d8346a42935225'
-    oldFile: null
-  /scui/src/views/website/bannerCate/add.vue:
-    newFile: !uuid '95c08720e64aff31b6ea1d521dfd165f0b784f59'
-    oldFile: null
-  /scui/src/views/website/bannerCate/index.vue:
-    newFile: !uuid '76919c5b47fd309c1a8292ff218ab3e2ce48af62'
-    oldFile: null
-  /scui/src/views/website/bannerCate/save.vue:
-    newFile: !uuid '2155a49c0eee9d1a77d09e0240181e853a726a84'
-    oldFile: null
-  /scui/src/views/website/download:
-    newFile: !uuid 'a79d0855b4dcb8e9d1e7ea0b258d9a01d528cc50'
-    oldFile: null
-  /scui/src/views/website/download/add.vue:
-    newFile: !uuid '21ae343e9a3a56050ba0d9664ebd7b8a939790ba'
-    oldFile: null
-  /scui/src/views/website/download/index.vue:
-    newFile: !uuid '16e4e8fda2dd1624ec2ea40c7dc4b239fd10cf76'
-    oldFile: null
-  /scui/src/views/website/download/save.vue:
-    newFile: !uuid 'cfce719aed467ed308d18e8a15fdd08eaad8c406'
-    oldFile: null
-  /scui/src/views/website/downloadCate:
-    newFile: !uuid '5c556e6fc2465a1f6f8859a56e306b9cd4aae81e'
-    oldFile: null
-  /scui/src/views/website/downloadCate/add.vue:
-    newFile: !uuid 'b63986c3be9a10f5aeeef72e4ad89e44467dccc7'
-    oldFile: null
-  /scui/src/views/website/downloadCate/index.vue:
-    newFile: !uuid '697bc85c2d9150873af5c5b6d387503c9670c019'
-    oldFile: null
-  /scui/src/views/website/downloadCate/save.vue:
-    newFile: !uuid '7ed7c285a3671f531127a3da0428f05cbc818cb7'
-    oldFile: null
-  /scui/src/views/website/feedback:
-    newFile: !uuid '9425a224ee5bf77c43b0ff9b9bcba54992849d4d'
-    oldFile: null
-  /scui/src/views/website/feedback/add.vue:
-    newFile: !uuid '23a484ea555856385001e590316c3c6ea23aac65'
-    oldFile: null
-  /scui/src/views/website/feedback/index.vue:
-    newFile: !uuid '0eff001c3a2b11f87d1b2f394dd54a60e7253dc4'
-    oldFile: null
-  /scui/src/views/website/feedback/save.vue:
-    newFile: !uuid '3166c37aabd11a39d0fa0ab9660aea4e228275ea'
-    oldFile: null
-  /scui/src/views/website/friendLink:
-    newFile: !uuid 'd2382443fe96761c15a5ab4770f6bf4e99b537f7'
-    oldFile: null
-  /scui/src/views/website/friendLink/add.vue:
-    newFile: !uuid '2f2968bd5c599852f4e871e4b96a0e37980016d9'
-    oldFile: null
-  /scui/src/views/website/friendLink/index.vue:
-    newFile: !uuid '091e4817a04183c44d5fde694d751ad5ae59fd59'
-    oldFile: null
-  /scui/src/views/website/friendLink/save.vue:
-    newFile: !uuid '37cd6dacd9540ea9fd8282b3f9c1cd5af55fb20c'
-    oldFile: null
-  /scui/src/views/website/jobOffers:
-    newFile: !uuid '005d769548fa23d77c919dddbeb74454063754f6'
-    oldFile: null
-  /scui/src/views/website/jobOffers/add.vue:
-    newFile: !uuid 'f040c0acbdac8ffd6fa1377de392f4a3c5d98d5c'
-    oldFile: null
-  /scui/src/views/website/jobOffers/index.vue:
-    newFile: !uuid 'd4fba5831b151b8fed22ebca1bd20a6a462ad3b6'
-    oldFile: null
-  /scui/src/views/website/jobOffers/save.vue:
-    newFile: !uuid '1908bb7d5e8c88ebe58086a9cfb08555300c02b6'
-    oldFile: null
-  /scui/src/views/website/lang:
-    newFile: !uuid '835cb39d06894ab2a77bdb44dee7ecd6390f15c7'
-    oldFile: null
-  /scui/src/views/website/lang/add.vue:
-    newFile: !uuid 'fdb1bc0a33dfe1dc1b2e432089df77994ddc8f6c'
-    oldFile: null
-  /scui/src/views/website/lang/index.vue:
-    newFile: !uuid 'ea514f9264c535c4b2b8808c9f9e0fd5bd0f73aa'
-    oldFile: null
-  /scui/src/views/website/lang/save.vue:
-    newFile: !uuid 'df7682c2b8cd71433eda293606d857b9f5e5e3fd'
-    oldFile: null
-  /scui/src/views/website/message:
-    newFile: !uuid 'ed6b3cade4f11138489b4a5ffaec926e20054a37'
-    oldFile: null
-  /scui/src/views/website/message/add.vue:
-    newFile: !uuid '6ff899551d897a75466210e14b64aa32b6da5598'
-    oldFile: null
-  /scui/src/views/website/message/deal.vue:
-    newFile: !uuid '4c7026e91f6a5137c0132217b058c1689b3fda59'
-    oldFile: null
-  /scui/src/views/website/message/index.vue:
-    newFile: !uuid '5db765f4e803285d5568c150dbc3c062aee2c0ef'
-    oldFile: null
-  /scui/src/views/website/message/save.vue:
-    newFile: !uuid '18a61fd02e8ae4f1bae7dcc41a6a56e9aa880b6d'
-    oldFile: null
-  /scui/src/views/website/news:
-    newFile: !uuid '3fbef21b08e960c29cbc84c52b06a15743c49971'
-    oldFile: null
-  /scui/src/views/website/news/add.vue:
-    newFile: !uuid '1a272879731fc606f00a7094f5a3fd54904aa5fe'
-    oldFile: null
-  /scui/src/views/website/news/index.vue:
-    newFile: !uuid '2f63b75dc2d9b00313bac0e45c49ba6f6798cb08'
-    oldFile: null
-  /scui/src/views/website/news/save.vue:
-    newFile: !uuid '69ec7456502e3da276560904604f4fa32278f8b5'
-    oldFile: null
-  /scui/src/views/website/newsCate:
-    newFile: !uuid '06fa22489c7d635b75480f143d9fdc0c1783e801'
-    oldFile: null
-  /scui/src/views/website/newsCate/add.vue:
-    newFile: !uuid '771480f6b68065e08c49789a0742fe12163869e3'
-    oldFile: null
-  /scui/src/views/website/newsCate/index.vue:
-    newFile: !uuid 'b652b7ee8671f97deefd0c45469417e8af247e97'
-    oldFile: null
-  /scui/src/views/website/newsCate/save.vue:
-    newFile: !uuid 'a35cb0890400f68df9cce482706693a2a7edc3fb'
-    oldFile: null
-  /scui/src/views/website/platform:
-    newFile: !uuid '4f302e0ab4a71438f31509f8d1d780f33ba2b6d5'
-    oldFile: null
-  /scui/src/views/website/platform/add.vue:
-    newFile: !uuid 'ba58fbed8e468cab13aef050dba78adcd3a6d854'
-    oldFile: null
-  /scui/src/views/website/platform/index.vue:
-    newFile: !uuid 'afeacb1ac32384fbb82a000ef9baeafb5f42c73a'
-    oldFile: null
-  /scui/src/views/website/platform/save.vue:
-    newFile: !uuid '7a182e9677a08da6c36afb6e84417ddb92b454af'
-    oldFile: null
-  /scui/src/views/website/product:
-    newFile: !uuid '2bb6a23d9e5026f419cc1dbe8f12a04db9272aad'
-    oldFile: null
-  /scui/src/views/website/product/add.vue:
-    newFile: !uuid 'a2e1992c55d65fd5b46f61118c7b7c8f144a29a2'
-    oldFile: null
-  /scui/src/views/website/product/index.vue:
-    newFile: !uuid '0c64501d782c5ff9108c7081f91f065a4e4314a5'
-    oldFile: null
-  /scui/src/views/website/product/save.vue:
-    newFile: !uuid 'bdbfedba0d9781721cc07cd5689a530983d73d5c'
-    oldFile: null
-  /scui/src/views/website/productCate:
-    newFile: !uuid '06fa22489c7d635b75480f143d9fdc0c1783e801'
-    oldFile: null
-  /scui/src/views/website/productCate/add.vue:
-    newFile: !uuid '771480f6b68065e08c49789a0742fe12163869e3'
-    oldFile: null
-  /scui/src/views/website/productCate/index.vue:
-    newFile: !uuid 'b652b7ee8671f97deefd0c45469417e8af247e97'
-    oldFile: null
-  /scui/src/views/website/productCate/save.vue:
-    newFile: !uuid 'a35cb0890400f68df9cce482706693a2a7edc3fb'
-    oldFile: null
-  /scui/src/views/website/seo:
-    newFile: !uuid '6b3fc328c52faa0eb1fe3042088a910cd67b08b5'
-    oldFile: null
-  /scui/src/views/website/seo/add.vue:
-    newFile: !uuid '726348a9213bb0f0c1e74f5241d0a982bcdea6fa'
-    oldFile: null
-  /scui/src/views/website/seo/index.vue:
-    newFile: !uuid 'c322b2793e2f00489b168d497262b35a563deb31'
-    oldFile: null
-  /scui/src/views/website/seo/save.vue:
-    newFile: !uuid '8999022d0364ec818871d70f7cc74737492dbacf'
-    oldFile: null
-  /scui/src/views/website/video:
-    newFile: !uuid '7b7d51ab634e7dff28c9cd66bdc2d99f2e06b4be'
-    oldFile: null
-  /scui/src/views/website/video/add.vue:
-    newFile: !uuid 'd85a66883dd90f4a6a82889c1d8e0dcb205c14b7'
-    oldFile: null
-  /scui/src/views/website/video/index.vue:
-    newFile: !uuid 'ebfa2a0c3ef0fe4b5985665d9cc7a79af9377c31'
-    oldFile: null
-  /scui/src/views/website/video/save.vue:
-    newFile: !uuid 'e38a5b303fe37c8d99d847b4b1f6a7148e745cf9'
-    oldFile: null
-  /scui/src/views/website/videoCate:
-    newFile: !uuid '7a732c5579016c2892e0deaf598243bd119af9a8'
-    oldFile: null
-  /scui/src/views/website/videoCate/add.vue:
-    newFile: !uuid '2bed3043dc0f7bcb9fe592e5eeed9f57e43df98f'
-    oldFile: null
-  /scui/src/views/website/videoCate/index.vue:
-    newFile: !uuid '7d27d3980fb92747934b960b532ddaf08e4c40fa'
-    oldFile: null
-  /scui/src/views/website/videoCate/save.vue:
-    newFile: !uuid '76c0c524c53a6fd59f56d8ccdfbf44643604504a'
-    oldFile: null
-  /scui/vue.config.js:
-    newFile: !uuid '00ff08b653671fe37f757b7e3f1ab9c39f9a705c'
-    oldFile: null
   /webman:
-    newFile: !uuid 'd1687ecf9f999bf7802f4fa0f3c1824d1dc7b5eb'
+    newFile: !uuid '6fc0361b9c6c6d6a3944bec57c6ad0774d6f2b85'
+    oldFile: !uuid 'd1687ecf9f999bf7802f4fa0f3c1824d1dc7b5eb'
+  /webman/.gitignore:
+    newFile: !uuid '030785391c214c9d09f5d948dfb6d8f1b6f55247'
     oldFile: null
-  /webman/doc:
-    newFile: !uuid 'a73d1c20ce0f6af5a192f2b37129ffdac36314a9'
+  /webman/LICENSE:
+    newFile: !uuid '2c6629291ce54a674ec680817983cc5cab06c113'
     oldFile: null
-  /webman/doc/images:
-    newFile: !uuid '7a0c1c2881ad915f14049adb4b187f8da53cdce4'
+  /webman/README.md:
+    newFile: !uuid '9538cd90d3fe97ce2b5999f2bf8ae57075af5c59'
     oldFile: null
-  /webman/doc/images/1.png:
-    newFile: !uuid '088906298107ea0620f1200beb5eaad20d45ba37'
+  /webman/app:
+    newFile: !uuid '59817e51920a4c05348f60476e19d2fa00ffa661'
     oldFile: null
-  /webman/doc/images/2.png:
-    newFile: !uuid 'afd370ee26c4c4cb14bb3e192c2cabee3de51738'
+  /webman/app/controller:
+    newFile: !uuid '28c7426a8a878a7621e215d0d390322cc2fe3c54'
     oldFile: null
-  /webman/doc/images/3.png:
-    newFile: !uuid 'bdeafeed153fc598d4c5875971725435097c4736'
+  /webman/app/controller/IndexController.php:
+    newFile: !uuid '435a18299b0593e09f5fb9ad8293830ee406b1f8'
     oldFile: null
-  /webman/doc/images/4.png:
-    newFile: !uuid '4ebee2ba4bd5a689da610deb57984cb7dc499b00'
+  /webman/app/functions.php:
+    newFile: !uuid '5c9c58dacdc270a775130325a08f15af713e1ba9'
     oldFile: null
-  /webman/doc/images/5.png:
-    newFile: !uuid '661ad8bfbb0724a1d314836c99b77c58a9a2171d'
+  /webman/app/middleware:
+    newFile: !uuid '065f30d65f886650e71166de166122309bc9539f'
     oldFile: null
-  /webman/doc/images/6.png:
-    newFile: !uuid 'e5587573fe6c6be5e6b4218a5b6500ada7fe29eb'
+  /webman/app/middleware/StaticFile.php:
+    newFile: !uuid 'eb3e33c678ec442dd9187328f8faa1e821b3e259'
     oldFile: null
-  /webman/doc/images/7.png:
-    newFile: !uuid 'bfe04cf86478ff0696fad24bd59f15ccb9ed1481'
+  /webman/app/model:
+    newFile: !uuid '1ac1a7ad9a1e2fe634e98e7af645098e9ebd5fa6'
     oldFile: null
-  /webman/doc/images/8.png:
-    newFile: !uuid 'ee5fe45325cd62d9a0c66fc5da94a84a5ca263db'
+  /webman/app/model/Test.php:
+    newFile: !uuid '92d70e38d6bfda0f0bf28ec52e38f471a753a89e'
     oldFile: null
-  /webman/doc/sql_bak:
-    newFile: !uuid '23be614b776dfd609e1fc9e0dd12f17a0c9449b4'
+  /webman/app/view:
+    newFile: !uuid 'ace1afd25c79b528f2b3d6fa48efe6e3580f84f5'
     oldFile: null
-  /webman/doc/sql_bak/web-2023-07-29.sql:
-    newFile: !uuid 'e1deddd161675cabb763b0e5cd09428076bf841f'
+  /webman/app/view/index:
+    newFile: !uuid '6fe4e7d8a32ee6e2755a837c6da58a0b0c69c45d'
     oldFile: null
-gitCommitId: !uuid 'c61e766061eccda3c52a74952efcc81fc27f0bed'
+  /webman/app/view/index/view.html:
+    newFile: !uuid '67ebb26d8a484f825a8efc3513f6dfbb130e8ade'
+    oldFile: null
+  /webman/composer.json:
+    newFile: !uuid '2bf1db960a56f2fb3847bc58b3b83eed49d49e27'
+    oldFile: null
+  /webman/composer.lock:
+    newFile: !uuid '777ee73b6edac5cdfadac6cf13cc6d19cb062772'
+    oldFile: null
+  /webman/config:
+    newFile: !uuid '0eecfd26bcb36c32e9cd82c88e859aba4f603ab6'
+    oldFile: null
+  /webman/config/app.php:
+    newFile: !uuid 'f26e358440f2ff2b7a9f903fe345ec80d0933729'
+    oldFile: null
+  /webman/config/autoload.php:
+    newFile: !uuid '69a8135e4228a4d35111f72c60eba14adc81d5cf'
+    oldFile: null
+  /webman/config/bootstrap.php:
+    newFile: !uuid '44054e013d4e864333b8871743f15ca93d27520c'
+    oldFile: null
+  /webman/config/container.php:
+    newFile: !uuid '106b7b4a37e0066b5cf515240a65ee9caf0d747a'
+    oldFile: null
+  /webman/config/database.php:
+    newFile: !uuid '7dc463a6ca95328d889c19e8adb3e61d639d09b8'
+    oldFile: null
+  /webman/config/dependence.php:
+    newFile: !uuid '8e964edabcb6ba3ebce02219fb84067c36380824'
+    oldFile: null
+  /webman/config/exception.php:
+    newFile: !uuid 'f2aede33240fefffecc78bbfd716fac58c2fd58a'
+    oldFile: null
+  /webman/config/log.php:
+    newFile: !uuid '7f05de574f38580b47324bd4d65e4dbedd05f994'
+    oldFile: null
+  /webman/config/middleware.php:
+    newFile: !uuid '8e964edabcb6ba3ebce02219fb84067c36380824'
+    oldFile: null
+  /webman/config/process.php:
+    newFile: !uuid 'f94d27fe9b34183cfab1ca7bb4a7a1a377740e51'
+    oldFile: null
+  /webman/config/redis.php:
+    newFile: !uuid '2f9757a8d47d2f2569dc53c5717a855facb04771'
+    oldFile: null
+  /webman/config/route.php:
+    newFile: !uuid 'a5064fca9946cc30b8a0e2594a0b4dc0b92d4f73'
+    oldFile: null
+  /webman/config/server.php:
+    newFile: !uuid 'f55ce3c4c3f91ea55314868520a1dbfa3a6a926f'
+    oldFile: null
+  /webman/config/session.php:
+    newFile: !uuid '043f8c4545fc471758c939f0b27e34b955dfadc4'
+    oldFile: null
+  /webman/config/static.php:
+    newFile: !uuid '2f76cf38d4209c6d750349061e33dd7f97d94bb1'
+    oldFile: null
+  /webman/config/translation.php:
+    newFile: !uuid '96589b2b4c2c7ea58e43014a783101ad7ae30ffa'
+    oldFile: null
+  /webman/config/view.php:
+    newFile: !uuid 'e3a7b8561c31e5b9960c6cc13fdc6a5396a9444e'
+    oldFile: null
+  /webman/process:
+    newFile: !uuid '3df71744e63281c9ddb71976125c823abeb1bada'
+    oldFile: null
+  /webman/process/Monitor.php:
+    newFile: !uuid '92b371643ac4d971c733146d507d66503426d086'
+    oldFile: null
+  /webman/public:
+    newFile: !uuid 'e30da77aed54e7285f8462cf887a8d0ee6f46144'
+    oldFile: null
+  /webman/public/404.html:
+    newFile: !uuid '2bde119b9f9464d92e606426ded384bc5cd1daed'
+    oldFile: null
+  /webman/public/favicon.ico:
+    newFile: !uuid 'b9f722e0eeed8dc7f3639bd3295a7b0376b98eca'
+    oldFile: null
+  /webman/runtime:
+    newFile: !uuid 'e86f39fcfafb05aa7c050b03f8bdacd4ce8bc834'
+    oldFile: null
+  /webman/runtime/.gitignore:
+    newFile: !uuid '1283e48e9b9e58e6e255052dac307f7883099917'
+    oldFile: null
+  /webman/runtime/logs:
+    newFile: !uuid '0fdd52995b5301ea8e028222ae7d7e7578a9f8e8'
+    oldFile: null
+  /webman/runtime/logs/.gitignore:
+    newFile: !uuid 'c96a04f008ee21e260b28f7701595ed59e2839e3'
+    oldFile: null
+  /webman/runtime/views:
+    newFile: !uuid '96233b34ccba706a9f89dca87a9282a3cd836e0a'
+    oldFile: null
+  /webman/runtime/views/.gitignore:
+    newFile: !uuid 'd6b7ef32c8478a48c3994dcadc86837f4371184d'
+    oldFile: null
+  /webman/start.php:
+    newFile: !uuid '489e4470a5278bbd892e8fc14fb64a247767e0fe'
+    oldFile: null
+  /webman/support:
+    newFile: !uuid '2ae21dab85a28abb176c44023a70ade14d02e141'
+    oldFile: null
+  /webman/support/Request.php:
+    newFile: !uuid 'e3f6ac370d58c41579a2a6f93944c71fbee0cc35'
+    oldFile: null
+  /webman/support/Response.php:
+    newFile: !uuid '9bc4e1eb4ee4aa754f0cbca967b75d776567cecd'
+    oldFile: null
+  /webman/support/bootstrap.php:
+    newFile: !uuid 'd9471e6abca73cc25df84b8083ecfd54f85fcd8f'
+    oldFile: null
+  /webman/support/helpers.php:
+    newFile: !uuid 'f6d25b58c5205805061aa243b7a1e4e866c1e237'
+    oldFile: null
+  /webman/windows.bat:
+    newFile: !uuid 'f07ce5328abd94a22d4aa352598c2c38f99748ba'
+    oldFile: null
+  /webman/windows.php:
+    newFile: !uuid 'd1975d62f92abce4a5e62d46c8d60fe4b89698d9'
+    oldFile: null
+gitCommitId: !uuid 'd4eeeb16237f187685fc8da23b98396f60030453'
 renames: {
   }
-revisionId: 2
+revisionId: 3
