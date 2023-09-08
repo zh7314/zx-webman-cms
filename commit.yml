@@ -3,45 +3,18 @@ branches: {
   }
 fileChange:
   /webman:
-    newFile: !uuid 'ea6ad2e6a8994f4e4a3a4d42b740efbfa2c25e56'
-    oldFile: !uuid 'a41700082a7e6119acb747e12a08651f325605f8'
+    newFile: !uuid '1db4215ce7870c5134d5b6c48bb69eb30597861f'
+    oldFile: !uuid 'ea6ad2e6a8994f4e4a3a4d42b740efbfa2c25e56'
   /webman/app:
-    newFile: !uuid 'bb7b30aa03fc216cbfefc2e55cd72f068ddac883'
-    oldFile: !uuid '20eec060dd066cb61b86ec25b8098db6a084cf62'
-  /webman/app/controller:
-    newFile: !uuid '051e5780e1516a1aec28836dc4a2b408769bbe50'
-    oldFile: !uuid '885579ea1efbdea21fe211e449dbec7c49c636b7'
-  /webman/app/controller/Web:
-    newFile: !uuid '01ae3cd933fb92b5b0996f7234f53d6ded5f4c6b'
-    oldFile: !uuid '947e548e995d66b0d7b607df98319b2d8390928f'
-  /webman/app/controller/Web/IndexController.php:
-    newFile: !uuid 'bb01364fefd575fe94a99b4471ab918e936424cd'
-    oldFile: !uuid '22872fcf2c37fc9a19d30f28b760746bca093c6f'
+    newFile: !uuid '0f68ec4b2f5338f60c05df6593500077dcbeeb73'
+    oldFile: !uuid 'bb7b30aa03fc216cbfefc2e55cd72f068ddac883'
   /webman/app/middleware:
-    newFile: !uuid 'ada519511121ab354329504c64960b9900422cac'
-    oldFile: !uuid '43ad26bcb73864e821b80d165e07a30ca985875e'
+    newFile: !uuid 'f19d518a1daf2bba636d4cfa5a349c415f83fc8e'
+    oldFile: !uuid 'ada519511121ab354329504c64960b9900422cac'
   /webman/app/middleware/CrossDomain.php:
-    newFile: !uuid 'f0e7e45329bfd2cbb39f608dff1984aec48e450d'
-    oldFile: !uuid '18d4ed4a38515778a76677a3ebeee2a59c64cca6'
-  /webman/app/service:
-    newFile: !uuid '1795879362f21cf4d0ad85b56921fc84020bc4d7'
-    oldFile: !uuid '541ffc3298c84fec69664d69bec430e5b7fc64c4'
-  /webman/app/service/Admin:
-    newFile: !uuid 'c4ed9fe47f28dd20593ffcce928f54486df24082'
-    oldFile: !uuid '0c2c0009df19b3f00c8f15cb4bfc5bc0d4b4f0dd'
-  /webman/app/service/Admin/CommonService.php:
-    newFile: !uuid '2783ed09939ced934402b2ffd2e87cbd1f9c6b9e'
-    oldFile: !uuid 'ae3e57c6efe4fc47a027c03ef458bf1b239bcfb0'
-  /webman/config:
-    newFile: !uuid 'e1882bcb44a08c2d32da2588e861650747bc73c8'
-    oldFile: !uuid '81619a185af0707a975eba3618f4bf03e7bce95c'
-  /webman/config/middleware.php:
-    newFile: !uuid 'bd5fd06164e8532d410fe6aa1801b700cc005127'
-    oldFile: !uuid '8e964edabcb6ba3ebce02219fb84067c36380824'
-  /webman/config/route.php:
-    newFile: !uuid 'ebd7e6e542490678ef8f212a87d5afd3f020cf4e'
-    oldFile: !uuid 'bf6e0e50442b457a9e6a3848becfccc15ce3c66b'
-gitCommitId: !uuid 'db089c96c9dc90acb91258555876f759c4a201e4'
+    newFile: !uuid '2a63989b9790583807ebd10445cc03355adc232e'
+    oldFile: !uuid 'f0e7e45329bfd2cbb39f608dff1984aec48e450d'
+gitCommitId: !uuid '68d8bea8a20e5eaf2da52080022733e834d498cd'
 renames: {
   }
-revisionId: 11
+revisionId: 12
