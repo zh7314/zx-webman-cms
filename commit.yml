@@ -2,74 +2,13 @@
 branches: {
   }
 fileChange:
-  /images:
-    newFile: !uuid '7a0c1c2881ad915f14049adb4b187f8da53cdce4'
-    oldFile: null
-  /images/1.png:
-    newFile: !uuid '088906298107ea0620f1200beb5eaad20d45ba37'
-    oldFile: null
-  /images/2.png:
-    newFile: !uuid 'afd370ee26c4c4cb14bb3e192c2cabee3de51738'
-    oldFile: null
-  /images/3.png:
-    newFile: !uuid 'bdeafeed153fc598d4c5875971725435097c4736'
-    oldFile: null
-  /images/4.png:
-    newFile: !uuid '4ebee2ba4bd5a689da610deb57984cb7dc499b00'
-    oldFile: null
-  /images/5.png:
-    newFile: !uuid '661ad8bfbb0724a1d314836c99b77c58a9a2171d'
-    oldFile: null
-  /images/6.png:
-    newFile: !uuid 'e5587573fe6c6be5e6b4218a5b6500ada7fe29eb'
-    oldFile: null
-  /images/7.png:
-    newFile: !uuid 'bfe04cf86478ff0696fad24bd59f15ccb9ed1481'
-    oldFile: null
-  /images/8.png:
-    newFile: !uuid 'ee5fe45325cd62d9a0c66fc5da94a84a5ca263db'
-    oldFile: null
-  /webman:
-    newFile: !uuid '66a4add6ca1b2e373f44df3fdd35925b0b2d0864'
-    oldFile: !uuid '70a97b9af30613dab355d95f64801f84bdc0ed40'
-  /webman/doc:
-    newFile: !uuid '607f99d0b646368bde2a00ab83454e9997428984'
-    oldFile: !uuid 'a73d1c20ce0f6af5a192f2b37129ffdac36314a9'
-  /webman/doc/images:
-    newFile: null
-    oldFile: !uuid '7a0c1c2881ad915f14049adb4b187f8da53cdce4'
-  /webman/doc/images/1.png:
-    newFile: null
-    oldFile: !uuid '088906298107ea0620f1200beb5eaad20d45ba37'
-  /webman/doc/images/2.png:
-    newFile: null
-    oldFile: !uuid 'afd370ee26c4c4cb14bb3e192c2cabee3de51738'
-  /webman/doc/images/3.png:
-    newFile: null
-    oldFile: !uuid 'bdeafeed153fc598d4c5875971725435097c4736'
-  /webman/doc/images/4.png:
-    newFile: null
-    oldFile: !uuid '4ebee2ba4bd5a689da610deb57984cb7dc499b00'
-  /webman/doc/images/5.png:
-    newFile: null
-    oldFile: !uuid '661ad8bfbb0724a1d314836c99b77c58a9a2171d'
-  /webman/doc/images/6.png:
-    newFile: null
-    oldFile: !uuid 'e5587573fe6c6be5e6b4218a5b6500ada7fe29eb'
-  /webman/doc/images/7.png:
-    newFile: null
-    oldFile: !uuid 'bfe04cf86478ff0696fad24bd59f15ccb9ed1481'
-  /webman/doc/images/8.png:
-    newFile: null
-    oldFile: !uuid 'ee5fe45325cd62d9a0c66fc5da94a84a5ca263db'
-gitCommitId: !uuid 'f621f9e0ac13f3da460a2fc486be5ad0e06df582'
-renames:
-  /images/1.png: /webman/doc/images/1.png
-  /images/2.png: /webman/doc/images/2.png
-  /images/3.png: /webman/doc/images/3.png
-  /images/4.png: /webman/doc/images/4.png
-  /images/5.png: /webman/doc/images/5.png
-  /images/6.png: /webman/doc/images/6.png
-  /images/7.png: /webman/doc/images/7.png
-  /images/8.png: /webman/doc/images/8.png
-revisionId: 14
+  /README.en.md:
+    newFile: !uuid '15838a3bb90005b63c56b3cdce962700f31d1998'
+    oldFile: !uuid 'cce4657daa4475154ef2c6849595979477efc286'
+  /README.md:
+    newFile: !uuid '4761f1665319980d723f60626dabccff45ddde58'
+    oldFile: !uuid 'bf5296c2431286edbcbea10e1706a3f1cc93b4a0'
+gitCommitId: !uuid '0b40cd493699731178724969c0ee46b010aa5af5'
+renames: {
+  }
+revisionId: 15
