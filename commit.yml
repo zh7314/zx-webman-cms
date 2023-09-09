@@ -3,42 +3,24 @@ branches: {
   }
 fileChange:
   /webman:
-    newFile: !uuid '6eb164ccc601c3e84b07e7c7794ffc483f44888c'
-    oldFile: !uuid 'a487e33474ea38fa3a7fb89b9b7bda96d5e5a1fd'
+    newFile: !uuid 'b582df1f02713f9358f1a17bf0a9b8ff6684f3a3'
+    oldFile: !uuid '6eb164ccc601c3e84b07e7c7794ffc483f44888c'
   /webman/app:
-    newFile: !uuid '023bfca47f674e602fac0d676cbd63f11e070c70'
-    oldFile: !uuid '283e519962d9fb9449289a9a3fc6373a7f165f6e'
-  /webman/app/controller:
-    newFile: !uuid '4ae9441a93bf328d607da1243bcf688c1866d4c9'
-    oldFile: !uuid '2af6a447837b348a66277b0367aabb3d95b68505'
-  /webman/app/controller/Admin:
-    newFile: !uuid '686fcfd5e48a0c56076d0d6fa52a12eabb135f0b'
-    oldFile: !uuid 'c685acf7ff699091202f6cf3fb4a88638778c398'
-  /webman/app/controller/Admin/IndexController.php:
-    newFile: !uuid '17288a4259588f9319cefe3b2c4d87660375922d'
-    oldFile: !uuid '95ebbcd2e0a4cb5375e230a722989f3cc561f047'
-  /webman/app/controller/Web:
-    newFile: !uuid '19b1f454656fa5973ac1a799aa2051131fd64b16'
-    oldFile: !uuid '01ae3cd933fb92b5b0996f7234f53d6ded5f4c6b'
-  /webman/app/controller/Web/TestController.php:
-    newFile: !uuid 'f8f25b85762361e2e09eb2e921482c7ce3c71328'
-    oldFile: !uuid 'b636ecc54038d282c3b74f6074d8fe378397433e'
+    newFile: !uuid '60be269a8e2ccada9d94f12ba63e4c12c1f47b68'
+    oldFile: !uuid '023bfca47f674e602fac0d676cbd63f11e070c70'
   /webman/app/middleware:
-    newFile: !uuid 'ed4a71d8b520433000b0139eb8d1d027db9057e8'
-    oldFile: !uuid '5f2e3ff07ead37a1c99f08a71aaab8347c5104d4'
+    newFile: !uuid 'e90bbcb268c41b803a22f6f49a27891a4a5cf0fc'
+    oldFile: !uuid 'ed4a71d8b520433000b0139eb8d1d027db9057e8'
   /webman/app/middleware/AdminCheck.php:
-    newFile: !uuid '4155637dd23522d4dfbcdefefd1c131b809c8f7f'
-    oldFile: !uuid '1c2b207b59d2f181aeea45aba5030ed18f723c07'
-  /webman/app/service:
-    newFile: !uuid 'af377a9d145f7d92d758753ab517133edb1f3a42'
-    oldFile: !uuid '1795879362f21cf4d0ad85b56921fc84020bc4d7'
-  /webman/app/service/Admin:
-    newFile: !uuid '7fc2f1d9554ff913d4c8cf8c52b02a609d335fe5'
-    oldFile: !uuid 'c4ed9fe47f28dd20593ffcce928f54486df24082'
-  /webman/app/service/Admin/LoginService.php:
-    newFile: !uuid 'b71d87159e562297cca5806dccec7c349d0c40d3'
-    oldFile: !uuid '2fdd1653c09263ad97faac657eefadc6b02f6a29'
-gitCommitId: !uuid '25b22d04ff521c95aea6ab79a580a990381ff957'
+    newFile: !uuid 'f1d4c93a9c6b1af636d9402aea0919cb2899984d'
+    oldFile: !uuid '4155637dd23522d4dfbcdefefd1c131b809c8f7f'
+  /webman/app/middleware/AdminLog.php:
+    newFile: !uuid 'fb1fd3ab3699e930a5ed2899f7fc518634c916ff'
+    oldFile: !uuid '838520806212fc39b8a503af6795e561f44c13e1'
+  /webman/app/middleware/ApiLog.php:
+    newFile: !uuid '00cc52d2e796bc4db1371d67cde829eab97f6cf5'
+    oldFile: !uuid '847b14b4173a4ff2b7e73607df6b035f6954d787'
+gitCommitId: !uuid '175bd5568cd4a6f6b394c2e63b6223943dc14fac'
 renames: {
   }
-revisionId: 19
+revisionId: 20
