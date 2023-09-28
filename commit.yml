@@ -3,24 +3,123 @@ branches: {
   }
 fileChange:
   /scui:
-    newFile: !uuid '27c4a68192d7ddf82c854e772f988de192d10736'
-    oldFile: !uuid '73e1170dfb2b50a933b6dc26f4227b526d48cc6a'
+    newFile: !uuid '0677a1197603e511606e4713e4d19d21e0e25b7c'
+    oldFile: !uuid '27c4a68192d7ddf82c854e772f988de192d10736'
   /scui/src:
-    newFile: !uuid '613d6c51315a8e060e2c0a5b1e63c81dfeb5faad'
-    oldFile: !uuid '7581726997f8fc72725d1d87733c4e4a8cb8a08c'
+    newFile: !uuid 'd1dd710786e214510e6c95271ded02fd891eff63'
+    oldFile: !uuid '613d6c51315a8e060e2c0a5b1e63c81dfeb5faad'
   /scui/src/views:
-    newFile: !uuid 'b15aa2a1ca209dc2e14a28748e181e128c5c6a29'
-    oldFile: !uuid '66ac8c544100e8792b3bb4a191fc6ae5507c599f'
-  /scui/src/views/login:
-    newFile: !uuid '3e687715a807eeec4d6ef0abe97b0feaecce8369'
-    oldFile: !uuid 'aeea304f783cfc4bf8f64401b397b9df317f79f6'
-  /scui/src/views/login/components:
-    newFile: !uuid 'de02b6dffa8e06dbe7bf0ab74ff85f20ff926f09'
-    oldFile: !uuid '518139de45879b9d0165a4597c4dded60dfeb347'
-  /scui/src/views/login/components/passwordForm.vue:
-    newFile: !uuid '53351c3fb52125a74bcf486071341f332e133274'
-    oldFile: !uuid 'addb982ddc9ba58ef654e8d8870c37fdd73a62b9'
-gitCommitId: !uuid 'a9905db2488d9413009285eb12e23bfeb4567a0c'
+    newFile: !uuid '1afdf501fd48be9bd8fbaf55029d2057e6d75656'
+    oldFile: !uuid 'b15aa2a1ca209dc2e14a28748e181e128c5c6a29'
+  /scui/src/views/website:
+    newFile: !uuid 'a12898c700ef37a3c7b213da8d3bf128a97ea532'
+    oldFile: !uuid '2627fbca6a487f7a92c3ca365644382acbc3c59d'
+  /scui/src/views/website/banner:
+    newFile: !uuid '67a70c46736b6aa64e736189e0a4ef8e7209ff17'
+    oldFile: !uuid 'd23317195ed120668544e734dec2466cd0cb862c'
+  /scui/src/views/website/banner/add.vue:
+    newFile: !uuid '7ac20674e819bed8cc3db615fae9160725f7bc24'
+    oldFile: !uuid 'c43c50207178fed3016d1722c702960c452db93d'
+  /scui/src/views/website/banner/index.vue:
+    newFile: !uuid '6fa59b6e0cf2681f94e5435e86cb0f8d7c2fbe6a'
+    oldFile: !uuid 'ad96e2cad73cb475fd1aaa4bbff6c95c5fca7c4b'
+  /scui/src/views/website/banner/save.vue:
+    newFile: !uuid 'de1e6426a8a7057f7cbab9cd4f788a38297dbde0'
+    oldFile: !uuid 'b34b0e70f016d4eb09ae23937f0c6a73e0fafa96'
+  /scui/src/views/website/bannerCate:
+    newFile: !uuid '8a679abb8a8042a832591f72958911854538a73e'
+    oldFile: !uuid 'd77fb309772ce6743838cc6e86d8346a42935225'
+  /scui/src/views/website/bannerCate/add.vue:
+    newFile: !uuid 'b0ca249e16e2c4da8353902fe61064a2ddfaf487'
+    oldFile: !uuid '95c08720e64aff31b6ea1d521dfd165f0b784f59'
+  /scui/src/views/website/bannerCate/save.vue:
+    newFile: !uuid '15265993747414f4760ef85daed48bda7982c228'
+    oldFile: !uuid '2155a49c0eee9d1a77d09e0240181e853a726a84'
+  /scui/src/views/website/download:
+    newFile: !uuid 'bc699bf385e4bf5cc9135b27690402b6bf4ba882'
+    oldFile: !uuid 'd0e17950085431e59c5433433b1371cae17c745e'
+  /scui/src/views/website/download/add.vue:
+    newFile: !uuid '685ab4181690df6d4f3c40ad70f07f5eb48c8474'
+    oldFile: !uuid '21ae343e9a3a56050ba0d9664ebd7b8a939790ba'
+  /scui/src/views/website/download/index.vue:
+    newFile: !uuid '6e8ff515ba0e3c6d9499f9c8f1022690fd3c6942'
+    oldFile: !uuid '16e4e8fda2dd1624ec2ea40c7dc4b239fd10cf76'
+  /scui/src/views/website/download/save.vue:
+    newFile: !uuid 'ddf3cc3d9c3a0834ce49bbf6e7ab87c7da45ecfe'
+    oldFile: !uuid 'f9b62a170d1b37cad61b7c46c7d4694dac00e500'
+  /scui/src/views/website/downloadCate:
+    newFile: !uuid '6c558e1fb0d2c6e0ef4fec4910521219f002201a'
+    oldFile: !uuid '5c556e6fc2465a1f6f8859a56e306b9cd4aae81e'
+  /scui/src/views/website/downloadCate/add.vue:
+    newFile: !uuid 'b7ced213d3d7cd107244c9391e713593b8007d00'
+    oldFile: !uuid 'b63986c3be9a10f5aeeef72e4ad89e44467dccc7'
+  /scui/src/views/website/downloadCate/save.vue:
+    newFile: !uuid '17da6986e81bcef5a448531821fc448ac70e8961'
+    oldFile: !uuid '7ed7c285a3671f531127a3da0428f05cbc818cb7'
+  /scui/src/views/website/news:
+    newFile: !uuid '9cc54bf7e27e1fc7b0f70a8cb4d218d92b91d842'
+    oldFile: !uuid '3fbef21b08e960c29cbc84c52b06a15743c49971'
+  /scui/src/views/website/news/add.vue:
+    newFile: !uuid '492ffc8196ed6dcfda342e0c1add272749985277'
+    oldFile: !uuid '1a272879731fc606f00a7094f5a3fd54904aa5fe'
+  /scui/src/views/website/news/index.vue:
+    newFile: !uuid '0c6ff57dce133f4dd3a1b9e588a0ee3902f56f0c'
+    oldFile: !uuid '2f63b75dc2d9b00313bac0e45c49ba6f6798cb08'
+  /scui/src/views/website/news/save.vue:
+    newFile: !uuid '0108d407bc9b8f6b3399816a1cd6fb517bb3c328'
+    oldFile: !uuid '69ec7456502e3da276560904604f4fa32278f8b5'
+  /scui/src/views/website/newsCate:
+    newFile: !uuid 'b2f1e83e8beb9d4512f0210d20613d0cfaa5ce79'
+    oldFile: !uuid '06fa22489c7d635b75480f143d9fdc0c1783e801'
+  /scui/src/views/website/newsCate/add.vue:
+    newFile: !uuid '63258fa494292326a7f77d789fbb6db6c657375d'
+    oldFile: !uuid '771480f6b68065e08c49789a0742fe12163869e3'
+  /scui/src/views/website/newsCate/save.vue:
+    newFile: !uuid 'db04cc63f13dc1a06e46dc81e8e9cdaa6ff493ae'
+    oldFile: !uuid 'a35cb0890400f68df9cce482706693a2a7edc3fb'
+  /scui/src/views/website/product:
+    newFile: !uuid '82b192145b2667f2a006a1adb0226e4904778a2a'
+    oldFile: !uuid '2bb6a23d9e5026f419cc1dbe8f12a04db9272aad'
+  /scui/src/views/website/product/add.vue:
+    newFile: !uuid '7b51cba8f519432520fa3f05f6559e1fb92b9de6'
+    oldFile: !uuid 'a2e1992c55d65fd5b46f61118c7b7c8f144a29a2'
+  /scui/src/views/website/product/index.vue:
+    newFile: !uuid 'e0a11dfd396639d628c868374ef42f83898549e6'
+    oldFile: !uuid '0c64501d782c5ff9108c7081f91f065a4e4314a5'
+  /scui/src/views/website/product/save.vue:
+    newFile: !uuid 'd6e7baedf39bec4b916e4a8efb83a003f9bf568d'
+    oldFile: !uuid 'bdbfedba0d9781721cc07cd5689a530983d73d5c'
+  /scui/src/views/website/productCate:
+    newFile: !uuid 'b2f1e83e8beb9d4512f0210d20613d0cfaa5ce79'
+    oldFile: !uuid '06fa22489c7d635b75480f143d9fdc0c1783e801'
+  /scui/src/views/website/productCate/add.vue:
+    newFile: !uuid '63258fa494292326a7f77d789fbb6db6c657375d'
+    oldFile: !uuid '771480f6b68065e08c49789a0742fe12163869e3'
+  /scui/src/views/website/productCate/save.vue:
+    newFile: !uuid 'db04cc63f13dc1a06e46dc81e8e9cdaa6ff493ae'
+    oldFile: !uuid 'a35cb0890400f68df9cce482706693a2a7edc3fb'
+  /scui/src/views/website/video:
+    newFile: !uuid '46f10960c84257d34749edb3a3ec50b8eca357bc'
+    oldFile: !uuid '7b7d51ab634e7dff28c9cd66bdc2d99f2e06b4be'
+  /scui/src/views/website/video/add.vue:
+    newFile: !uuid 'c35ed31c6752b8311226c808e34728cc5327bea1'
+    oldFile: !uuid 'd85a66883dd90f4a6a82889c1d8e0dcb205c14b7'
+  /scui/src/views/website/video/index.vue:
+    newFile: !uuid '66586a6045950b78da7940b030a0891f92d3b4ec'
+    oldFile: !uuid 'ebfa2a0c3ef0fe4b5985665d9cc7a79af9377c31'
+  /scui/src/views/website/video/save.vue:
+    newFile: !uuid 'b65c24481214feb09e72c97381f2e6c4157b611d'
+    oldFile: !uuid 'e38a5b303fe37c8d99d847b4b1f6a7148e745cf9'
+  /scui/src/views/website/videoCate:
+    newFile: !uuid '7d3bb90b1c664967abf6723ec85962628a3234b9'
+    oldFile: !uuid '7a732c5579016c2892e0deaf598243bd119af9a8'
+  /scui/src/views/website/videoCate/add.vue:
+    newFile: !uuid 'c47f6d8b82602182f85eb069e25d53e04d127c98'
+    oldFile: !uuid '2bed3043dc0f7bcb9fe592e5eeed9f57e43df98f'
+  /scui/src/views/website/videoCate/save.vue:
+    newFile: !uuid 'f4c11bd783842332dbf65f1c7555f71ef13b5f8e'
+    oldFile: !uuid '76c0c524c53a6fd59f56d8ccdfbf44643604504a'
+gitCommitId: !uuid '028df176d083142d9c7c477bd32fae609c7de0ef'
 renames: {
   }
-revisionId: 31
+revisionId: 32
