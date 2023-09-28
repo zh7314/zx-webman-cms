@@ -3,24 +3,24 @@ branches: {
   }
 fileChange:
   /scui:
-    newFile: !uuid '73e1170dfb2b50a933b6dc26f4227b526d48cc6a'
-    oldFile: !uuid 'edc84ed980e6476d2934514a2ea0e6a2f155a9ec'
+    newFile: !uuid '27c4a68192d7ddf82c854e772f988de192d10736'
+    oldFile: !uuid '73e1170dfb2b50a933b6dc26f4227b526d48cc6a'
   /scui/src:
-    newFile: !uuid '7581726997f8fc72725d1d87733c4e4a8cb8a08c'
-    oldFile: !uuid 'f58987693168743a47a08fdc25057a6ee56191f0'
+    newFile: !uuid '613d6c51315a8e060e2c0a5b1e63c81dfeb5faad'
+    oldFile: !uuid '7581726997f8fc72725d1d87733c4e4a8cb8a08c'
   /scui/src/views:
-    newFile: !uuid '66ac8c544100e8792b3bb4a191fc6ae5507c599f'
-    oldFile: !uuid 'd3adb4992352692310c22ff4a54754b8acc964b4'
-  /scui/src/views/website:
-    newFile: !uuid '2627fbca6a487f7a92c3ca365644382acbc3c59d'
-    oldFile: !uuid '9aa2dc91284efc6ef9574d50a7e43c6f82b5db53'
-  /scui/src/views/website/download:
-    newFile: !uuid 'd0e17950085431e59c5433433b1371cae17c745e'
-    oldFile: !uuid 'a79d0855b4dcb8e9d1e7ea0b258d9a01d528cc50'
-  /scui/src/views/website/download/save.vue:
-    newFile: !uuid 'f9b62a170d1b37cad61b7c46c7d4694dac00e500'
-    oldFile: !uuid 'cfce719aed467ed308d18e8a15fdd08eaad8c406'
-gitCommitId: !uuid '5fe74e9fd340dac5305bf541205c6fb68a7d7988'
+    newFile: !uuid 'b15aa2a1ca209dc2e14a28748e181e128c5c6a29'
+    oldFile: !uuid '66ac8c544100e8792b3bb4a191fc6ae5507c599f'
+  /scui/src/views/login:
+    newFile: !uuid '3e687715a807eeec4d6ef0abe97b0feaecce8369'
+    oldFile: !uuid 'aeea304f783cfc4bf8f64401b397b9df317f79f6'
+  /scui/src/views/login/components:
+    newFile: !uuid 'de02b6dffa8e06dbe7bf0ab74ff85f20ff926f09'
+    oldFile: !uuid '518139de45879b9d0165a4597c4dded60dfeb347'
+  /scui/src/views/login/components/passwordForm.vue:
+    newFile: !uuid '53351c3fb52125a74bcf486071341f332e133274'
+    oldFile: !uuid 'addb982ddc9ba58ef654e8d8870c37fdd73a62b9'
+gitCommitId: !uuid 'a9905db2488d9413009285eb12e23bfeb4567a0c'
 renames: {
   }
-revisionId: 30
+revisionId: 31
