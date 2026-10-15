@@ -22,6 +22,9 @@ services:
         HTTP_PROXY: "${BUILD_HTTP_PROXY:-}"
         HTTPS_PROXY: "${BUILD_HTTPS_PROXY:-}"
         NO_PROXY: "${BUILD_NO_PROXY:-localhost,127.0.0.1,mysql,redis}"
+        # 基础镜像 tag（浮动 tag php:8.3-cli-alpine 在部分网络下会卡住，默认固定小版本）
+        # 选 8.4：composer.lock 中 symfony/* v8.1 要求 php >= 8.4.1
+        PHP_IMAGE: "${PHP_IMAGE:-php:8.4-cli-alpine3.20}"
     image: zx-webman-cms:2.2.3
     container_name: cms-webman
     restart: unless-stopped
@@ -30,8 +33,14 @@ services:
       - "${APP_PORT:-8787}:8787"
     volumes:
       - ./:/app
-      # vendor 用数据卷隔离，避免与宿主机（Windows/macOS）的依赖互相污染
-      - vendor:/app/vendor
+      # 依赖直接复用宿主机已安装的 vendor/（依赖均为纯 PHP，跨平台无碍）。
+      # 这样容器首启无需联网执行 composer install：
+      #   zx/php-tools 在 packagist 上没有 dist 包，只能 git clone gitee，
+      #   而容器内直连 gitee 会被 ADAS 鉴权拦截（宿主机能成功是因为 git 配了代理）。
+      # 全新克隆、宿主机还没有 vendor/ 时，entrypoint 会自动回退执行 composer install
+      # （此时需要容器能访问 packagist 与 gitee，可自行配置代理）。
+      # 如需改用独立数据卷隔离依赖，打开下面这行即可：
+      # - vendor:/app/vendor
     environment:
       # workerman 监听（config/process.php）
       SERVER_LISTEN: "http://0.0.0.0:8787"

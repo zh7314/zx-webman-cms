@@ -1,10 +1,21 @@
 # ---------------------------------------------------------------------------
 # CMS（企业官网通用PHP后台管理系统） 运行镜像
-# 基础镜像与官方 webman 2.x 骨架一致：php:8.3-cli-alpine
+# 基础镜像：php 8.3 CLI（Alpine）
+#
+# 关于 tag 的说明：
+#   原先用浮动 tag `php:8.3-cli-alpine`，但在部分网络环境下该 tag 的
+#   manifest/层会一直卡在 "Pulling fs layer" 无法完成，故固定到小版本 tag。
+#   版本选 8.4 而非 8.3：composer.lock 是按 PHP 8.5 解析的，其中 symfony/* v8.1
+#   要求 php >= 8.4.1，PHP 8.3 会导致 composer install 失败。
+#   如需调整，可改下面的 ARG 或构建时传入：
+#     docker compose build --build-arg PHP_IMAGE=php:8.4-cli-alpine3.20
 # ---------------------------------------------------------------------------
-FROM composer:2 AS composer-bin
+ARG PHP_IMAGE=php:8.4-cli-alpine3.20
+ARG COMPOSER_IMAGE=composer:2
 
-FROM php:8.3-cli-alpine
+FROM ${COMPOSER_IMAGE} AS composer-bin
+
+FROM ${PHP_IMAGE}
 
 RUN mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
 

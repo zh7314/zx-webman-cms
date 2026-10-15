@@ -4,7 +4,7 @@
 写法以官方 webman 2.2 骨架为准。
 
 - 后端框架：[webman](https://github.com/walkor/webman) 2.2.3 / webman-framework 2.2.4
-- 运行环境：PHP >= 8.1（推荐 8.3）
+- 运行环境：PHP >= 8.4（`composer.lock` 中 `symfony/* v8.1` 要求 `php >= 8.4.1`；骨架自身仅需 8.1）
 - 数据库：MySQL 8.0（`doc/sql_bak/web-2023-07-29.sql`）
 - 缓存/会话：文件会话（`config/session.php`）+ Redis（`webman/redis`）
 - 前端：同级目录 `../scui`（SCUI 1.6.9）
@@ -66,8 +66,19 @@ docker compose logs -f webman
 | Redis | 127.0.0.1:63790 |
 
 - MySQL **首次**初始化时会自动导入 `doc/sql_bak/web-2023-07-29.sql`。
-- `vendor/` 使用独立数据卷，容器首次启动会自动执行 `composer install`。
+- `vendor/` 直接复用宿主机已安装的依赖（`./:/app` 挂载带进去），容器首启**不需要联网**。
+  全新克隆、宿主机还没有 `vendor/` 时，entrypoint 会自动执行 `composer install` 兜底。
 - 想重置数据：`docker compose down -v`（会删除数据库数据卷）。
+
+#### Docker 常见问题
+
+| 现象 | 原因与处理 |
+| --- | --- |
+| 拉 `php:8.3-cli-alpine` 一直卡在 `Pulling fs layer` | 该浮动 tag 在部分网络下取不到 manifest/层。已默认固定为 `php:8.4-cli-alpine3.20`；卡住时先重试，多数情况重试即可 |
+| 容器报 `Your lock file does not contain a compatible set of packages` | 基础镜像 PHP 版本低于 lock 要求。本工程 lock 是按 PHP 8.5 解析的，`symfony/* v8.1` 要求 **>= 8.4.1**，必须用 PHP 8.4+ 镜像 |
+| 容器报 `could not read Username for 'https://gitee.com'` | `zx/php-tools` 只有 gitee 源，容器直连会被鉴权拦截。复用宿主机 `vendor/` 即可规避；若必须容器内安装，给容器配代理 |
+| 构建时 `apk add` 慢 | 已把 apk 源换成阿里云镜像，国内直连可用，不需要代理 |
+| `33060` 端口被占用 | 用 `MYSQL_PORT=33061 docker compose up -d` 换端口；同理 `APP_PORT` / `REDIS_PORT` 均可覆盖 |
 
 ### 2.2 本机运行
 
