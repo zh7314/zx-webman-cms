@@ -1,0 +1,30 @@
+# 统一行尾策略：本仓库在 Windows 上 core.autocrlf=true，
+# 若不显式约束，checkout 时会把 shell 脚本转成 CRLF，
+# 导致容器启动报 "bad interpreter: /bin/sh^M"（entrypoint.sh 属于此类）。
+* text=auto
+
+# 容器/Linux 侧执行的文本文件必须是 LF
+*.sh               text eol=lf
+Dockerfile         text eol=lf
+*.yml              text eol=lf
+*.yaml             text eol=lf
+*.ini              text eol=lf
+*.conf             text eol=lf
+.htaccess          text eol=lf
+*.json             text eol=lf
+*.php              text eol=lf
+*.md               text eol=lf
+
+# Windows 批处理需要 CRLF
+*.bat              text eol=crlf
+*.cmd              text eol=crlf
+
+# 二进制文件不做任何转换
+*.png              binary
+*.jpg              binary
+*.jpeg             binary
+*.gif              binary
+*.ico              binary
+*.zip              binary
+*.gz               binary
+*.sql              text eol=lf

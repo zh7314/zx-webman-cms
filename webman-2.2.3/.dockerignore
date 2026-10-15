@@ -1,0 +1,9 @@
+.git
+.gitignore
+.idea
+.vscode
+*.log
+.env
+vendor
+runtime
+doc/sql_bak
