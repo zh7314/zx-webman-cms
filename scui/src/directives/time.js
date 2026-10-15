@@ -40,7 +40,7 @@ var Time = {
 		var today = this.getTodayUnix();
 		//var year = this.getYearUnix();
 		var timer = (now - timestamp) / 1000;
-		var tip = '';
+		var tip;
 
 		if (timer <= 0) {
 			tip = '刚刚';

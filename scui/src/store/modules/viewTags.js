@@ -1,46 +1,47 @@
+import { defineStore } from 'pinia'
 import router from '@/router'
 
-export default {
-	state: {
+export const useViewTagsStore = defineStore('viewTags', {
+	state: () => ({
 		viewTags: []
-	},
-	mutations: {
-		pushViewTags(state, route){
-			let backPathIndex = state.viewTags.findIndex(item => item.fullPath == router.options.history.state.back)
-			let target = state.viewTags.find((item) => item.fullPath === route.fullPath)
+	}),
+	actions: {
+		pushViewTags(route){
+			let backPathIndex = this.viewTags.findIndex(item => item.fullPath == router.options.history.state.back)
+			let target = this.viewTags.find((item) => item.fullPath === route.fullPath)
 			let isName = route.name
 			if(!target && isName){
 				if(backPathIndex == -1){
-					state.viewTags.push(route)
+					this.viewTags.push(route)
 				}else{
-					state.viewTags.splice(backPathIndex+1, 0, route)
+					this.viewTags.splice(backPathIndex+1, 0, route)
 				}
 			}
 		},
-		removeViewTags(state, route){
-			state.viewTags.forEach((item, index) => {
+		removeViewTags(route){
+			this.viewTags.forEach((item, index) => {
 				if (item.fullPath === route.fullPath){
-					state.viewTags.splice(index, 1)
+					this.viewTags.splice(index, 1)
 				}
 			})
 		},
-		updateViewTags(state, route){
-			state.viewTags.forEach((item) => {
+		updateViewTags(route){
+			this.viewTags.forEach((item) => {
 				if (item.fullPath == route.fullPath){
-					item = Object.assign(item, route)
+					Object.assign(item, route)
 				}
 			})
 		},
-		updateViewTagsTitle(state, title=''){
+		updateViewTagsTitle(title=''){
 			const nowFullPath = location.hash.substring(1)
-			state.viewTags.forEach((item) => {
+			this.viewTags.forEach((item) => {
 				if (item.fullPath == nowFullPath){
 					item.meta.title = title
 				}
 			})
 		},
-		clearViewTags(state){
-			state.viewTags = []
+		clearViewTags(){
+			this.viewTags = []
 		}
 	}
-}
+})

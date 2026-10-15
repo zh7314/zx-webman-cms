@@ -193,7 +193,7 @@
 				}
 				try {
 					var response = config.parseData(res);
-				}catch(error){
+				}catch{
 					this.loading = false;
 					this.emptyText = "数据格式错误";
 					return false;
@@ -255,7 +255,7 @@
 				this.$refs.columnSetting.isSave = true
 				try {
 					await config.columnSettingSave(this.tableName, userColumn)
-				}catch(error){
+				}catch{
 					this.$message.error('保存失败')
 					this.$refs.columnSetting.isSave = false
 				}
@@ -269,7 +269,7 @@
 					const column = await config.columnSettingReset(this.tableName, this.column)
 					this.userColumn = column
 					this.$refs.columnSetting.usercolumn = JSON.parse(JSON.stringify(this.userColumn||[]))
-				}catch(error){
+				}catch{
 					this.$message.error('重置失败')
 					this.$refs.columnSetting.isSave = false
 				}

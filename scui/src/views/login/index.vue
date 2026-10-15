@@ -74,6 +74,7 @@
 <script>
 	import passwordForm from './components/passwordForm'
 	import phoneForm from './components/phoneForm'
+	import { useViewTagsStore, useKeepAliveStore, useIframeStore } from '@/store'
 
 	export default {
 		components: {
@@ -123,9 +124,9 @@
 			this.$TOOL.data.remove("PERMISSIONS")
 			this.$TOOL.data.remove("DASHBOARDGRID")
 			this.$TOOL.data.remove("grid")
-			this.$store.commit("clearViewTags")
-			this.$store.commit("clearKeepLive")
-			this.$store.commit("clearIframeList")
+			useViewTagsStore().clearViewTags()
+			useKeepAliveStore().clearKeepLive()
+			useIframeStore().clearIframeList()
 			console.log('%c SCUI %c Gitee: https://gitee.com/lolicode/scui', 'background:#666;color:#fff;border-radius:3px;', '')
 		},
 		methods: {

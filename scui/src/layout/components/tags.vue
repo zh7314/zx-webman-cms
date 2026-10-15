@@ -25,6 +25,7 @@
 
 <script>
 	import Sortable from 'sortablejs'
+	import { useViewTagsStore, useKeepAliveStore, useIframeStore } from '@/store'
 
 	export default {
 		name: "tags",
@@ -34,7 +35,7 @@
 				contextMenuItem: null,
 				left: 0,
 				top: 0,
-				tagList: this.$store.state.viewTags.viewTags,
+				tagList: useViewTagsStore().viewTags,
 				tipDisplayed: false
 			}
 		},
@@ -114,8 +115,8 @@
 			//增加tag
 			addViewTags(route) {
 				if(route.name && !route.meta.fullpage){
-					this.$store.commit("pushViewTags",route)
-					this.$store.commit("pushKeepLive",route.name)
+					useViewTagsStore().pushViewTags(route)
+					useKeepAliveStore().pushKeepLive(route.name)
 				}
 			},
 			//高亮tag
@@ -125,9 +126,9 @@
 			//关闭tag
 			closeSelectedTag(tag, autoPushLatestView=true) {
 				const nowTagIndex = this.tagList.findIndex(item => item.fullPath == tag.fullPath)
-				this.$store.commit("removeViewTags", tag)
-				this.$store.commit("removeIframeList", tag)
-				this.$store.commit("removeKeepLive", tag.name)
+				useViewTagsStore().removeViewTags(tag)
+				useIframeStore().removeIframeList(tag)
+				useKeepAliveStore().removeKeepLive(tag.name)
 				if (autoPushLatestView && this.isActive(tag)) {
 					const leftView = this.tagList[nowTagIndex - 1]
 					if (leftView) {
@@ -170,13 +171,13 @@
 					})
 				}
 				
-				this.$store.commit("refreshIframe", nowTag)
+				useIframeStore().refreshIframe(nowTag)
 				setTimeout(() => {
-					this.$store.commit("removeKeepLive", nowTag.name)
-					this.$store.commit("setRouteShow", false)
+					useKeepAliveStore().removeKeepLive(nowTag.name)
+					useKeepAliveStore().setRouteShow(false)
 					this.$nextTick(() => {
-						this.$store.commit("pushKeepLive", nowTag.name)
-						this.$store.commit("setRouteShow", true)
+						useKeepAliveStore().pushKeepLive(nowTag.name)
+						useKeepAliveStore().setRouteShow(true)
 					})
 				}, 0);
 			},
@@ -240,7 +241,7 @@
 					//火狐上滚键值-3 下滚键值3，其他内核上滚键值120 下滚键值-120
 					const moveForwardStep = 1;
 					const moveBackStep = -1;
-					let step = 0;
+					let step;
 					if (detail == 3 ||  detail < 0 && detail != -3) {
 						step = moveForwardStep * 50;
 					}else{

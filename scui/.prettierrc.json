@@ -1,0 +1,8 @@
+{
+	"useTabs": true,
+	"singleQuote": true,
+	"semi": false,
+	"printWidth": 140,
+	"arrowParens": "avoid",
+	"endOfLine": "auto"
+}

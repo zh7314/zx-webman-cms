@@ -1,15 +1,13 @@
 /**
- * @description 自动import导入所有 vuex 模块
+ * @description Pinia 状态管理
+ * 注意: pinia 实例需在 main.js 中先于 router 安装(router 守卫会在初始导航时访问 store)
  */
 
-import { createStore } from 'vuex';
+import { createPinia } from 'pinia'
 
-const files = require.context('./modules', false, /\.js$/);
-const modules = {}
-files.keys().forEach((key) => {
-	modules[key.replace(/(\.\/|\.js)/g, '')] = files(key).default
-})
+export const pinia = createPinia()
 
-export default createStore({
-	modules
-});
+export { useGlobalStore } from './modules/global'
+export { useViewTagsStore } from './modules/viewTags'
+export { useKeepAliveStore } from './modules/keepAlive'
+export { useIframeStore } from './modules/iframe'

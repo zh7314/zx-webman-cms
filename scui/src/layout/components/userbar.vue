@@ -62,7 +62,7 @@
 	</div>
 
 	<el-dialog v-model="searchVisible" :width="700"  title="搜索" center destroy-on-close>
-		<search @success="searchVisible=false"></search>
+		<search-view @success="searchVisible=false"></search-view>
 	</el-dialog>
 
 	<el-drawer v-model="tasksVisible" :size="450"  title="任务中心" destroy-on-close>
@@ -72,12 +72,12 @@
 </template>
 
 <script>
-	import search from './search.vue'
+	import searchView from './search.vue'
 	import tasks from './tasks.vue'
 
 	export default {
 		components: {
-			search,
+			searchView,
 			tasks
 		},
 		data(){

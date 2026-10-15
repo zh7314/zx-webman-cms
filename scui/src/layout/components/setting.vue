@@ -36,13 +36,14 @@
 
 <script>
 	import colorTool from '@/utils/color'
+	import { useGlobalStore } from '@/store'
 
 	export default {
 		data(){
 			return {
-				layout: this.$store.state.global.layout,
-				menuIsCollapse: this.$store.state.global.menuIsCollapse,
-				layoutTags: this.$store.state.global.layoutTags,
+				layout: useGlobalStore().layout,
+				menuIsCollapse: useGlobalStore().menuIsCollapse,
+				layoutTags: useGlobalStore().layoutTags,
 				lang: this.$TOOL.data.get('APP_LANG') || this.$CONFIG.LANG,
 				dark: this.$TOOL.data.get('APP_DARK') || false,
 				colorList: ['#409EFF', '#009688', '#536dfe', '#ff5c93', '#c62f2f', '#fd726d'],
@@ -51,13 +52,13 @@
 		},
 		watch: {
 			layout(val) {
-				this.$store.commit("SET_layout", val)
+				useGlobalStore().SET_layout(val)
 			},
 			menuIsCollapse(){
-				this.$store.commit("TOGGLE_menuIsCollapse")
+				useGlobalStore().TOGGLE_menuIsCollapse()
 			},
 			layoutTags(){
-				this.$store.commit("TOGGLE_layoutTags")
+				useGlobalStore().TOGGLE_layoutTags()
 			},
 			dark(val){
 				if(val){

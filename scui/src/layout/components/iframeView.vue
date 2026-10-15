@@ -14,6 +14,8 @@
 </template>
 
 <script>
+	import { useGlobalStore, useIframeStore } from '@/store'
+
 	export default {
 		data() {
 			return {
@@ -30,13 +32,13 @@
 		},
 		computed:{
 			iframeList(){
-				return this.$store.state.iframe.iframeList
+				return useIframeStore().iframeList
 			},
 			ismobile(){
-				return this.$store.state.global.ismobile
+				return useGlobalStore().ismobile
 			},
 			layoutTags(){
-				return this.$store.state.global.layoutTags
+				return useGlobalStore().layoutTags
 			}
 		},
 		mounted() {
@@ -44,15 +46,16 @@
 		},
 		methods: {
 			push(route){
+				const iframeStore = useIframeStore()
 				if(route.meta.type == 'iframe'){
 					if(this.ismobile || !this.layoutTags){
-						this.$store.commit("setIframeList", route)
+						iframeStore.setIframeList(route)
 					}else{
-						this.$store.commit("pushIframeList", route)
+						iframeStore.pushIframeList(route)
 					}
 				}else{
 					if(this.ismobile || !this.layoutTags){
-						this.$store.commit("clearIframeList")
+						iframeStore.clearIframeList()
 					}
 				}
 			}

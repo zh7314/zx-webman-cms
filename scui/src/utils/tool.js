@@ -39,7 +39,7 @@ tool.data = {
                 return value.content
             }
             return null
-        } catch (err) {
+        } catch {
             return null
         }
 	},
@@ -61,7 +61,7 @@ tool.session = {
 		var data = sessionStorage.getItem(table);
 		try {
 			data = JSON.parse(data)
-		} catch (err) {
+		} catch {
 			return null
 		}
 		return data;

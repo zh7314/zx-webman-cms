@@ -164,12 +164,24 @@ function filterAsyncRouter(routerMap) {
 	return accessedRouters
 }
 
+// Vite 不支持完全动态的 import 模板串，改用 import.meta.glob 静态收集全部视图组件
+const viewModules = import.meta.glob('../views/**/*.vue')
+const emptyComponent = () => import('../layout/other/empty.vue')
+
 function loadComponent(component) {
 	if (component) {
-		return () => import(/* webpackChunkName: "[request]" */ `@/views${component}`)
-	} else {
-		return () => import(`@/layout/other/empty`)
+		const key = `../views/${String(component).replace(/^\/+/, '').replace(/\.vue$/, '')}.vue`
+		if (viewModules[key]) {
+			return viewModules[key]
+		}
+		// 兼容后端菜单指向目录的写法(webpack 会自动解析目录的 index.vue，Vite 需显式回退)
+		const indexKey = key.replace(/\.vue$/, '/index.vue')
+		if (viewModules[indexKey]) {
+			return viewModules[indexKey]
+		}
+		console.warn(`[scui] 未找到视图组件：${component}`)
 	}
+	return emptyComponent
 }
 
 //路由扁平化

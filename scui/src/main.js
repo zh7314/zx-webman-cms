@@ -1,18 +1,33 @@
 import { createApp } from 'vue'
-import ElementPlus from 'element-plus'
-import 'element-plus/dist/index.css'
+import { ElMessage, ElMessageBox, ElNotification, ElLoading } from 'element-plus'
 import 'element-plus/theme-chalk/display.css'
+// 反馈类组件与 loading 的样式(代码中存在显式 import ElMessage/ElMessageBox 的写法，不经 resolver 自动注入，需全局引入)
+import 'element-plus/es/components/message/style/css'
+import 'element-plus/es/components/message-box/style/css'
+import 'element-plus/es/components/notification/style/css'
+import 'element-plus/es/components/loading/style/css'
+
+import { pinia } from './store'
 import scui from './scui'
 import i18n from './locales'
 import router from './router'
-import store from './store'
 import App from './App.vue'
 
 const app = createApp(App);
 
-app.use(store);
+//pinia 必须先于 router 安装(router 守卫会在初始导航时访问 store)
+app.use(pinia);
 app.use(router);
-app.use(ElementPlus);
+
+//Element Plus 组件按需加载(unplugin-vue-components)，此处补齐 v-loading 指令与全局属性
+app.use(ElLoading);
+app.config.globalProperties.$message = ElMessage;
+app.config.globalProperties.$msgbox = ElMessageBox;
+app.config.globalProperties.$alert = ElMessageBox.alert;
+app.config.globalProperties.$confirm = ElMessageBox.confirm;
+app.config.globalProperties.$prompt = ElMessageBox.prompt;
+app.config.globalProperties.$notify = ElNotification;
+
 app.use(i18n);
 app.use(scui);
 

@@ -1,7 +1,8 @@
+import { defineStore } from 'pinia'
 import config from "@/config";
 
-export default {
-	state: {
+export const useGlobalStore = defineStore('global', {
+	state: () => ({
 		//移动端布局
 		ismobile: false,
 		//布局
@@ -12,22 +13,22 @@ export default {
 		layoutTags: config.LAYOUT_TAGS,
 		//主题
 		theme: config.THEME,
-	},
-	mutations: {
-		SET_ismobile(state, key){
-			state.ismobile = key
+	}),
+	actions: {
+		SET_ismobile(key){
+			this.ismobile = key
 		},
-		SET_layout(state, key){
-			state.layout = key
+		SET_layout(key){
+			this.layout = key
 		},
-		SET_theme(state, key){
-			state.theme = key
+		SET_theme(key){
+			this.theme = key
 		},
-		TOGGLE_menuIsCollapse(state){
-			state.menuIsCollapse = !state.menuIsCollapse
+		TOGGLE_menuIsCollapse(){
+			this.menuIsCollapse = !this.menuIsCollapse
 		},
-		TOGGLE_layoutTags(state){
-			state.layoutTags = !state.layoutTags
+		TOGGLE_layoutTags(){
+			this.layoutTags = !this.layoutTags
 		}
 	}
-}
+})

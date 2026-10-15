@@ -1,34 +1,31 @@
-export default {
-	state: {
+import { defineStore } from 'pinia'
+
+export const useKeepAliveStore = defineStore('keepAlive', {
+	state: () => ({
 		keepLiveRoute: [],
 		routeKey: null,
 		routeShow: true
-	},
-	mutations: {
-		pushKeepLive(state, component){
-			if(!state.keepLiveRoute.includes(component)){
-				state.keepLiveRoute.push(component)
-			}
-		},
-		removeKeepLive(state, component){
-			var index = state.keepLiveRoute.indexOf(component);
-			if(index !== -1){
-				state.keepLiveRoute.splice(index, 1);
-			}
-		},
-		clearKeepLive(state){
-			state.keepLiveRoute = []
-		},
-		setRouteKey(state, key){
-			state.routeKey = key
-		},
-		setRouteShow(state, key){
-			state.routeShow = key
-		}
-	},
+	}),
 	actions: {
-		setRouteKey({ commit }, key) {
-			commit('setRouteKey', key);
+		pushKeepLive(component){
+			if(!this.keepLiveRoute.includes(component)){
+				this.keepLiveRoute.push(component)
+			}
+		},
+		removeKeepLive(component){
+			var index = this.keepLiveRoute.indexOf(component);
+			if(index !== -1){
+				this.keepLiveRoute.splice(index, 1);
+			}
+		},
+		clearKeepLive(){
+			this.keepLiveRoute = []
+		},
+		setRouteKey(key){
+			this.routeKey = key
+		},
+		setRouteShow(key){
+			this.routeShow = key
 		}
 	}
-}
+})

@@ -30,7 +30,7 @@
 						</el-menu>
 					</el-scrollbar>
 				</div>
-				<div class="adminui-side-bottom" @click="$store.commit('TOGGLE_menuIsCollapse')">
+				<div class="adminui-side-bottom" @click="gStore.TOGGLE_menuIsCollapse()">
 					<el-icon><el-icon-expand v-if="menuIsCollapse"/><el-icon-fold v-else /></el-icon>
 				</div>
 			</div>
@@ -40,8 +40,8 @@
 				<Tags v-if="!ismobile && layoutTags"></Tags>
 				<div class="adminui-main" id="adminui-main">
 					<router-view v-slot="{ Component }">
-					    <keep-alive :include="this.$store.state.keepAlive.keepLiveRoute">
-					        <component :is="Component" :key="$route.fullPath" v-if="$store.state.keepAlive.routeShow"/>
+					    <keep-alive :include="kStore.keepLiveRoute">
+					        <component :is="Component" :key="$route.fullPath" v-if="kStore.routeShow"/>
 					    </keep-alive>
 					</router-view>
 					<iframe-view></iframe-view>
@@ -72,7 +72,7 @@
 						</el-menu>
 					</el-scrollbar>
 				</div>
-				<div class="adminui-side-bottom" @click="$store.commit('TOGGLE_menuIsCollapse')">
+				<div class="adminui-side-bottom" @click="gStore.TOGGLE_menuIsCollapse()">
 					<el-icon><el-icon-expand v-if="menuIsCollapse"/><el-icon-fold v-else /></el-icon>
 				</div>
 			</div>
@@ -82,8 +82,8 @@
 				<Tags v-if="!ismobile && layoutTags"></Tags>
 				<div class="adminui-main" id="adminui-main">
 					<router-view v-slot="{ Component }">
-					    <keep-alive :include="this.$store.state.keepAlive.keepLiveRoute">
-					        <component :is="Component" :key="$route.fullPath" v-if="$store.state.keepAlive.routeShow"/>
+					    <keep-alive :include="kStore.keepLiveRoute">
+					        <component :is="Component" :key="$route.fullPath" v-if="kStore.routeShow"/>
 					    </keep-alive>
 					</router-view>
 					<iframe-view></iframe-view>
@@ -116,8 +116,8 @@
 				<Tags v-if="!ismobile && layoutTags"></Tags>
 				<div class="adminui-main" id="adminui-main">
 					<router-view v-slot="{ Component }">
-					    <keep-alive :include="this.$store.state.keepAlive.keepLiveRoute">
-					        <component :is="Component" :key="$route.fullPath" v-if="$store.state.keepAlive.routeShow"/>
+					    <keep-alive :include="kStore.keepLiveRoute">
+					        <component :is="Component" :key="$route.fullPath" v-if="kStore.routeShow"/>
 					    </keep-alive>
 					</router-view>
 					<iframe-view></iframe-view>
@@ -158,7 +158,7 @@
 						</el-menu>
 					</el-scrollbar>
 				</div>
-				<div class="adminui-side-bottom" @click="$store.commit('TOGGLE_menuIsCollapse')">
+				<div class="adminui-side-bottom" @click="gStore.TOGGLE_menuIsCollapse()">
 					<el-icon><el-icon-expand v-if="menuIsCollapse"/><el-icon-fold v-else /></el-icon>
 				</div>
 			</div>
@@ -170,8 +170,8 @@
 				<Tags v-if="!ismobile && layoutTags"></Tags>
 				<div class="adminui-main" id="adminui-main">
 					<router-view v-slot="{ Component }">
-					    <keep-alive :include="this.$store.state.keepAlive.keepLiveRoute">
-					        <component :is="Component" :key="$route.fullPath" v-if="$store.state.keepAlive.routeShow"/>
+					    <keep-alive :include="kStore.keepLiveRoute">
+					        <component :is="Component" :key="$route.fullPath" v-if="kStore.routeShow"/>
 					    </keep-alive>
 					</router-view>
 					<iframe-view></iframe-view>
@@ -200,6 +200,8 @@
 	import setting from './components/setting.vue';
 	import iframeView from './components/iframeView.vue';
 	import autoExit from './other/autoExit.js';
+	import { useEventListener } from '@vueuse/core'
+	import { useGlobalStore, useKeepAliveStore } from '@/store'
 
 	export default {
 		name: 'index',
@@ -213,6 +215,12 @@
 			iframeView,
 			autoExit
 		},
+		setup() {
+			//@vueuse/core 监听窗口尺寸，组件卸载时自动移除监听(替代手写 addEventListener/removeEventListener)
+			useEventListener(window, 'resize', () => {
+				useGlobalStore().SET_ismobile(document.body.clientWidth < 992)
+			})
+		},
 		data() {
 			return {
 				settingDialog: false,
@@ -223,22 +231,23 @@
 			}
 		},
 		computed:{
+			gStore: () => useGlobalStore(),
+			kStore: () => useKeepAliveStore(),
 			ismobile(){
-				return this.$store.state.global.ismobile
+				return this.gStore.ismobile
 			},
 			layout(){
-				return this.$store.state.global.layout
+				return this.gStore.layout
 			},
 			layoutTags(){
-				return this.$store.state.global.layoutTags
+				return this.gStore.layoutTags
 			},
 			menuIsCollapse(){
-				return this.$store.state.global.menuIsCollapse
+				return this.gStore.menuIsCollapse
 			}
 		},
 		created() {
 			this.onLayoutResize();
-			window.addEventListener('resize', this.onLayoutResize);
 			var menu = this.$router.sc_getMenu();
 			this.menu = this.filterUrl(menu);
 			this.showThis()
@@ -259,7 +268,7 @@
 				this.settingDialog = true;
 			},
 			onLayoutResize(){
-				this.$store.commit("SET_ismobile", document.body.clientWidth < 992)
+				useGlobalStore().SET_ismobile(document.body.clientWidth < 992)
 			},
 			//路由监听高亮
 			showThis(){

@@ -2,10 +2,11 @@
  * @description 自动import导入所有 api 模块
  */
 
-const files = require.context('./model', false, /\.js$/)
+// Vite 无 require.context，改用 import.meta.glob 静态收集
+const files = import.meta.glob('./model/*.js', { eager: true })
 const modules = {}
-files.keys().forEach((key) => {
-	modules[key.replace(/(\.\/|\.js)/g, '')] = files(key).default
+Object.keys(files).forEach((key) => {
+	modules[key.replace(/^\.\/model\//, '').replace(/\.js$/, '')] = files[key].default
 })
 
 export default modules

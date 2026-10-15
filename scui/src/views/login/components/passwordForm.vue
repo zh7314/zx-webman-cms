@@ -107,7 +107,7 @@ export default {
 			// console.log(this.$TOOL.cookie.get("TOKEN"))
 			// console.log(tool.cookie.get("TOKEN"));
 			//获取菜单
-			var menu = null
+			var menu
 			if (this.form.user == 'admin') {
 				menu = await this.$API.auth.menu.getMenu.post()
 			} else {
