@@ -7,7 +7,8 @@
 runtime/
 vendor/
 .phpintel/
-.env
+# .env 已纳入版本管理：当前仅存放容器编排变量（webman-2.2.3/.env，无生产密钥），
+# 随仓库下发便于 clone 后直接 docker compose up。若日后写入真实密钥，请改回忽略该项。
 .DS_Store
 .phpunit*
 *.cache

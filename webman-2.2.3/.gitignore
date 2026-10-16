@@ -3,6 +3,6 @@
 /.vscode
 /vendor
 *.log
-.env
+# .env 已纳入版本管理（仅含容器编排变量，见 .env.example），故不再忽略
 /tests/tmp
 /tests/.phpunit.result.cache
