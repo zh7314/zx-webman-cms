@@ -9,6 +9,13 @@ export default {
 			return await http.post(this.url, data);
 		}
 	},
+	captcha: {
+		url: `${config.API_URL}/api/admin/getCaptcha`,
+		name: "获取图形验证码",
+		get: async function () {
+			return await http.get(this.url);
+		}
+	},
 	menu: {
 		getMenu: {
 			url: `${config.API_URL}/api/admin/getMenu`,

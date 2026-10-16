@@ -3,6 +3,7 @@
 namespace app\service\Admin;
 
 use app\model\Admin;
+use app\util\Captcha;
 use app\util\GlobalCode;
 use Exception;
 
@@ -12,14 +13,16 @@ class LoginService
     //密码两次md5加密
     public static function login(string $name = '', string $password = '', string $code = '', string $captchaKey = '')
     {
-//        $request_ip = request()->ip() == '127.0.0.1' ? request()->header('x-real-ip', '127.0.0.1') : request()->ip();
-//        $key = 'admin_login:' . sha1(request()->getHost() . '|' . $request_ip);
-//        if (empty($code)) {
-//            throw new Exception('验证码不能为空');
-//        }
-//        if (!captcha_api_check($code, $captchaKey)) {
-//            throw new Exception('验证码错误');
-//        }
+        //先校验图形验证码：答案保存在服务端 Redis，此处比对后立即销毁
+        if (empty($code)) {
+            throw new Exception('验证码不能为空');
+        }
+        if (empty($captchaKey)) {
+            throw new Exception('验证码已失效，请刷新验证码后重试');
+        }
+        if (!Captcha::check($captchaKey, $code)) {
+            throw new Exception('验证码错误');
+        }
 
         if (empty($name)) {
             throw new Exception('登录名不能为空');

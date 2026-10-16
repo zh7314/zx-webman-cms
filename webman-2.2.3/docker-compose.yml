@@ -1,58 +1,43 @@
 # ---------------------------------------------------------------------------
-# CMS（企业官网通用PHP后台管理系统） docker compose 编排
-#   webman  : 应用容器（PHP 8.3 CLI + workerman/webman 2.2.3）
-#   mysql   : 数据库，首次启动自动导入 doc/sql_bak/web-2023-07-29.sql
-#   redis   : 缓存/会话（config/redis.php）
+# CMS（企业官网通用 PHP 后台管理系统）—— Docker 编排
+#   webman : PHP 8.4 CLI + workerman/webman，对外 ${APP_PORT:-8787}
+#   mysql  : MySQL 8.0，首次启动导入 doc/sql_bak/web-2023-07-29.sql
+#   redis  : Redis 7，缓存/会话
 #
-# 启动： docker compose up -d --build
-# 日志： docker compose logs -f webman
-# 停止： docker compose down          （加 -v 会连数据一起删除）
+#   docker compose up -d --build     构建并启动
+#   docker compose logs -f webman    跟踪应用日志
+#   docker compose down              停止（加 -v 连数据卷一起删）
+#
+# 可调参数、构建代理与常见问题见 README「2.1 Docker」与 .env.example。
 # ---------------------------------------------------------------------------
 
 services:
   webman:
     build:
       context: .
-      dockerfile: Dockerfile
-      # 构建期代理：本机需要走代理才能访问外网时，在 .env 里设置
-      #   BUILD_HTTP_PROXY=http://127.0.0.1:10808
-      #   BUILD_HTTPS_PROXY=http://127.0.0.1:10808
-      # HTTP_PROXY / HTTPS_PROXY / NO_PROXY 是 Docker 预定义构建参数，无需在 Dockerfile 里 ARG 声明
+      # 构建期代理（可选）：在 .env 里设置 BUILD_HTTP_PROXY / BUILD_HTTPS_PROXY
       args:
         HTTP_PROXY: "${BUILD_HTTP_PROXY:-}"
         HTTPS_PROXY: "${BUILD_HTTPS_PROXY:-}"
         NO_PROXY: "${BUILD_NO_PROXY:-localhost,127.0.0.1,mysql,redis}"
-        # 基础镜像 tag（浮动 tag php:8.3-cli-alpine 在部分网络下会卡住，默认固定小版本）
-        # 选 8.4：composer.lock 中 symfony/* v8.1 要求 php >= 8.4.1
         PHP_IMAGE: "${PHP_IMAGE:-php:8.4-cli-alpine3.20}"
     image: zx-webman-cms:2.2.3
     container_name: cms-webman
     restart: unless-stopped
     ports:
-      # 宿主机端口可改：APP_PORT=8877 docker compose up -d
       - "${APP_PORT:-8787}:8787"
     volumes:
+      # 源码挂载，宿主机 vendor/ 一并带入，容器首启无需联网 composer install
       - ./:/app
-      # 依赖直接复用宿主机已安装的 vendor/（依赖均为纯 PHP，跨平台无碍）。
-      # 这样容器首启无需联网执行 composer install：
-      #   zx/php-tools 在 packagist 上没有 dist 包，只能 git clone gitee，
-      #   而容器内直连 gitee 会被 ADAS 鉴权拦截（宿主机能成功是因为 git 配了代理）。
-      # 全新克隆、宿主机还没有 vendor/ 时，entrypoint 会自动回退执行 composer install
-      # （此时需要容器能访问 packagist 与 gitee，可自行配置代理）。
-      # 如需改用独立数据卷隔离依赖，打开下面这行即可：
-      # - vendor:/app/vendor
     environment:
-      # workerman 监听（config/process.php）
-      SERVER_LISTEN: "http://0.0.0.0:8787"
+      SERVER_LISTEN: "http://0.0.0.0:8787"   # config/process.php
       SERVER_COUNT: "${SERVER_COUNT:-4}"
-      # 数据库（config/database.php）
-      DB_HOST: mysql
+      DB_HOST: mysql                          # config/database.php
       DB_PORT: "3306"
       DB_DATABASE: "${DB_DATABASE:-web}"
       DB_USERNAME: "${DB_USERNAME:-root}"
       DB_PASSWORD: "${DB_PASSWORD:-root}"
-      # redis（config/redis.php）
-      REDIS_HOST: redis
+      REDIS_HOST: redis                       # config/redis.php
       REDIS_PORT: "6379"
       TZ: Asia/Shanghai
     depends_on:
@@ -65,23 +50,21 @@ services:
     image: mysql:8.0
     container_name: cms-mysql
     restart: unless-stopped
-    command:
-      - --character-set-server=utf8mb4
-      - --collation-server=utf8mb4_general_ci
-      - --explicit_defaults_for_timestamp=1
+    # 字符集/排序规则与 config/database.php 保持一致
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_general_ci
     environment:
       MYSQL_ROOT_PASSWORD: "${DB_PASSWORD:-root}"
       MYSQL_DATABASE: "${DB_DATABASE:-web}"
       TZ: Asia/Shanghai
     ports:
-      # 映射到 33060，避免与本机已装的 MySQL(3306) 冲突
+      # 默认 33060，避开宿主机已装的 MySQL(3306)
       - "${MYSQL_PORT:-33060}:3306"
     volumes:
       - mysql-data:/var/lib/mysql
-      # 首次初始化容器时自动导入表结构与数据
+      # 仅当数据卷为空（首次初始化）时执行导入
       - ./doc/sql_bak/web-2023-07-29.sql:/docker-entrypoint-initdb.d/01-web.sql:ro
     healthcheck:
-      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      test: ["CMD-SHELL", "mysqladmin ping -h127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
       interval: 5s
       timeout: 5s
       retries: 30
@@ -96,13 +79,7 @@ services:
       - "${REDIS_PORT:-63790}:6379"
     volumes:
       - redis-data:/data
-    healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
-      interval: 5s
-      timeout: 3s
-      retries: 20
 
 volumes:
-  vendor:
   mysql-data:
   redis-data:

@@ -13,6 +13,9 @@
  */
 
 return [
+    // 客户端：phpredis（需 ext-redis 扩展）或 predis（纯 PHP 实现，无需扩展）
+    // 运行镜像 php:8.4-cli-alpine 未内置 ext-redis，故默认使用 predis
+    'client' => getenv('REDIS_CLIENT') ?: 'predis',
     'default' => [
         'password' => getenv('REDIS_PASSWORD') ?: '',
         'host' => getenv('REDIS_HOST') ?: '127.0.0.1',

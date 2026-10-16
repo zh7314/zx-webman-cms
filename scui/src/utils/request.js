@@ -41,7 +41,7 @@ axios.interceptors.response.use(
 			return response;
 		} else if (res.code == 400) {
 			ElNotification.error({
-				title: '系统内部错误',
+				title: '操作失败',
 				message: res.msg
 			});
 		} else if (res.code == 401) {
@@ -67,6 +67,9 @@ axios.interceptors.response.use(
 				message: res.msg
 			});
 		}
+		// 业务失败：以 rejected promise 返回，便于调用方 catch 处理
+		//（此前没有 return，调用方拿到 undefined，再读 .data 会抛 TypeError）
+		return Promise.reject(res);
 	},
 	(error) => {
 		// if (error.response) {

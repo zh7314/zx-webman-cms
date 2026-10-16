@@ -15,6 +15,7 @@ use app\service\Admin\LoginService;
 use support\Db;
 use Throwable;
 use Exception;
+use app\util\Captcha;
 use app\util\ResponseTrait;
 use support\Request;
 
@@ -30,7 +31,11 @@ class IndexController
         try {
             $builder = new CaptchaBuilder();
             $builder->build();
-            $data = ['img' => $builder->inline(), 'key' => $builder->getPhrase()];
+
+            //答案存服务端，仅把随机 key 下发，避免把 getPhrase() 暴露给浏览器
+            $key = Captcha::store($builder->getPhrase());
+
+            $data = ['img' => $builder->inline(), 'key' => $key];
 
             return $this->success($data);
         } catch (Throwable $e) {

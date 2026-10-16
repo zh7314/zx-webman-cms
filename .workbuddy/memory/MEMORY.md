@@ -20,7 +20,15 @@
 ## 环境
 - 本机 PHP 8.5.6（D:\phpstudy_pro）、Composer 2.10.1、Docker 29.5.3 / Compose v5.1.4。
 - 本机 MySQL 在 3306，库名 `web`（数据齐全），避免与容器端口冲突。
-- Docker 基础镜像 php:8.3-cli-alpine 未缓存；Docker Desktop 走系统代理 127.0.0.1:10808，代理未开时拉镜像会失败。
+- Docker 镜像源：`docker.1ms.run` 可用且快（`docker.1ms.run/library/<name>:<tag>`）；docker.io 直连与 1panel 常超时/403。
+- Docker 基础镜像：`php:8.4-cli-alpine3.20` 标签在可用源取不到，webman-2.2.3/.env 已用 `PHP_IMAGE=php:8.4-cli-alpine3.22` 覆盖（本地已缓存）。
+
+## 运行状态（2026-10-16）
+- Docker 编排已跑通：cms-webman(8787)/cms-mysql(33060)/cms-redis(63790)，SQL 备份首次启动自动导入（24 表）。
+- webman-2.2.3 的 vendor 由宿主机 composer install 预生成（实测 PATH 为 PHP 8.4.21 / Composer 2.9.7），容器 entrypoint 检测到后跳过安装。
+- scui 本地开发：`.env.development` 指向 `http://127.0.0.1:8787` 且 `VUE_APP_PROXY=true`（vite 代理 `/api` 规避跨域预检）；dev server 9000，可用 `scui/start-dev.bat` 在独立窗口常驻启动。登录接口参数为 `username`/`password`（admin/admin 可登录）。
+- **Redis 客户端用 predis**：运行镜像无 ext-redis（容器内 pecl 编译超时），已 `composer require predis/predis` 且 config/redis.php 顶层 `'client' => getenv('REDIS_CLIENT') ?: 'predis'`。`support\Redis` 静态调用（setEx/get/del）。
+- 登录图形验证码已实现：答案存 Redis（`app/util/Captcha.php`，前缀 `admin_captcha:`，TTL 300s，一次性），getCaptcha 只下发随机 key，LoginService 校验 code+captchaKey。
 
 ## 注意
 - `zx/php-tools` 在 packagist 无 dist 包，只能从 gitee 克隆 → 任何干净环境（含 Docker）都需要能访问 gitee 且安装 git。

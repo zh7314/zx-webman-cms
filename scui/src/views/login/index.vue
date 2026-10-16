@@ -187,6 +187,10 @@
 	.login-form:deep(.login-msg-yzm) {display: flex;width: 100%;}
 	.login-form:deep(.login-msg-yzm) .el-button {margin-left: 10px;--el-button-size:42px;}
 
+	.login-form:deep(.login-code) {display: flex;width: 100%;align-items: center;}
+	.login-form:deep(.login-code) .el-input {flex: 1;}
+	.login-form:deep(.login-code-img) {width: 120px;height: 40px;margin-left: 10px;border: 1px solid var(--el-border-color);border-radius: 4px;cursor: pointer;object-fit: cover;background: #fff;}
+
 	.qrCodeLogin {text-align: center;position: relative;padding: 20px 0;}
 	.qrCodeLogin img.qrCode {background: #fff;padding:20px;border-radius:10px;}
 	.qrCodeLogin p.msg {margin-top: 15px;}

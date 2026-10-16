@@ -15,6 +15,14 @@
 			<el-input v-model="form.password" prefix-icon="el-icon-lock" clearable show-password
 					  :placeholder="$t('login.PWPlaceholder')"></el-input>
 		</el-form-item>
+		<el-form-item prop="code">
+			<div class="login-code">
+				<el-input v-model="form.code" prefix-icon="el-icon-picture" clearable
+						  :placeholder="$t('login.codePlaceholder')"></el-input>
+				<img v-if="captchaImg" :src="captchaImg" :alt="$t('login.codePlaceholder')"
+					 :title="$t('login.codeRefresh')" class="login-code-img" @click="refreshCaptcha">
+			</div>
+		</el-form-item>
 		<el-form-item style="margin-bottom: 10px;">
 			<el-col :span="12">
 				<el-checkbox :label="$t('login.rememberMe')" v-model="form.autologin"></el-checkbox>
@@ -46,14 +54,20 @@ export default {
 			form: {
 				user: "admin",
 				password: "admin",
+				code: "",
+				captchaKey: "",
 				autologin: false
 			},
+			captchaImg: "",
 			rules: {
 				user: [
 					{required: true, message: this.$t('login.userError'), trigger: 'blur'}
 				],
 				password: [
 					{required: true, message: this.$t('login.PWError'), trigger: 'blur'}
+				],
+				code: [
+					{required: true, message: this.$t('login.codeError'), trigger: 'blur'}
 				]
 			},
 			islogin: false,
@@ -71,9 +85,18 @@ export default {
 		}
 	},
 	mounted() {
-
+		this.refreshCaptcha()
 	},
 	methods: {
+		//获取/刷新图形验证码：答案存在服务端，这里只保存图片与本次请求的 key
+		async refreshCaptcha() {
+			var res = await this.$API.auth.captcha.get()
+			if (res && res.code == 200) {
+				this.captchaImg = res.data.img
+				this.form.captchaKey = res.data.key
+			}
+			this.form.code = ''
+		},
 		async login() {
 
 			var validate = await this.$refs.loginForm.validate().catch(() => {
@@ -86,10 +109,21 @@ export default {
 			var data = {
 				username: this.form.user,
 				// password: this.$TOOL.crypto.MD5(this.form.password),
-				password: this.form.password
+				password: this.form.password,
+				code: this.form.code,
+				captchaKey: this.form.captchaKey
 			}
 			//获取token
-			var user = await this.$API.auth.login.post(data)
+			var user
+			try {
+				user = await this.$API.auth.login.post(data)
+			} catch (e) {
+				// 业务失败（含验证码错误/已失效）：服务端已销毁该验证码，需重新获取
+				// 错误提示由请求拦截器统一弹出
+				this.islogin = false
+				this.refreshCaptcha()
+				return false
+			}
 
 			// console.log(user)
 			if (user.code == 200) {
@@ -100,7 +134,7 @@ export default {
 				this.$TOOL.data.set("TOKEN_KEY", user.data.tokenKey)
 			} else {
 				this.islogin = false
-				this.$message.warning(user.message)
+				this.refreshCaptcha()
 				return false
 			}
 
