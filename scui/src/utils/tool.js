@@ -5,8 +5,36 @@
  * @LastEditTime: 2022年5月24日00:28:56
  */
 
-import CryptoJS from 'crypto-js';
+import * as CryptoES from 'crypto-es';
 import sysConfig from "@/config";
+
+//crypto-es 以具名导出暴露算法，这里组装成与 crypto-js 相同的命名空间，保持下方 tool.crypto 的调用不变
+const CryptoJS = {
+	MD5: CryptoES.MD5,
+	AES: CryptoES.AES,
+	enc: {
+		Utf8: CryptoES.Utf8,
+		Base64: CryptoES.Base64,
+		Hex: CryptoES.Hex,
+		Latin1: CryptoES.Latin1
+	},
+	mode: {
+		ECB: CryptoES.ECB,
+		CBC: CryptoES.CBC,
+		CFB: CryptoES.CFB,
+		OFB: CryptoES.OFB,
+		CTR: CryptoES.CTR,
+		CTRGladman: CryptoES.CTRGladman
+	},
+	pad: {
+		Pkcs7: CryptoES.Pkcs7,
+		AnsiX923: CryptoES.AnsiX923,
+		Iso10126: CryptoES.Iso10126,
+		Iso97971: CryptoES.Iso97971,
+		ZeroPadding: CryptoES.ZeroPadding,
+		NoPadding: CryptoES.NoPadding
+	}
+}
 
 const tool = {}
 

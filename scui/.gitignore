@@ -22,3 +22,10 @@ pnpm-debug.log*
 *.sw?
 
 /package-lock.json
+
+# TinyMCE 运行时资源：由 scripts/sync-tinymce.mjs 从 node_modules 同步生成
+/public/tinymce/tinymce.min.js
+/public/tinymce/themes
+/public/tinymce/models
+/public/tinymce/icons
+/public/tinymce/plugins

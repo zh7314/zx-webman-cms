@@ -123,6 +123,16 @@
 	const tableselectRender = defineAsyncComponent(() => import('./items/tableselect'))
 	const scEditor = defineAsyncComponent(() => import('@/components/scEditor'))
 
+	//配置项里的动态表达式（$ 代表表单数据）编译缓存，用 new Function 取代直接 eval
+	const expCache = new Map()
+	const compileExp = (exp) => {
+		const key = String(exp)
+		if(!expCache.has(key)){
+			expCache.set(key, new Function('form', 'return (' + key.replace(/\$/g, 'form') + ')'))
+		}
+		return expCache.get(key)
+	}
+
 	export default {
 		props: {
 			modelValue: { type: Object, default: () => {} },
@@ -236,17 +246,15 @@
 			//处理动态隐藏
 			hideHandle(item){
 				if(item.hideHandle){
-					const exp = eval(item.hideHandle.replace(/\$/g,"this.form"))
-					return exp
+					return compileExp(item.hideHandle)(this.form)
 				}
 				return false
 			},
 			//处理动态必填
 			rulesHandle(item){
 				if(item.requiredHandle){
-					const exp = eval(item.requiredHandle.replace(/\$/g,"this.form"))
 					var requiredRule = item.rules.find(t => 'required' in t)
-					requiredRule.required = exp
+					requiredRule.required = compileExp(item.requiredHandle)(this.form)
 				}
 				return item.rules
 			},

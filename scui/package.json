@@ -6,18 +6,10 @@
 	"engines": {
 		"node": ">=22.12.0"
 	},
-	"pnpm": {
-		"onlyBuiltDependencies": [
-			"@parcel/watcher",
-			"core-js",
-			"es5-ext",
-			"esbuild"
-		]
-	},
 	"scripts": {
-		"dev": "vite",
-		"serve": "vite",
-		"build": "vite build",
+		"dev": "node scripts/sync-tinymce.mjs && vite",
+		"serve": "node scripts/sync-tinymce.mjs && vite",
+		"build": "node scripts/sync-tinymce.mjs && vite build",
 		"preview": "vite preview",
 		"lint": "eslint src",
 		"lint:fix": "eslint src --fix",
@@ -31,18 +23,18 @@
 		"axios": "1.20.0",
 		"codemirror": "5.65.5",
 		"cropperjs": "1.5.13",
-		"crypto-js": "4.2.0",
+		"crypto-es": "^3.1.3",
 		"echarts": "6.1.0",
 		"element-plus": "2.14.7",
 		"nprogress": "0.2.0",
 		"pinia": "^4.1.0",
-		"qrcodejs2-fix": "0.0.1",
+		"qrcode": "^1.5.4",
 		"sortablejs": "1.15.7",
 		"tinymce": "6.3.2",
 		"vue": "3.5.44",
+		"vue-draggable-plus": "^0.6.1",
 		"vue-i18n": "11.4.14",
 		"vue-router": "4.6.4",
-		"vuedraggable": "4.1.0",
 		"xgplayer": "3.0.26",
 		"xgplayer-hls": "3.0.26"
 	},

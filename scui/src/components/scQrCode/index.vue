@@ -1,6 +1,6 @@
 <!--
  * @Descripttion: 生成二维码组件
- * @version: 1.0
+ * @version: 2.0
  * @Author: sakuya
  * @Date: 2021年12月20日14:22:20
  * @LastEditors:
@@ -12,7 +12,7 @@
 </template>
 
 <script>
-	import QRcode from "qrcodejs2-fix"
+	import QRCode from "qrcode"
 
 	export default {
 		props: {
@@ -25,11 +25,6 @@
 			colorLight: { type: String, default: "#ffffff" },
 			correctLevel: { type: Number, default: 2 },
 		},
-		data() {
-			return {
-				qrcode: null
-			}
-		},
 		watch:{
 			text(){
 				this.draw()
@@ -39,46 +34,46 @@
 			this.draw()
 		},
 		methods: {
-			//创建原始二维码DOM
+			//创建原始二维码canvas
 			async create(){
-				return new Promise((resolve) => {
-					var element = document.createElement("div");
-					new QRcode(element, {
-						text: this.text,
-						width: this.size,
-						height: this.size,
-						colorDark: this.colorDark,
-						colorLight: this.colorLight,
-						correctLevel: this.correctLevel
-					})
-					if (element.getElementsByTagName("canvas")[0]) {
-						this.qrcode = element
-						resolve()
-					}
+				const canvas = document.createElement("canvas")
+				await QRCode.toCanvas(canvas, String(this.text), {
+					width: this.size,
+					height: this.size,
+					margin: 0,
+					color: {
+						dark: this.colorDark,
+						light: this.colorLight
+					},
+					//qrcodejs 的错误纠正级别编码为 L:1 M:0 Q:3 H:2，此处转换为 qrcode 的字符枚举
+					errorCorrectionLevel: {0: "M", 1: "L", 2: "H", 3: "Q"}[this.correctLevel] || "H"
 				})
+				return canvas
 			},
 			//绘制LOGO
-			async drawLogo(){
+			drawLogo(canvas){
 				return new Promise((resolve) => {
 					var logo = new Image()
-					logo.src = this.logo
-					const logoPos = (this.size - this.logoSize) / 2
-					const rectSize = this.logoSize + this.logoPadding
-					const rectPos = (this.size - rectSize) / 2
-					var ctx = this.qrcode.getElementsByTagName("canvas")[0].getContext("2d")
 					logo.onload = ()=>{
+						var ctx = canvas.getContext("2d")
+						const logoPos = (this.size - this.logoSize) / 2
+						const rectSize = this.logoSize + this.logoPadding
+						const rectPos = (this.size - rectSize) / 2
+						ctx.fillStyle = this.colorLight
 						ctx.fillRect(rectPos, rectPos, rectSize, rectSize)
 						ctx.drawImage(logo, logoPos, logoPos, this.logoSize, this.logoSize)
 						resolve()
 					}
+					logo.onerror = ()=> resolve()
+					logo.src = this.logo
 				})
 			},
 			async draw(){
-				await this.create()
+				const canvas = await this.create()
 				if(this.logo){
-					await this.drawLogo()
+					await this.drawLogo(canvas)
 				}
-				this.$refs.img.src = this.qrcode.getElementsByTagName("canvas")[0].toDataURL("image/png")
+				this.$refs.img.src = canvas.toDataURL("image/png")
 			},
 		}
 	}

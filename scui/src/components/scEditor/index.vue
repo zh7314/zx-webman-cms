@@ -1,29 +1,16 @@
 <template>
 	<div class="sceditor">
-		<Editor v-model="contentValue" :init="init" :disabled="disabled" :placeholder="placeholder" @onClick="onClick" />
+		<Editor v-model="contentValue" :init="init" :disabled="disabled" :placeholder="placeholder" :tinymce-script-src="tinymceScriptSrc" @onClick="onClick" />
 	</div>
 </template>
 
 <script>
 	import API from "@/api";
 	import Editor from '@tinymce/tinymce-vue'
-	import tinymce from 'tinymce/tinymce'
-	import 'tinymce/themes/silver'
-	import 'tinymce/icons/default'
-	import 'tinymce/models/dom'
 
-	// 引入编辑器插件
-	import 'tinymce/plugins/code'  //编辑源码
-	import 'tinymce/plugins/image'  //插入编辑图片
-	import 'tinymce/plugins/media'  //插入视频
-	import 'tinymce/plugins/link'  //超链接
-	import 'tinymce/plugins/preview'//预览
-	import 'tinymce/plugins/template'//模板
-	import 'tinymce/plugins/table'  //表格
-	import 'tinymce/plugins/pagebreak'  //分页
-	import 'tinymce/plugins/lists'  //列
-	import 'tinymce/plugins/advlist'  //列
-	import 'tinymce/plugins/quickbars'  //快速工具条
+	// TinyMCE 改为自托管按需加载：编辑器运行时才加载 tinymce.min.js，
+	// 主题/图标/插件由 TinyMCE 依据 base_url 按配置分别请求，
+	// 相关静态文件由 scripts/sync-tinymce.mjs 从 node_modules 同步到 public/tinymce
 
 	export default {
 		components: {
@@ -66,12 +53,16 @@
 			}
 		},
 		data() {
+			// 编辑器资源目录：跟随 index.html 所在位置，兼容根目录与多级目录部署
+			const base = new URL('tinymce', document.baseURI).href.replace(/\/+$/, '')
 			return {
+				tinymceScriptSrc: `${base}/tinymce.min.js`,
 				init: {
-					language_url: 'tinymce/langs/zh_CN.js',
+					base_url: base,
+					language_url: `${base}/langs/zh_CN.js`,
 					language: 'zh_CN',
-					skin_url: 'tinymce/skins/ui/oxide',
-					content_css: "tinymce/skins/content/default/content.css",
+					skin_url: `${base}/skins/ui/oxide`,
+					content_css: `${base}/skins/content/default/content.css`,
 					menubar: false,
 					statusbar: true,
 					plugins: this.plugins,
@@ -132,12 +123,10 @@
 				this.$emit('update:modelValue', val);
 			}
 		},
-		mounted() {
-			tinymce.init({})
-		},
 		methods: {
 			onClick(e){
-				this.$emit('onClick', e, tinymce)
+				// tinymce 由脚本按需加载后挂在全局，此处回传给调用方
+				this.$emit('onClick', e, window.tinymce)
 			}
 		}
 	}

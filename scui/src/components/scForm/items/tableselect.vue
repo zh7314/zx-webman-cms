@@ -27,7 +27,8 @@
 		},
 		methods: {
 			getApiObj(){
-				return eval(`this.`+this.item.options.apiObj)
+				//由字符串路径（如 $refs.xxx.api）取接口对象，避免 eval
+				return String(this.item.options.apiObj).split(".").reduce((obj, key) => obj?.[key], this)
 			}
 		}
 	}

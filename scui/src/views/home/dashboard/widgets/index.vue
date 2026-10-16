@@ -17,17 +17,15 @@
 					</div>
 					<el-row :gutter="15">
 						<el-col v-for="(item, index) in grid.layout" v-bind:key="index" :md="item" :xs="24">
-							<draggable v-model="grid.copmsList[index]" animation="200" handle=".customize-overlay" group="people" item-key="com" dragClass="aaaaa" force-fallback fallbackOnBody class="draggable-box">
-								<template #item="{ element }">
-									<div class="widgets-item">
+							<VueDraggable v-model="grid.copmsList[index]" :animation="200" handle=".customize-overlay" group="people" force-fallback fallback-on-body class="draggable-box">
+									<div class="widgets-item" v-for="element in grid.copmsList[index]" :key="element">
 										<component :is="allComps[element]"></component>
 										<div v-if="customizing" class="customize-overlay">
 											<el-button class="close" type="danger" plain icon="el-icon-close" size="small" @click="remove(element)"></el-button>
 											<label><el-icon><component :is="allComps[element].icon" /></el-icon>{{ allComps[element].title }}</label>
 										</div>
 									</div>
-								</template>
-							</draggable>
+								</VueDraggable>
 						</el-col>
 					</el-row>
 				</div>
@@ -90,12 +88,12 @@
 </template>
 
 <script>
-	import draggable from 'vuedraggable'
+	import { VueDraggable } from 'vue-draggable-plus'
 	import allComps from './components'
 
 	export default {
 		components: {
-			draggable
+			VueDraggable
 		},
 		data() {
 			return {

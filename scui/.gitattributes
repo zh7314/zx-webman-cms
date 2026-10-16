@@ -1,0 +1,3 @@
+# unplugin-auto-import 生成物（构建时自动生成，需入库供新克隆环境 lint 使用）。
+# 生成器始终写 LF，固定 eol=lf 以消除 Windows 下 core.autocrlf 导致的假性改动。
+/.eslintrc-auto-import.json text eol=lf

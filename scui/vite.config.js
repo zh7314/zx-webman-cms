@@ -138,19 +138,24 @@ export default defineConfig(({ mode }) => {
 		build: {
 			// build 编译后不生成资源 MAP 文件
 			sourcemap: false,
-			chunkSizeWarningLimit: 4000,
+			chunkSizeWarningLimit: 1000,
 			rollupOptions: {
 				output: {
 					// 第三方库抽离
 					manualChunks(id) {
-						if (id.includes('node_modules')) {
-							if (id.includes('@element-plus/icons-vue')) return 'elicons'
-							if (id.includes('tinymce')) return 'tinymce'
-							if (id.includes('echarts') || id.includes('zrender')) return 'echarts'
-							if (id.includes('xgplayer')) return 'xgplayer'
-							if (id.includes('codemirror')) return 'codemirror'
-							return 'modules'
-						}
+						if (!id.includes('node_modules')) return
+						const p = id.replace(/\\/g, '/')
+						// 不要给 @element-plus/icons-vue 单独分组：它只有一个模块(dist/index.js)，
+						// 且被应用入口与 element-plus 各组件共同依赖，实测指定独立 chunk 名也不会生成
+						// 对应 chunk(会被合并)，图标最终随 element-plus 块一起打包
+						if (p.includes('/element-plus/')) return 'element-plus'
+						if (p.includes('/echarts/') || p.includes('/zrender/')) return 'echarts'
+						if (p.includes('/xgplayer')) return 'xgplayer'
+						if (p.includes('/codemirror/')) return 'codemirror'
+						// vue 系核心单独成块，避免全部挤入兜底的 modules
+						if (p.includes('/vue-draggable-plus/')) return 'vue'
+						if (/\/node_modules\/(vue|vue-router|pinia|@vue\/|@vueuse\/)/.test(p)) return 'vue'
+						return 'modules'
 					}
 				}
 			}
