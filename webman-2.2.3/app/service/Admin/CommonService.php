@@ -199,44 +199,62 @@ class CommonService
         return AdminPermission::whereIn('id', $idsArray)->get()->toArray();
     }
 
-    //兼容
+    //兼容：为菜单节点补全 SCUI 前端所需的 meta（递归处理，支持任意层级）
     public static function orderedArray(array $array = [])
     {
-        foreach ($array as $k => &$v) {
-            if (!empty($v['children'])) {
-                foreach ($v['children'] as $kk => &$vv) {
-                    if (!empty($vv['children'])) {
-                        foreach ($vv['children'] as $kkk => &$vvv) {
-                            $vvv['meta']['title'] = $vvv['name'];
-                            $vvv['meta']['icon'] = $vvv['icon'];
-                            $vvv['meta']['hidden'] = $vvv['hidden'] == 10 ? false : true;
-//                            unset($vvv['icon']);
-//                            unset($vvv['hidden']);
-//                            unset($vvv['id']);
-//                            unset($vvv['parent_id']);
-                        }
-                        $vv['children'] = array_values($vv['children']);
-                    }
-                    $vv['meta']['title'] = $vv['name'];
-                    $vv['meta']['icon'] = $vv['icon'];
-                    $vv['meta']['hidden'] = $vv['hidden'] == 10 ? false : true;
-//                    unset($vv['icon']);
-//                    unset($vv['hidden']);
-//                    unset($vv['id']);
-//                    unset($vv['parent_id']);
-                }
-                $v['children'] = array_values($v['children']);
-            }
-            $v['meta']['title'] = $v['name'];
-            $v['meta']['icon'] = $v['icon'];
-            $v['meta']['hidden'] = $v['hidden'] == 10 ? false : true;
-//            unset($v['icon']);
-//            unset($v['hidden']);
-//            unset($v['id']);
-//            unset($v['parent_id']);
+        foreach ($array as &$v) {
+            $v = self::buildMenuMeta($v);
         }
-        $newArray = array_values($array);
-        return $newArray;
+        unset($v); //断开引用，避免后续循环误改最后一个元素
+        return array_values($array);
+    }
+
+    /*
+     * 为单个菜单节点补 meta 并递归处理 children
+     *
+     * SCUI 前端消费的 meta 字段：
+     *   title  菜单标题（NavMenu / 面包屑 / 标签页）
+     *   icon   图标
+     *   hidden 是否隐藏（NavMenu、search 过滤）
+     *   type   menu | link | iframe | button（NavMenu 判断外链、search 过滤按钮）
+     *   tag    菜单右上角标签，如 NEW
+     *   fullpage / affix  整页路由、固定标签页（如需可从表字段扩展）
+     */
+    protected static function buildMenuMeta(array $node = []): array
+    {
+        //递归子节点；保持原行为：空 children 直接去掉，避免前端把 [] 当成"有子集"
+        if (!empty($node['children'])) {
+            $children = [];
+            foreach (array_values($node['children']) as $child) {
+                $children[] = self::buildMenuMeta($child);
+            }
+            $node['children'] = $children;
+        } else {
+            unset($node['children']);
+        }
+
+        $meta = (isset($node['meta']) && is_array($node['meta'])) ? $node['meta'] : [];
+        $meta['title'] = $meta['title'] ?? ($node['name'] ?? '');
+        $meta['icon'] = $meta['icon'] ?? ($node['icon'] ?? '');
+        //hidden = 10 表示显示，其余为隐藏
+        $meta['hidden'] = (int)($node['hidden'] ?? 10) !== 10;
+        $meta['type'] = $meta['type'] ?? self::menuType($node);
+        if (isset($node['tag']) && !isset($meta['tag'])) {
+            $meta['tag'] = $node['tag'];
+        }
+        $node['meta'] = $meta;
+
+        return $node;
+    }
+
+    //推断菜单类型：http(s) 开头视为外链，其余按 is_menu 区分菜单/按钮
+    protected static function menuType(array $node = []): string
+    {
+        $path = (string)($node['path'] ?? '');
+        if (preg_match('#^https?://#i', $path)) {
+            return 'link';
+        }
+        return (int)($node['is_menu'] ?? 10) === 10 ? 'menu' : 'button';
     }
 
     //全局通用文件上传组件

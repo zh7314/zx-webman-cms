@@ -4,11 +4,104 @@
 写法以官方 webman 2.2 骨架为准。
 
 - 后端框架：[webman](https://github.com/walkor/webman) 2.2.3 / webman-framework 2.2.4
-- 运行环境：PHP >= 8.4（`composer.lock` 中 `symfony/* v8.1` 要求 `php >= 8.4.1`；骨架自身仅需 8.1）
+- 运行环境：PHP >= 8.4（容器实测 **PHP 8.4.22**；`composer.lock` 中 `symfony/* v8.1` 要求 `php >= 8.4.1`，骨架自身仅需 8.1）
 - 数据库：MySQL 8.0（`doc/sql_bak/web-2023-07-29.sql`）
 - 缓存/会话：文件会话（`config/session.php`）+ Redis（`webman/redis`）
 - 前端：同级目录 `../scui`（SCUI 1.6.9）
 - 默认账号：`admin` / `admin`
+
+> 完整的组件版本清单（框架 / 插件 / illuminate / symfony）与 PHP 扩展、`php.ini` 说明见下方「技术栈与组件版本」。
+
+---
+
+## 技术栈与组件版本
+
+> 版本取自当前 `composer.lock` 与运行中的容器（`docker compose` 实测），基准时间：2026-10-16。
+
+### 0.1 运行环境（PHP）
+
+| 项目 | 值 |
+| --- | --- |
+| PHP 要求 | `composer.json` 声明 `>= 8.4`；实际下限为 **8.4.1**——`symfony/* v8.1` 要求 `php >= 8.4.1`，而 webman 骨架自身仅需 8.1 |
+| 容器实际版本 | **PHP 8.4.22 (cli) (NTS)**，基础镜像 `php:8.4-cli-alpine3.22` |
+| SAPI | CLI（workerman 常驻进程，无 nginx/php-fpm） |
+| 时区 | `Asia/Shanghai`（`docker/php.ini` + 容器环境变量 `TZ`） |
+| Composer | 构建期用 `composer:2` 镜像内的 composer；宿主机为 Composer 2.10.1 |
+| `composer.lock` 解析基准 | 宿主机 PHP 8.5.x（**用 PHP 8.3 及以下执行 `composer install` 会直接失败**） |
+
+**PHP 扩展**（容器内 `php -m` 实测）：
+
+- 镜像自带（未做处理即可用）：`Core ctype curl date dom fileinfo filter hash iconv json libxml mysqlnd openssl pcntl pcre PDO pdo_sqlite Phar posix random readline Reflection session SimpleXML sodium SPL sqlite3 standard tokenizer xml xmlreader xmlwriter zlib`
+- `Dockerfile` 编译安装：`pdo_mysql`、`gd`、`mbstring`、`zip`、`bcmath`、`opcache`（gd 依赖 `libpng` / `libjpeg-turbo` / `freetype`，zip 依赖 `libzip`；`pcntl` 镜像已自带，Dockerfile 中仍显式声明）
+- 数据库驱动汇总：`mysqlnd`（内置）、`pdo_sqlite`（内置）、`pdo_mysql`（编译安装）
+- **未安装 `ext-redis`（phpredis）**：此时 `support\Redis` 会直接抛 `Class "Redis" not found`。本工程改用纯 PHP 客户端 **`predis/predis`**（`config/redis.php` 顶层 `'client' => getenv('REDIS_CLIENT') ?: 'predis'`，可用环境变量 `REDIS_CLIENT` 覆盖），无需编译扩展、无需重建镜像。若要换回 phpredis：在 `Dockerfile` 中 `pecl install redis && docker-php-ext-enable redis`，并设置 `REDIS_CLIENT=phpredis`。
+- 可选：`ext-event`（`composer.json` 的 suggest，可提升 workerman 事件循环性能，当前未安装）
+
+**`docker/php.ini` 关键项**：
+
+| 配置 | 值 |
+| --- | --- |
+| `memory_limit` / `max_execution_time` | 512M / 300 |
+| `upload_max_filesize` / `post_max_size` | 8M / 10M（必须 <= `config/server.php` 的 `max_package_size`） |
+| `max_file_uploads` | 20 |
+| `opcache.enable` / `opcache.enable_cli` | 1 / 0 |
+| `opcache.memory_consumption` / `max_accelerated_files` | 128M / 20000 |
+| `opcache.validate_timestamps` / `revalidate_freq` | 1 / 2（开发态改代码即生效；生产可设 0 配合 `php start.php reload`） |
+| `display_errors` / `log_errors` | Off / On |
+| `date.timezone` | Asia/Shanghai |
+
+### 0.2 框架与官方插件
+
+| 组件 | 版本 | 说明 |
+| --- | --- | --- |
+| `workerman/workerman` | **v5.2.3** | 常驻进程内核；`$response->rawBody()` 等 API 变更的来源 |
+| `workerman/webman-framework` | **v2.2.4** | 骨架版本号 webman 2.2.3，框架包实际为 2.2.4 |
+| `workerman/coroutine` | v1.1.6 | 框架依赖 |
+| `webman/database` | **v2.1.10** | 官方 DB 插件，替代旧版 `illuminate/database` 直连 |
+| `webman/redis` | **v2.1.5** | 官方 Redis 插件（`support\Redis`） |
+| `webman/captcha` | **v1.0.5** | 官方验证码插件（`Webman\Captcha\CaptchaBuilder`） |
+| `monolog/monolog` | **2.11.1** | 日志 |
+
+### 0.3 数据库 / ORM（illuminate 13）
+
+| 组件 | 版本 |
+| --- | --- |
+| `illuminate/database` | v13.36.0 |
+| `illuminate/pagination` | v13.36.0 |
+| `illuminate/events` | v13.36.0 |
+| `illuminate/redis` | v13.36.0 |
+| `illuminate/session` | v13.36.0 |
+| `illuminate/bus` / `collections` / `conditionable` / `container` / `contracts` / `filesystem` / `http` / `macroable` / `pipeline` / `reflection` / `support` | v13.36.0 |
+
+### 0.4 其他关键依赖
+
+| 组件 | 版本 |
+| --- | --- |
+| `symfony/var-dumper` | v8.1.9 |
+| `symfony/http-foundation` / `http-kernel` | v8.1.9 |
+| `symfony/error-handler` / `finder` | v8.1.8 |
+| `symfony/mime` | v8.1.7 |
+| `symfony/event-dispatcher` / `translation` / `clock` | v8.1.5 / v8.1.5 / v8.1.9 |
+| `nesbot/carbon` | 3.14.2 |
+| `fruitcake/php-cors` | v1.4.0 |
+| `guzzlehttp/guzzle` | 8.2.0 |
+| `nikic/fast-route` | 1.3.1 |
+| `predis/predis` | v3.7.0 |
+| `zx/php-tools` | v0.0.1（仅 gitee 源，packagist 无 dist 包） |
+| `psr/log` | 3.0.2 |
+| `laravel/serializable-closure` | v2.1.0 |
+| `voku/portable-ascii` | 2.1.1 |
+
+### 0.5 服务镜像与端口
+
+| 服务 | 镜像 | 容器名 | 宿主端口 → 容器端口 |
+| --- | --- | --- | --- |
+| 应用 | `php:8.4-cli-alpine3.22`（构建期再用 `composer:2` 取 composer 二进制） | `cms-webman` | 8787 → 8787 |
+| MySQL | `mysql:8.0`（`utf8mb4` / `utf8mb4_general_ci`） | `cms-mysql` | 33060 → 3306 |
+| Redis | `redis:7-alpine`（`--appendonly yes`） | `cms-redis` | 63790 → 6379 |
+
+> 基础镜像 tag 由 `.env` 的 `PHP_IMAGE` 覆盖（`Dockerfile` 中默认 `php:8.4-cli-alpine3.20`）。
+> 该小版本 tag 在部分镜像源上不可用，可换成同系列的 `php:8.4-cli-alpine3.22`——扩展编译方式一致，仅基础系统小版本不同。
 
 ---
 
@@ -74,7 +167,8 @@ docker compose logs -f webman
 
 | 现象 | 原因与处理 |
 | --- | --- |
-| 拉 `php:8.3-cli-alpine` 一直卡在 `Pulling fs layer` | 该浮动 tag 在部分网络下取不到 manifest/层。已默认固定为 `php:8.4-cli-alpine3.20`；卡住时先重试，多数情况重试即可 |
+| 拉 `php:8.3-cli-alpine` 一直卡在 `Pulling fs layer` | 该浮动 tag 在部分网络下取不到 manifest/层。已改为固定小版本 tag（`.env` 的 `PHP_IMAGE`，本项目实际用 `php:8.4-cli-alpine3.22`）；卡住时先重试，多数情况重试即可 |
+| `php:8.4-cli-alpine3.20` 报 `403` / 超时 / manifest unknown | 部分镜像源没有该小版本 tag，改用同系列 `php:8.4-cli-alpine3.22` 即可（扩展编译方式一致），改 `.env` 的 `PHP_IMAGE` 后重新 `docker compose up -d --build` |
 | 容器报 `Your lock file does not contain a compatible set of packages` | 基础镜像 PHP 版本低于 lock 要求。本工程 lock 是按 PHP 8.5 解析的，`symfony/* v8.1` 要求 **>= 8.4.1**，必须用 PHP 8.4+ 镜像 |
 | 容器报 `could not read Username for 'https://gitee.com'` | `zx/php-tools` 只有 gitee 源，容器直连会被鉴权拦截。复用宿主机 `vendor/` 即可规避；若必须容器内安装，给容器配代理 |
 | 构建时 `apk add` 慢 | 已把 apk 源换成阿里云镜像，国内直连可用，不需要代理 |
@@ -189,6 +283,7 @@ foreach (\Webman\Route::getRoutes() as $r) foreach ($r->getMethods() as $m) echo
 | `DB_HOST` / `DB_PORT` | 数据库地址端口 | `127.0.0.1` / `3306` |
 | `DB_DATABASE` / `DB_USERNAME` / `DB_PASSWORD` | 库名与账号 | `web` / `root` / `root` |
 | `REDIS_HOST` / `REDIS_PORT` / `REDIS_PASSWORD` | redis 连接 | `127.0.0.1` / `6379` / 空 |
+| `REDIS_CLIENT` | Redis 客户端驱动（`predis` / `phpredis`），见「技术栈与组件版本 0.1」 | `predis` |
 | `SERVER_LISTEN` | workerman 监听地址 | `http://0.0.0.0:8787` |
 | `SERVER_COUNT` | 进程数 | `cpu_count() * 4` |
 
@@ -224,13 +319,13 @@ docker compose down -v       # 连数据库一起删除
 
 ## 7. 冒烟测试
 
-`tests/smoke_test.py` 是一个零依赖（仅标准库）的端到端接口冒烟脚本，覆盖 8 组共 47 项断言：
+`tests/smoke_test.py` 是一个端到端接口冒烟脚本（仅用 Python 标准库），覆盖 8 组共 56 项断言：
 
 | 分组 | 覆盖内容 |
 | --- | --- |
 | 1 | 首页、404 JSON 兜底、OPTIONS 预检与 CORS 头 |
-| 2 | 登录（正确/错误密码/缺参）、无 token / 错误 token 鉴权 |
-| 3 | 9 个后台公共接口 + `getVersion` + `getCaptcha`（base64 图片） |
+| 2 | 验证码（下发 key 不泄漏答案、空/错/重放/大小写不敏感）+ 登录（正确/错误密码/缺参）、无 token / 错误 token 鉴权 |
+| 3 | 9 个后台公共接口 + `getVersion` + `getCaptcha`（base64 图片与随机 key） |
 | 4 | 24 个资源控制器的 `getList` 分页结构（`count` / `list`） |
 | 5 | `getOne` 富文本解码、不存在 id 报错、`getAll` 数组字段（`permission_ids`）转换 |
 | 6 | `feedback` 写入全链路：`add → getAll → save → getOne → delete`（含自动清理） |
@@ -246,11 +341,13 @@ python tests/smoke_test.py http://127.0.0.1:8080
 SMOKE_BASE=http://127.0.0.1:8080 python tests/smoke_test.py
 ```
 
-> 脚本会自动把服务地址、数据库连接关闭代理（`ProxyHandler({})`）直连 127.0.0.1，
-> 无需 `requests` 等第三方库。第 6 组写入的测试数据（`nick_name = smoke_test_2026`）
-> 会在用例结束时删除，空数据插入产生的空记录也会即时清理。
+> 登录接口已启用图形验证码（答案只存服务端 Redis，接口不下发），
+> 因此第 2 组用例通过 `docker exec cms-redis redis-cli GET admin_captcha:<key>` 读取答案。
+> Redis 不在本机 docker 编排时，用环境变量覆盖读取命令：
+> `SMOKE_REDIS_CMD="docker exec <容器名> redis-cli GET" python tests/smoke_test.py`。
+> 第 6 组写入的测试数据（`nick_name = smoke_test_2026`）会在用例结束时删除。
 
-**当前状态：47/47 全部通过**（本机 PHP 8.5 + phpstudy MySQL 8.0.12 `web` 库）。
+**当前状态：56/56 全部通过**（Docker 编排：PHP 8.4.22 + MySQL 8.0 + Redis 7）。
 
 ---
 
@@ -258,3 +355,22 @@ SMOKE_BASE=http://127.0.0.1:8080 python tests/smoke_test.py
 
 前端 `SCUI` 位于仓库上级目录 `../scui`，代理到本服务的 `8787` 端口即可；
 后台登录接口为 `POST /api/admin/login`，鉴权头 `X-Token`。
+
+### 菜单数据契约（重要）
+
+SCUI 前端在**三条互不相干的链路**上消费菜单数据，`getMenu` 返回的**每个节点必须带 `meta`**：
+
+| 前端消费方 | 读取的 meta 字段 |
+| --- | --- |
+| `layout/index.vue` → `NavMenu.vue`（侧边菜单） | `title` / `icon` / `tag` / `hidden` / `type` |
+| `layout/components/tags.vue`（多标签页） | `fullpage` / `affix` / `title` |
+| `search.vue` / `myapp.vue`（全局搜索、我的应用） | `hidden` / `type` / `title` / `breadcrumb` |
+
+`filterAsyncRouter` 的输出**只用于 `router.addRoute()`**，与上面这些消费方无关——
+所以菜单缺 `meta` 导致的 `Cannot read properties of undefined (reading 'fullpage')` 等报错，
+**改前端转换函数是修不掉的**，必须在数据源头补齐。
+
+本工程由 `CommonService::orderedArray`（递归实现，不限层级）统一补全：
+`meta.title`（取 `name`）、`meta.icon`、`meta.hidden`（`hidden=10` 为显示）、
+`meta.type`（`http(s)://` 开头 → `link`，`is_menu=10` → `menu`，否则 `button`）、`meta.tag`（如有）。
+后端菜单表若新增 `tag` / `fullpage` / `affix` 字段，只需在 `buildMenuMeta` 里透传即可。

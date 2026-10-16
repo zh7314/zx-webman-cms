@@ -30,5 +30,17 @@
 - **Redis 客户端用 predis**：运行镜像无 ext-redis（容器内 pecl 编译超时），已 `composer require predis/predis` 且 config/redis.php 顶层 `'client' => getenv('REDIS_CLIENT') ?: 'predis'`。`support\Redis` 静态调用（setEx/get/del）。
 - 登录图形验证码已实现：答案存 Redis（`app/util/Captcha.php`，前缀 `admin_captcha:`，TTL 300s，一次性），getCaptcha 只下发随机 key，LoginService 校验 code+captchaKey。
 
+## SCUI 前端关键约定（1.6.9）
+- **菜单数据契约：`localStorage.MENU` 里每个节点必须带 `meta`**（登录后由 `passwordForm.vue` 写入）。
+  消费方有两条独立链路：① `router.sc_getMenu()` → `layout/index.vue` 侧边菜单（`NavMenu.vue` 读 `meta.title/icon/tag/hidden`）、`layout/components/tags.vue`（读 `route.meta.fullpage`）；
+  ② 直接读 `tool.data.get("MENU")` 的 `search.vue`（`:48` 读 `meta.hidden`）、`myapp.vue`（同样读 `meta.hidden/type`）。
+- `filterAsyncRouter`（`src/router/index.js`）的输出**只喂给 `router.addRoute()`**，与上面两条链路无关；
+  在它里面拼 meta **不能**修掉 tags.vue 的 `TypeError: Cannot read properties of undefined (reading 'fullpage')`——该报错的唯一条件是 `MENU` 节点缺 meta。
+- `tool.data.get()` 每次 `JSON.parse` 出新对象、不共享引用（`utils/tool.js:54-73`），官方 `filterAsyncRouter` 首行的
+  `item.meta = item.meta ? item.meta : {}` 就地副作用因此**救不了** `sc_getMenu()` 读到的对象。
+- 本项目的 webman 后端已实施「方案 A」：`CommonService::orderedArray` 递归补全 meta（`buildMenuMeta`/`menuType`，不限层级），输出 `meta:{title,icon,hidden,type,tag?}`，type 规则：`http(s)://` 开头→link，`is_menu=10`→menu，否则 button。字段映射入口在 `buildMenuMeta`，表加 tag/fullpage/affix 字段后在此透传。
+- `src/config/route.js` 静态路由默认 `[]`；`DASHBOARD_URL` 默认 `/home/dashboard`，只有它命中某条菜单时才走到崩点。
+- 若以后需要前端侧兜底，规范化菜单的正确单点是 `router.sc_getMenu()`（补 meta 并写回 `tool.data.set("MENU", …)`），可一次覆盖所有消费方。
+
 ## 注意
 - `zx/php-tools` 在 packagist 无 dist 包，只能从 gitee 克隆 → 任何干净环境（含 Docker）都需要能访问 gitee 且安装 git。
