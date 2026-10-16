@@ -43,10 +43,10 @@
 - 若以后需要前端侧兜底，规范化菜单的正确单点是 `router.sc_getMenu()`（补 meta 并写回 `tool.data.set("MENU", …)`），可一次覆盖所有消费方。
 
 ## Git 分支与发布
-- 远端是 gitee `open-php/zx-webman-cms`；**`new_test` = 开发分支，`master` = 发布分支**，master 长期落后需要从 new_test 快进。
-- 合并 new_test → master **不要切工作区**：master 上没有 `webman-2.2.3/` 目录，`git checkout master` 会整目录删除，导致 `cms-webman` 容器 bind mount 抖动/失效。
-  正确做法：保持工作区在 new_test，执行 `git fetch . new_test:master`（默认拒绝非快进，安全且等价于 ff-merge）。
-- 提交前用 `git status --short --untracked-files=all` 逐项核对；`.gitignore` 已覆盖 `.env` / `vendor/` / `node_modules/`，但 `tmp-repro/` 等验证脚本不会自动忽略，需手动排除。
+- 远端是 gitee `open-php/zx-webman-cms`（**仓库为 public**）；**`new_test` = 开发分支，`master` = 发布分支**，常态保持两者内容一致。
+- 2026-10-16 起 master 已追平 new_test（两者都含 `webman-2.2.3/`），`git checkout master` 不再有目录删除风险；但跨分支合并仍优先用 `git fetch . <src>:<dst>` 做快进（默认拒绝非快进，安全且不打扰工作区）。
+- `.env` 已纳入版本管理（`webman-2.2.3/.env`）。**两处 gitignore 都要改**：根 `.gitignore` 与 `webman-2.2.3/.gitignore` **各有一条 `.env`**，只删一处仍会被拦（`git add` 报 "paths are ignored by one of your .gitignore files"）；用 `git check-ignore -v <path>` 定位生效规则。该文件仅含开发态编排变量，勿放生产密钥。
+- 提交前用 `git status --short --untracked-files=all` 逐项核对；`vendor/`、`node_modules/`、`runtime/` 仍忽略，但 `tmp-repro/` 等验证脚本不会自动忽略，需手动排除。
 
 ## 注意
 - `zx/php-tools` 在 packagist 无 dist 包，只能从 gitee 克隆 → 任何干净环境（含 Docker）都需要能访问 gitee 且安装 git。
