@@ -1,0 +1,184 @@
+/* 全局 */
+#app, body, html {width: 100%;height: 100%;background-color: var(--app-page-bg);font-size: 14px;}
+body {font-family: var(--el-font-family);color: var(--el-text-color-primary);-webkit-font-smoothing: antialiased;}
+a {color: inherit;text-decoration: none;}
+a:hover, a:focus {color: inherit;text-decoration: none;}
+a:link {text-decoration: none;}
+a:-webkit-any-link {text-decoration: none;}
+a,button,input,textarea{-webkit-tap-highlight-color:rgba(0,0,0,0);box-sizing: border-box;outline:none !important; -webkit-appearance: none;}
+* {margin: 0;padding: 0;box-sizing: border-box;outline: none;}
+
+/* 大布局样式 */
+.aminui {display: flex;flex-flow: column;}
+.aminui-wrapper {display: flex;flex:1;overflow: auto;}
+
+/* 全局滚动条样式 */
+.scrollable {-webkit-overflow-scrolling: touch;}
+::-webkit-scrollbar {width: 6px;height: 6px;}
+::-webkit-scrollbar-thumb {background-color: rgba(122, 128, 150, 0.28);border-radius: 6px;}
+::-webkit-scrollbar-thumb:hover {background-color: rgba(122, 128, 150, 0.45);}
+::-webkit-scrollbar-track {background-color: transparent;}
+::-webkit-scrollbar-track:hover {background-color: transparent;}
+
+/*布局设置*/
+.layout-setting {position: fixed;width: 40px;height: 40px;border-radius: 12px 0 0 12px;bottom: 100px;right: 0px;z-index: 100;background: #5b5bf6;display: flex;flex-direction: column;align-items: center;justify-content: center;cursor: pointer;box-shadow: 0 8px 20px -8px rgba(91,91,246,.9);}
+.layout-setting i {font-size: 18px;color: #fff;}
+
+/* 头部 */
+.adminui-header {height: 60px;background: #17162f;color: #fff;display: flex;justify-content:space-between;}
+.adminui-header-left {display: flex;align-items: center;padding-left:20px;}
+.adminui-header-right {display: flex;align-items: center;}
+.adminui-header .logo-bar {font-size: 18px;font-weight: 700;display: flex;align-items: center;letter-spacing: .02em;}
+.adminui-header .logo-bar .logo {margin-right: 10px;width: 32px;height: 32px;border-radius: 10px;}
+.adminui-header .nav {display: flex;height: 100%;margin-left: 40px;}
+.adminui-header .nav li {padding:0 12px;margin: 0 8px 0 0;font-size: 14px;color: rgba(255, 255, 255, 0.6);list-style: none;height: 100%;display: flex;align-items: center;cursor: pointer;border-radius: 10px;}
+.adminui-header .nav li i {margin-right: 5px;}
+.adminui-header .nav li:hover {color: #fff;}
+.adminui-header .nav li.active {background: rgba(255, 255, 255, 0.1);color: #fff;}
+.adminui-header .user-bar .panel-item:hover {background: rgba(255, 255, 255, 0.1)!important;}
+.adminui-header .user-bar .user label{color: #fff;}
+
+/* 左侧图标栏 */
+.aminui-side-split {width:76px;flex-shrink:0;background: var(--app-side-bg-deep);display: flex;flex-flow: column;}
+.aminui-side-split-top {height: 76px;flex-shrink: 0;display: flex;align-items: center;justify-content: center;}
+.aminui-side-split-top a {display: flex;align-items: center;justify-content: center;width: 44px;height: 44px;border-radius: 14px;background: linear-gradient(135deg, #6d5efc, #8b5cf6);box-shadow: 0 10px 22px -10px rgba(109, 94, 252, 0.9);}
+.aminui-side-split-top .logo {height:24px;width:24px;}
+.adminui-side-split-scroll {overflow: auto;overflow-x:hidden;height: 100%;flex: 1;}
+.aminui-side-split ul {padding: 10px;display: flex;flex-direction: column;gap: 6px;}
+.aminui-side-split li {cursor: pointer;width: 56px;height: 62px;color: var(--app-side-text);text-align: center;display: flex;flex-direction: column;align-items: center;justify-content: center;gap: 5px;border-radius: 12px;transition: background .2s, color .2s, box-shadow .2s;}
+.aminui-side-split li i,.aminui-side-split li .el-icon {font-size: 19px;}
+.aminui-side-split li p {margin-top:0;font-size: 11px;line-height: 1;max-width: 100%;padding: 0 2px;overflow: hidden;text-overflow: ellipsis;white-space: nowrap;}
+.aminui-side-split li:hover {background: rgba(255, 255, 255, 0.07);color: #fff;}
+.aminui-side-split li.active {background: linear-gradient(135deg, #5b5bf6, #7c5cfc);color: #fff;box-shadow: 0 12px 22px -10px rgba(91, 91, 246, 0.95);}
+.aminui-side-split-foot {height: 58px;flex-shrink: 0;display: flex;align-items: center;justify-content: center;color: rgba(255,255,255,.4);cursor: pointer;transition: color .2s, background .2s;}
+.aminui-side-split-foot i {font-size: 18px;}
+.aminui-side-split-foot:hover {color: #fff;background: rgba(255,255,255,.05);}
+
+.adminui-side-split-scroll::-webkit-scrollbar-thumb {background-color: rgba(255, 255, 255, 0.3);border-radius:6px;}
+.adminui-side-split-scroll::-webkit-scrollbar-thumb:hover {background-color: rgba(255, 255, 255, 0.45);}
+.adminui-side-split-scroll::-webkit-scrollbar-track {background-color: rgba(255, 255, 255, 0);}
+.adminui-side-split-scroll::-webkit-scrollbar-track:hover {background-color: rgba(255, 255, 255, 0);}
+
+/* 左侧二级菜单 */
+.aminui-side {display: flex;flex-flow: column;flex-shrink:0;width:224px;background: var(--app-side-bg);box-shadow: none;border-right: 0;transition:width 0.3s;}
+.adminui-side-top {height:76px;flex-shrink:0;border-bottom: 1px solid rgba(255,255,255,.06);display: flex;flex-direction: column;justify-content: center;gap: 6px;padding: 0 20px;}
+.adminui-side-brand {display: flex;align-items: center;gap: 6px;font-size: 16px;font-weight: 700;color: #fff;letter-spacing: .01em;white-space: nowrap;}
+.adminui-side-brand::before {content: "";width: 7px;height: 7px;border-radius: 50%;background: linear-gradient(135deg, #818cf8, #c084fc);box-shadow: 0 0 10px rgba(129,140,248,.9);}
+.adminui-side-top h2 {padding:0;font-size: 11px;font-weight: 600;line-height: 1.2;letter-spacing: .12em;color: rgba(255,255,255,.42);text-transform: uppercase;white-space: nowrap;overflow: hidden;text-overflow: ellipsis;}
+.adminui-side-scroll {overflow: auto;overflow-x:hidden;flex: 1;}
+.adminui-side-scroll::-webkit-scrollbar-thumb {background-color: rgba(255,255,255,.18);}
+.adminui-side-bottom {border-top: 1px solid rgba(255,255,255,.07);height:54px;flex-shrink:0;cursor: pointer;display: flex;align-items: center;justify-content: center;color: rgba(255,255,255,.4);transition: color .2s, background .2s;}
+.adminui-side-bottom i {font-size: 16px;}
+.adminui-side-bottom:hover {color: #fff;background: rgba(255,255,255,.05);}
+.aminui-side.isCollapse {width: 76px;}
+.aminui-side.isCollapse .el-menu {padding: 10px 6px;width: 100%;}
+.aminui-side.isCollapse .el-menu-item,
+.aminui-side.isCollapse .el-sub-menu__title {padding: 0!important;justify-content: center;}
+
+/* 深色二级菜单内的 Element 菜单配色 */
+.aminui-side .el-menu {
+	--el-menu-bg-color: transparent;
+	--el-menu-text-color: rgba(255, 255, 255, 0.66);
+	--el-menu-hover-bg-color: rgba(255, 255, 255, 0.06);
+	--el-menu-active-color: #ffffff;
+	padding: 10px;
+}
+.aminui-side .el-menu .el-menu {background: transparent;}
+.aminui-side .el-menu-item,
+.aminui-side .el-sub-menu__title {height: 42px;line-height: 42px;margin-bottom: 4px;border-radius: 10px;font-size: 13px;position: relative;}
+.aminui-side .el-menu-item:hover,
+.aminui-side .el-sub-menu__title:hover {color: #fff;background: rgba(255,255,255,.06);}
+.aminui-side .el-menu-item.is-active {
+	background: linear-gradient(90deg, rgba(99, 102, 241, 0.34), rgba(99, 102, 241, 0.1));
+	color: #fff;
+	box-shadow: inset 0 0 0 1px rgba(129, 140, 248, 0.22);
+}
+.aminui-side .el-menu-item.is-active::before {content: "";position: absolute;left: 0;top: 13px;bottom: 13px;width: 3px;border-radius: 0 3px 3px 0;background: #818cf8;}
+.aminui-side .el-menu-item.is-active .el-icon {color: #a5b4fc;}
+.aminui-side .el-sub-menu.is-active > .el-sub-menu__title {color: #fff;}
+.el-menu .menu-tag {position: absolute;height: 18px;line-height: 18px;background: var(--el-color-danger);font-size: 11px;color: #fff;right: 20px;border-radius:18px;padding:0 6px;}
+.el-menu .el-sub-menu__title .menu-tag {right: 40px;}
+.el-menu--horizontal > li .menu-tag {display: none;}
+
+/* 右侧内容 */
+.aminui-body {flex: 1;display: flex;flex-flow: column;min-width: 0;}
+
+.adminui-topbar {height:64px;flex-shrink:0;border-bottom: 1px solid var(--app-border);background: var(--app-card-bg);box-shadow: none;display: flex;justify-content:space-between;align-items: center;padding: 0 18px 0 16px;gap: 16px;}
+.adminui-topbar .left-panel {display: flex;align-items: center;min-width: 0;}
+.adminui-topbar .center-panel {display: flex;align-items: center;flex: 1;min-width: 0;}
+.adminui-topbar .right-panel {display: flex;align-items: center;}
+.topbar-fold {width: 36px;height: 36px;border-radius: 10px;display: flex;align-items: center;justify-content: center;color: #6b7280;cursor: pointer;background: #f4f5fa;flex-shrink: 0;transition: background .2s,color .2s;}
+.topbar-fold:hover {background: var(--el-color-primary-light-9);color: var(--el-color-primary);}
+.topbar-fold i {font-size: 16px;}
+.topbar-brand {display: none;align-items: center;gap: 9px;font-size: 15px;font-weight: 700;letter-spacing: -.01em;color: var(--el-text-color-primary);}
+.topbar-brand img {width: 28px;height: 28px;border-radius: 8px;display: block;}
+.adminui-topbar .el-breadcrumb {margin-left: 14px;font-size: 13px;white-space: nowrap;}
+.adminui-topbar .el-breadcrumb__inner {color: #8a90a2;font-weight: 500;}
+.adminui-topbar .el-breadcrumb__item:last-child .el-breadcrumb__inner {color: #2b3040;}
+.adminui-topbar .el-breadcrumb__separator {color: #c4c8d4;}
+
+.topbar-search {display: flex;align-items: center;gap: 8px;height: 38px;width: 280px;max-width: 100%;margin-left: 18px;padding: 0 12px;border-radius: 10px;background: #f4f5fa;border: 1px solid transparent;color: #9aa0b4;cursor: pointer;font-size: 13px;transition: border-color .2s,background .2s;}
+.topbar-search:hover {border-color: var(--el-color-primary-light-7);background: #fff;}
+.topbar-search .el-icon {font-size: 15px;}
+.topbar-search__text {flex: 1;white-space: nowrap;overflow: hidden;text-overflow: ellipsis;}
+.topbar-search kbd {font-family: inherit;font-size: 11px;color: #9aa0b4;background: #fff;border: 1px solid var(--app-border);border-radius: 6px;padding: 2px 6px;line-height: 1.2;}
+
+.right-panel-search {display: flex;align-items: center;}
+.right-panel-search > * + * {margin-left:10px;}
+
+/* 标签栏 */
+.adminui-tags {min-height:52px;flex-shrink:0;background: var(--app-card-bg);border-bottom: 1px solid var(--app-border);display: flex;align-items: center;gap: 8px;padding: 9px 12px 9px 18px;}
+.adminui-tags ul {display: flex;flex-wrap: nowrap;gap: 6px;overflow-x: auto;overflow-y: hidden;flex: 1;min-width: 0;width: auto;padding: 0;}
+.adminui-tags ul::-webkit-scrollbar {height: 0;}
+.adminui-tags.is-expanded ul {flex-wrap: wrap;overflow-x: visible;overflow-y: visible;row-gap: 8px;align-content: center;}
+.adminui-tags .tags-toggle {flex-shrink:0;width:28px;height:28px;display:flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:50%;background:#f4f5fa;color:#6b7280;cursor:pointer;transition:background .2s,color .2s;}
+.adminui-tags .tags-toggle:hover {background:#eceef6;color:#3c4254;}
+.adminui-tags .tags-toggle .el-icon {font-size:14px;}
+.adminui-tags .tags-toggle.is-collapsed .el-icon {animation: tags-toggle-bounce 1.8s ease-in-out infinite;}
+@keyframes tags-toggle-bounce {0%,100%{transform:translateY(0);}50%{transform:translateY(2px);}}
+@media (prefers-reduced-motion: reduce){.adminui-tags .tags-toggle .el-icon{animation:none;}}
+.adminui-tags li {cursor: pointer;display: inline-flex;align-items: center;flex-shrink: 0;height: 34px;border-radius: 9px;background: #f4f5fa;border: 1px solid transparent;transition: background .2s,color .2s,box-shadow .2s;}
+.adminui-tags li a {display: flex;align-items: center;gap: 7px;padding: 0 12px;width: 100%;height: 100%;color: #6b7280;text-decoration:none;font-size: 13px;font-weight: 500;}
+.adminui-tags li .el-icon {font-size: 14px;}
+.adminui-tags li .tag-icon {color: inherit;opacity: .75;}
+.adminui-tags li .tag-close {margin-left: 4px;border-radius: 50%;width:17px;height:17px;display: flex;align-items: center;justify-content: center;font-size: 11px;color: inherit;transition: background .2s;}
+.adminui-tags li .tag-close:hover {background: rgba(255,255,255,.35);color: #fff;}
+.adminui-tags li:hover {background: #eceef6;color: #3c4254;}
+.adminui-tags li:hover a {color: #3c4254;}
+.adminui-tags li.active {background: linear-gradient(135deg, #fb923c, #f97316);box-shadow: 0 8px 16px -8px rgba(249,115,22,.9);}
+.adminui-tags li.active a {color: #fff;}
+.adminui-tags li.active .tag-close:hover {background: rgba(255,255,255,.28);}
+.adminui-tags li.sortable-ghost {opacity: 0;}
+.adminui-tags li.affix {background: #eef0f8;color: #5b5bf6;}
+.adminui-tags li.affix a {color: #5b5bf6;}
+.adminui-tags li.affix.active {background: linear-gradient(135deg, #fb923c, #f97316);}
+.adminui-tags li.affix.active a {color: #fff;}
+
+.adminui-main {overflow: auto;background-color: var(--app-page-bg);flex: 1;min-width: 0;}
+
+/* 普通业务页：工具条 + 内容卡片 */
+.adminui-main > .el-container {padding: 16px;gap: 14px;}
+.adminui-main > .el-container > .el-header {height: auto;min-height: 58px;padding: 12px 18px;background: var(--app-card-bg);border: 1px solid var(--app-border);border-radius: var(--app-radius);box-shadow: var(--app-shadow);}
+.adminui-main > .el-container > .el-main {background: var(--app-card-bg);border: 1px solid var(--app-border);border-radius: var(--app-radius);box-shadow: var(--app-shadow);}
+.adminui-main > .el-container > .el-main.nopadding {padding: 0;overflow: hidden;}
+
+/*页面最大化*/
+.aminui.main-maximize {
+	.main-maximize-exit {display: block;}
+	.aminui-side-split, .aminui-side, .adminui-header, .adminui-topbar, .adminui-tags {display: none;}
+}
+.main-maximize-exit {display: none;position: fixed;z-index: 3000;top:-20px;left:50%;margin-left: -20px;border-radius: 50%;width: 40px;height: 40px;cursor: pointer;background: rgba(0,0,0,0.2);text-align: center;}
+.main-maximize-exit i {font-size: 14px;margin-top: 22px;color: #fff;}
+.main-maximize-exit:hover {background: rgba(0,0,0,0.4);}
+
+/*定宽页面*/
+.sc-page {width: 1230px;margin: 0 auto;}
+
+@media (max-width: 992px){
+	.adminui-main > .el-container {padding: 12px;gap: 12px;}
+	.adminui-main > .el-container > .el-header {padding: 12px 14px;}
+	.adminui-topbar {padding: 0 12px;gap: 10px;}
+	.topbar-fold {display: none;}
+	.topbar-brand {display: flex;}
+	.layout-setting {display: none;}
+}
