@@ -17,7 +17,7 @@ class TestController
 {
 
     #[Get('/test', '测试')]
-    public static function index(Request $request)
+    public function index(Request $request)
     {
         $data = [];
 //        foreach (Route::getRoutes() as $k => $route) {

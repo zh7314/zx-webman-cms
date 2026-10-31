@@ -3,6 +3,7 @@
 namespace app\controller\Admin;
 
 use Webman\Captcha\CaptchaBuilder;
+use Webman\Captcha\PhraseBuilder;
 use support\annotation\Middleware;
 use support\annotation\route\RouteGroup;
 use support\annotation\route\Get;
@@ -29,8 +30,14 @@ class IndexController
     public function getCaptcha(Request $request)
     {
         try {
-            $builder = new CaptchaBuilder();
-            $builder->build();
+            // 4 位字符，画布 160x56；字号随 width/字符数自动放大，再收紧倾斜与纵向抖动，
+            // 避免字符被拉散（规格与 zx-laravel-cms 的 config/captcha.php default 一致）
+            $builder = new CaptchaBuilder(null, new PhraseBuilder(4));
+            $builder->setMaxAngle(6);
+            $builder->setMaxOffset(2);
+            $builder->setMaxBehindLines(1);
+            $builder->setMaxFrontLines(1);
+            $builder->build(160, 56);
 
             //答案存服务端，仅把随机 key 下发，避免把 getPhrase() 暴露给浏览器
             $key = Captcha::store($builder->getPhrase());

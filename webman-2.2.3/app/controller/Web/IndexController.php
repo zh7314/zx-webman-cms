@@ -54,6 +54,7 @@ class IndexController
         }
     }
 
+    #[Post('/messageUploadPic')]
     public function messageUploadPic(Request $request)
     {
         $file = $request->file('uploadfile');

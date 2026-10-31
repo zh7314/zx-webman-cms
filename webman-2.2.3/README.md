@@ -5,7 +5,7 @@
 
 - 后端框架：[webman](https://github.com/walkor/webman) 2.2.3 / webman-framework 2.2.4
 - 运行环境：PHP >= 8.4（容器实测 **PHP 8.4.22**；`composer.lock` 中 `symfony/* v8.1` 要求 `php >= 8.4.1`，骨架自身仅需 8.1）
-- 数据库：MySQL 8.0（`doc/sql_bak/web-2023-07-29.sql`）
+- 数据库：MySQL 8.0（`doc/sql_bak/web_20261031_0205.sql`，与 zx-laravel-cms 共用同一份数据）
 - 缓存/会话：文件会话（`config/session.php`）+ Redis（`webman/redis`）
 - 前端：同级目录 `../scui`（SCUI 1.6.9）
 - 默认账号：`admin` / `admin`
@@ -158,7 +158,7 @@ docker compose logs -f webman
 | MySQL | 127.0.0.1:33060（root/root，库名 `web`） |
 | Redis | 127.0.0.1:63790 |
 
-- MySQL **首次**初始化时会自动导入 `doc/sql_bak/web-2023-07-29.sql`。
+- MySQL **首次**初始化时会自动导入 `doc/sql_bak/web_20261031_0205.sql`（与 zx-laravel-cms 同一份数据）。
 - `vendor/` 直接复用宿主机已安装的依赖（`./:/app` 挂载带进去），容器首启**不需要联网**。
   全新克隆、宿主机还没有 `vendor/` 时，entrypoint 会自动执行 `composer install` 兜底。
 - 想重置数据：`docker compose down -v`（会删除数据库数据卷）。

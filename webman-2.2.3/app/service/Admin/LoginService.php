@@ -38,6 +38,9 @@ class LoginService
         if (md5(md5($password . $admin->salt)) !== (string)$admin->password) {
             throw new Exception('密码错误');
         }
+        if ((int)$admin->status !== 10) {
+            throw new Exception('账号已停用，请联系管理员');
+        }
 
         $token = getToken($admin->id);
 
@@ -53,7 +56,7 @@ class LoginService
         $data['userInfo']['dashboard'] = '';
         $data['userInfo']['role'][] = ["SA", "admin", "Auditor"];
         $data['userInfo']['userId'] = $admin->id;
-        $data['userInfo']['avatar'] = $admin->avatar;
+        $data['userInfo']['avatar'] = getResource($admin->avatar);
         $data['userInfo']['userName'] = $admin->real_name;
         $data['tokenTime'] = GlobalCode::TOKEN_TIME;
         $data['tokenKey'] = GlobalCode::API_TOKEN;
@@ -88,7 +91,7 @@ class LoginService
 
         $data = [];
         $data['name'] = $admin->real_name;
-        $data['avatar'] = $admin->avatar;
+        $data['avatar'] = getResource($admin->avatar);
         $data['introduction'] = 'admin';
         $data['roles'][] = 'admin';
 

@@ -19,8 +19,53 @@ use Webman\Http\UploadFile;
 
 class CommonService
 {
-    //公共url
-    protected static $allowUrl = ['/api/admin/main', '/api/admin/login', '/api/admin/main', '/api/admin/logout', '/api/admin/upload', '/api/admin/adminPermission/getMenu', '/api/admin/adminPermission/getPermissionTree', '/api/admin/getInfo'];
+    //公共url：登录态即可访问的接口（不含具体业务模块）
+    protected static $allowUrl = [
+        '/api/admin/login',
+        '/api/admin/logout',
+        '/api/admin/getInfo',
+        '/api/admin/getMenu',
+        '/api/admin/getVersion',
+        '/api/admin/changePwd',
+        '/api/admin/getMenuTree',
+        '/api/admin/getGroupTree',
+        '/api/admin/getBannerCateTree',
+        '/api/admin/getDownloadCateTree',
+        '/api/admin/getNewsCateTree',
+        '/api/admin/getProductCateTree',
+        '/api/admin/getVideoCateTree',
+        '/api/admin/uploadPic',
+        '/api/admin/uploadFile',
+        '/api/admin/monitor/overview',
+    ];
+
+    //业务接口模块 => 权限菜单 path
+    protected static $apiPermissionMap = [
+        '/api/admin/admin' => '/system/admin/index',
+        '/api/admin/adminGroup' => '/system/group/index',
+        '/api/admin/adminPermission' => '/system/permission/index',
+        '/api/admin/adminLog' => '/system/log/index',
+        '/api/admin/requestLog' => '/system/apiLog/index',
+        '/api/admin/config' => '/system/config/index',
+        '/api/admin/monitor' => '/system/monitor/index',
+        '/api/admin/banner' => '/website/banner/index',
+        '/api/admin/bannerCate' => '/website/bannerCate/index',
+        '/api/admin/download' => '/website/download/index',
+        '/api/admin/downloadCate' => '/website/downloadCate/index',
+        '/api/admin/feedback' => '/website/feedback/index',
+        '/api/admin/friendLink' => '/website/friendLink/index',
+        '/api/admin/jobOffers' => '/website/jobOffers/index',
+        '/api/admin/lang' => '/website/lang/index',
+        '/api/admin/platform' => '/website/platform/index',
+        '/api/admin/news' => '/website/news/index',
+        '/api/admin/newsCate' => '/website/newsCate/index',
+        '/api/admin/product' => '/website/product/index',
+        '/api/admin/productCate' => '/website/productCate/index',
+        '/api/admin/seo' => '/website/seo/index',
+        '/api/admin/video' => '/website/video/index',
+        '/api/admin/videoCate' => '/website/videoCate/index',
+        '/api/admin/message' => '/website/message/index',
+    ];
 
     //获取菜单数据
     public static function getMenu(int $adminId = 0, int $isAdmin = 10)
@@ -47,30 +92,32 @@ class CommonService
     //过滤菜单，只做到3层过滤，超过4层不支持，第三层作为具体菜单层
     public static function filterMenu(array $menu = [], int $adminId = 0)
     {
-        $permission = self::getCurrentAdminPermission($adminId);
+        //这里要用菜单自身ID（father=false），否则拿到的是父级ID，无法与子菜单匹配
+        $permission = self::getCurrentAdminPermission($adminId, false);
         if (empty($permission)) {
             //如果在 admin_group  admin_permission  admin 三表关系有问题查询会有问题，就会返回false，就直接返回空，没有菜单
             return null;
         }
 
-        foreach ($menu as $k => &$v) {
-            if (!empty($v['children'])) {
-                foreach ($v['children'] as $kk => &$vv) {
-
-                    if (!in_array($vv['id'], $permission)) {
-                        if (empty($vv['children'])) {
-                            unset($menu[$k]['children'][$kk]);
-                        }
+        $filter = function (array $nodes) use (&$filter, $permission): array {
+            $result = [];
+            foreach ($nodes as $node) {
+                if (!empty($node['children'])) {
+                    $children = $filter($node['children']);
+                    if (empty($children)) {
+                        continue;
                     }
-                    if (empty($v['children'])) {
-                        unset($menu[$k]);
-                    }
+                    $node['children'] = $children;
+                    $result[] = $node;
+                } elseif (in_array($node['id'], $permission)) {
+                    unset($node['children']);
+                    $result[] = $node;
                 }
             }
-        }
-//        p($permission);
-//        pp($menu);
-        return $menu;
+            return $result;
+        };
+
+        return $filter($menu);
     }
 
     //获取当前用户的权限ID集合数组
@@ -184,13 +231,31 @@ class CommonService
 //                        p($requestUrl);
 //                        pp($resultArray);
                         if (!in_array($requestUrl, $resultArray)) {
-                            throw new Exception('没有权限3');
+                            //接口地址未被单独授权时，按所属业务模块匹配菜单权限
+                            $menuPath = self::matchApiPermission($requestUrl);
+                            if ($menuPath === null || !in_array($menuPath, $resultArray)) {
+                                throw new Exception('没有权限3');
+                            }
                         }
                     }
                 }
             }
         }
 
+    }
+
+    //根据请求接口地址匹配对应的权限菜单 path
+    public static function matchApiPermission(string $requestUrl = ''): ?string
+    {
+        $matched = null;
+        $matchedLength = 0;
+        foreach (self::$apiPermissionMap as $prefix => $menuPath) {
+            if (($requestUrl === $prefix || str_starts_with($requestUrl, $prefix . '/')) && strlen($prefix) > $matchedLength) {
+                $matched = $menuPath;
+                $matchedLength = strlen($prefix);
+            }
+        }
+        return $matched;
     }
 
     //根据权限ids获取权限url数组

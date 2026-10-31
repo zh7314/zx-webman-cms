@@ -49,7 +49,7 @@
 				<div class="panel">
 					<div class="panel-title">应用</div>
 					<div class="kv"><span>PHP</span><b>{{ data.app.php_version }}</b></div>
-					<div class="kv"><span>Laravel</span><b>{{ data.app.laravel_version }}</b></div>
+					<div class="kv"><span>框架</span><b>{{ data.app.framework_version }}</b></div>
 					<div class="kv"><span>运行环境</span><b>{{ data.app.env }} · {{ data.app.sapi }}</b></div>
 					<div class="kv"><span>调试模式</span>
 						<el-tag size="small" :type="data.app.debug ? 'danger' : 'info'">{{ data.app.debug ? '开启' : '关闭' }}</el-tag>
@@ -99,7 +99,7 @@
 					<div class="kv"><span>磁盘总容量</span><b>{{ data.disk.total }}</b></div>
 					<div class="kv"><span>已用 / 剩余</span><b>{{ data.disk.used }} / {{ data.disk.free }}</b></div>
 					<div class="kv"><span>备份目录</span><b>{{ data.disk.backup_files }} 个 · {{ data.disk.backup_size }}</b></div>
-					<div class="kv"><span>laravel.log</span><b>{{ data.disk.log_size }}</b></div>
+					<div class="kv"><span>运行日志</span><b>{{ data.disk.log_size }}</b></div>
 					<div class="kv"><span>缓存驱动</span><b>{{ data.app.cache_store }}</b></div>
 					<div class="panel-note">{{ data.disk.backup_dir }}</div>
 				</div>

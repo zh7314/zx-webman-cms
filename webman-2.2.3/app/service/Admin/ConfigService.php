@@ -15,10 +15,10 @@ class ConfigService
         $config = new Config();
 
         if (!empty($where['name'])) {
-            $config = $config->where('name', $where['name']);
+            $config = $config->where('name', 'like', '%' . $where['name'] . '%');
         }
         if (!empty($where['value'])) {
-            $config = $config->where('value', $where['value']);
+            $config = $config->where('value', 'like', '%' . $where['value'] . '%');
         }
 
         $count = $config->count();
@@ -37,10 +37,10 @@ class ConfigService
         $config = new Config();
 
         if (!empty($where['name'])) {
-            $config = $config->where('name', $where['name']);
+            $config = $config->where('name', 'like', '%' . $where['name'] . '%');
         }
         if (!empty($where['value'])) {
-            $config = $config->where('value', $where['value']);
+            $config = $config->where('value', 'like', '%' . $where['value'] . '%');
         }
 
         return $config->orderBy('id', 'desc')->get()->toArray();

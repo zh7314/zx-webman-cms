@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""webman-2.2.3 CMS 冒烟测试（对齐本地 phpstudy MySQL: web 库 root/root）"""
+"""webman-2.2.3 CMS 冒烟测试（数据基线：doc/sql_bak/web_20261031_0205.sql，与 zx-laravel-cms 同一份库）"""
 import json
 import os
 import subprocess
@@ -131,6 +131,8 @@ CAP_PHRASE = redis_get("admin_captcha:" + CAP_KEY) if CAP_KEY else None
 check("验证码下发随机 key（非答案本身，未泄漏）",
       bool(CAP_KEY) and bool(CAP_PHRASE) and CAP_PHRASE != CAP_KEY,
       f"key={CAP_KEY} phrase={CAP_PHRASE}")
+check("验证码为 4 位（与 laravel config/captcha.php default.length 一致）",
+      len(CAP_PHRASE or "") == 4, f"phrase={CAP_PHRASE}")
 if not CAP_PHRASE:
     print("  !! 读不到 Redis 中的验证码答案，登录相关用例无法继续。")
     print("     请确认容器 cms-redis 在运行，或用 SMOKE_REDIS_CMD 指定读取命令。")
@@ -265,9 +267,9 @@ check("24/24 资源 getList 全部返回 count/list", not bad, str(bad))
 print(f"  (24 张表记录数合计 count = {total})")
 
 print("\n[5] 抽样查询 getOne / getAll")
-st, body, hdr = call("POST", "/api/admin/news/getOne", {"id": 241}, token=True)
+st, body, hdr = call("POST", "/api/admin/news/getOne", {"id": 1}, token=True)
 d = jget(body)
-check("news/getOne id=241 -> 200", d and d.get("code") == 200, body[:140])
+check("news/getOne id=1 -> 200", d and d.get("code") == 200, body[:140])
 check("news/getOne 富文本 content 已解码",
       d and "<p>" in str(ddata(d, "content", default="")),
       str(ddata(d, "content", default=""))[:60])
@@ -357,6 +359,19 @@ st, body, hdr = call("POST", "/open/uploadPic", {})
 d = jget(body)
 check("POST /open/uploadPic 无文件 -> 400", d and d.get("code") == 400, body[:120])
 
+# 与 laravel 一致的根路径挂载（/open/* 保留兼容）
+st, body, hdr = call("GET", "/test")
+d = jget(body)
+check("GET /test 根路径 -> 200 JSON", st == 200 and d and d.get("path") == "/test", body[:120])
+
+st, body, hdr = call("POST", "/uploadPic", {})
+d = jget(body)
+check("POST /uploadPic 根路径无文件 -> 400", d and d.get("code") == 400, body[:120])
+
+st, body, hdr = call("POST", "/messageUploadPic", {})
+d = jget(body)
+check("POST /messageUploadPic 无文件 -> 400", d and d.get("code") == 400, body[:120])
+
 # ---------------------------------------------------------------- 日志
 print("\n[8] 请求日志（webman 2.x 无 terminate，已在 process 内回写）")
 st, body, hdr = call("POST", "/api/admin/requestLog/getList", {"page": 1, "pageSize": 20}, token=True)
@@ -377,6 +392,162 @@ check("adminLog/getList 有数据（AdminLog 中间件生效）", len(rows) > 0,
 check("admin_log.admin_id 已记录（AdminCheck 先于 AdminLog）",
       rows and any(r.get("admin_id") for r in rows),
       str([r.get("admin_id") for r in rows])[:120])
+
+# ---------------------------------------------------------------- 运行监控
+print("\n[9] 运行监控 Monitor")
+st, body, hdr = call("POST", "/api/admin/monitor/overview", {}, token=True)
+d = jget(body)
+check("monitor/overview -> 200", d and d.get("code") == 200, body[:160])
+check("overview 含 app/mysql/redis/disk/business/slow 六组",
+      d and all(k in (d.get("data") or {}) for k in ("app", "mysql", "redis", "disk", "business", "slow")),
+      str(list((d or {}).get("data", {}).keys()))[:160])
+check("overview.mysql 已连通（version 非占位）",
+      ddata(d, "mysql", "version") not in (None, "", "-"), str(ddata(d, "mysql", "version", default="-")))
+check("overview.redis.ok 为 true", ddata(d, "redis", "ok") is True, str(ddata(d, "redis", default={}))[:120])
+check("overview.app.framework_version 有值",
+      bool(ddata(d, "app", "framework_version")), str(ddata(d, "app", default={}))[:120])
+check("overview.business.news_total 为整数",
+      isinstance(ddata(d, "business", "news_total"), int), str(ddata(d, "business", default={}))[:120])
+
+st, body, hdr = call("POST", "/api/admin/monitor/tableStatus", {"limit": 5}, token=True)
+d = jget(body)
+rows = (d or {}).get("data") or []
+check("monitor/tableStatus -> 返回不超过 5 行且字段齐全",
+      d and d.get("code") == 200 and isinstance(rows, list) and 0 < len(rows) <= 5
+      and all(k in rows[0] for k in ("table_name", "table_rows", "size_text")), body[:160])
+
+st, body, hdr = call("POST", "/api/admin/monitor/slowList", {"page": 1, "pageSize": 5, "min_ms": 0}, token=True)
+d = jget(body)
+check("monitor/slowList -> 200 且返回 count/list",
+      d and d.get("code") == 200 and isinstance(ddata(d, "count"), int) and isinstance(ddata(d, "list"), list),
+      body[:160])
+
+st, body, hdr = call("POST", "/api/admin/monitor/cleanSlow", {"days": 3650}, token=True)
+d = jget(body)
+check("monitor/cleanSlow -> 200 且返回 deleted 计数（days 取很大值，不删数据）",
+      d and d.get("code") == 200 and isinstance(ddata(d, "deleted"), int), body[:160])
+
+# ---------------------------------------------------------------- 前台留言
+print("\n[10] 前台留言 /message/feedback")
+MSG_TITLE = "smoke_test_message"
+
+st, body, hdr = call("POST", "/message/feedback", {"title": MSG_TITLE, "content": "冒烟测试留言内容"})
+d = jget(body)
+check("/message/feedback 提交 -> 200", d and d.get("code") == 200, body[:160])
+
+st, body, hdr = call("POST", "/message/feedback", {"content": "缺少标题"})
+d = jget(body)
+check("/message/feedback 缺标题 -> 400", d and d.get("code") == 400, body[:120])
+
+st, body, hdr = call("POST", "/api/admin/message/getAll", {"title": MSG_TITLE}, token=True)
+d = jget(body)
+rows = (d or {}).get("data") or []
+msg_id = rows[0]["id"] if rows else None
+check("后台可按标题查到该留言", bool(msg_id), body[:160])
+if msg_id:
+    st, body, hdr = call("POST", "/api/admin/message/getOne", {"id": msg_id}, token=True)
+    d = jget(body)
+    check("getOne 内容/标题回显正确（非 real_name）",
+          d and d.get("code") == 200 and ddata(d, "title") == MSG_TITLE
+          and ddata(d, "content") == "冒烟测试留言内容",
+          str([ddata(d, "title", default=""), ddata(d, "content", default="")])[:160])
+    call("POST", "/api/admin/message/delete", {"id": msg_id}, token=True)
+    st, body, hdr = call("POST", "/api/admin/message/getAll", {"title": MSG_TITLE}, token=True)
+    d = jget(body)
+    check("测试留言已清理", d and d.get("code") == 200 and not d.get("data"), body[:120])
+
+# ---------------------------------------------------------------- 非超级管理员权限
+print("\n[11] RBAC：临时组（只给新闻列表）+ 临时账号，用完即删")
+GROUP_NAME = "smoke_rbac_group"
+ADMIN_NAME = "smoke_rbac_admin"
+NEWS_PATH = "/website/news/index"
+
+
+def login_as(username, password):
+    k, p = fresh_captcha()
+    st, body, hdr = call("POST", "/api/admin/login", login_payload(username, password, p, k))
+    d = jget(body) or {}
+    return (d.get("data") or {}).get("token") if d.get("code") == 200 else None, body
+
+
+st, body, hdr = call("POST", "/api/admin/adminPermission/getAll", {}, token=True)
+perms = [p for p in ((jget(body) or {}).get("data") or []) if p.get("path") == NEWS_PATH]
+check(f"权限表存在菜单 {NEWS_PATH}", bool(perms), body[:160])
+
+group_id = admin_id = None
+sub_token = None
+if perms:
+    st, body, hdr = call("POST", "/api/admin/adminGroup/add",
+                         {"name": GROUP_NAME, "permission_ids": [perms[0]["id"]]}, token=True)
+    d = jget(body)
+    check("adminGroup/add 临时组 -> 200", d and d.get("code") == 200, body[:160])
+
+    st, body, hdr = call("POST", "/api/admin/adminGroup/getAll", {"name": GROUP_NAME}, token=True)
+    rows = [g for g in ((jget(body) or {}).get("data") or []) if g.get("name") == GROUP_NAME]
+    group_id = rows[0]["id"] if rows else None
+    check("临时组可查到", bool(group_id), body[:160])
+
+    # salt 必须留空：AdminService::add 用的是不带 salt 的 md5(md5(pwd))，
+    # 而 LoginService 校验 md5(md5(pwd + salt))，与旧项目/ laravel 行为一致。
+    st, body, hdr = call("POST", "/api/admin/admin/add",
+                         {"name": ADMIN_NAME, "password": "Test1234", "real_name": "冒烟临时账号",
+                          "is_admin": 20, "status": 10, "salt": ""}, token=True)
+    d = jget(body)
+    check("admin/add 临时账号 -> 200", d and d.get("code") == 200, body[:160])
+
+    st, body, hdr = call("POST", "/api/admin/admin/getAll", {"name": ADMIN_NAME}, token=True)
+    rows = [a for a in ((jget(body) or {}).get("data") or []) if a.get("name") == ADMIN_NAME]
+    admin_id = rows[0]["id"] if rows else None
+    check("临时账号可查到", bool(admin_id), body[:160])
+
+    if group_id and admin_id:
+        # save() 会写入所有传入字段（含空串），因此这里整包提交，和前端表单行为一致
+        st, body, hdr = call("POST", "/api/admin/admin/save",
+                             {"id": admin_id, "admin_group_ids": [group_id], "name": ADMIN_NAME,
+                              "password": "Test1234", "real_name": "冒烟临时账号",
+                              "is_admin": 20, "status": 10, "salt": ""}, token=True)
+        d = jget(body)
+        check("admin/save 绑定临时组 -> 200", d and d.get("code") == 200, body[:160])
+
+        sub_token, body = login_as(ADMIN_NAME, "Test1234")
+        check("临时账号登录 -> 200", bool(sub_token), body[:160])
+
+if sub_token:
+    def allowed(path, data=None):
+        st, body, hdr = call("POST", path, data or {"page": 1, "pageSize": 5}, token=True, token_value=sub_token)
+        d = jget(body) or {}
+        return d.get("code") == 200, str(d.get("msg"))
+
+    ok, msg = allowed("/api/admin/news/getList")
+    check("已授权模块 news/getList -> 放行（接口未单独授权，按模块匹配菜单权限）", ok, msg[:120])
+
+    ok, msg = allowed("/api/admin/monitor/overview")
+    check("白名单接口 monitor/overview -> 放行", ok, msg[:120])
+
+    for path in ("/api/admin/config/getList", "/api/admin/adminLog/getList", "/api/admin/monitor/tableStatus"):
+        ok, msg = allowed(path)
+        check(f"未授权接口 {path} -> 拒绝", not ok and "权限" in msg, msg[:120])
+
+    st, body, hdr = call("POST", "/api/admin/getMenu", {}, token=True, token_value=sub_token)
+    d = jget(body) or {}
+    menu_json = json.dumps(d.get("data") or [], ensure_ascii=False)
+    check("getMenu 只含已授权菜单",
+          d.get("code") == 200 and NEWS_PATH in menu_json and "/system/config/index" not in menu_json,
+          body[:160])
+    call("POST", "/api/admin/logout", {}, token=True, token_value=sub_token)
+
+# 清理（无论前面走到哪一步都执行）
+if admin_id:
+    call("POST", "/api/admin/admin/delete", {"id": admin_id}, token=True)
+if group_id:
+    call("POST", "/api/admin/adminGroup/delete", {"id": group_id}, token=True)
+st, body, hdr = call("POST", "/api/admin/admin/getAll", {"name": ADMIN_NAME}, token=True)
+d1 = jget(body) or {}
+st, body, hdr = call("POST", "/api/admin/adminGroup/getAll", {"name": GROUP_NAME}, token=True)
+d2 = jget(body) or {}
+check("测试数据已清理（临时账号与临时组都查不到）",
+      not d1.get("data") and not d2.get("data"),
+      f"admin={str(d1.get('data'))[:60]} group={str(d2.get('data'))[:60]}")
 
 # ---------------------------------------------------------------- 汇总
 print("\n" + "=" * 78)

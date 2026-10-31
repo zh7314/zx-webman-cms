@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------------
 # CMS（企业官网通用 PHP 后台管理系统）—— Docker 编排
 #   webman : PHP 8.4 CLI + workerman/webman，对外 ${APP_PORT:-8787}
-#   mysql  : MySQL 8.0，首次启动导入 doc/sql_bak/web-2023-07-29.sql
+#   mysql  : MySQL 8.0，首次启动导入 doc/sql_bak/web_20261031_0205.sql
 #   redis  : Redis 7，缓存/会话
 #
 #   docker compose up -d --build     构建并启动
@@ -62,7 +62,7 @@ services:
     volumes:
       - mysql-data:/var/lib/mysql
       # 仅当数据卷为空（首次初始化）时执行导入
-      - ./doc/sql_bak/web-2023-07-29.sql:/docker-entrypoint-initdb.d/01-web.sql:ro
+      - ./doc/sql_bak/web_20261031_0205.sql:/docker-entrypoint-initdb.d/01-web.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "mysqladmin ping -h127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
       interval: 5s

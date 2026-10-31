@@ -12,6 +12,10 @@
  * @license   http://www.opensource.org/licenses/mit-license.php MIT License
  */
 
+use app\controller\Web\IndexController;
+use app\controller\Web\TestController;
+use app\middleware\ApiLog;
+use app\middleware\CrossDomain;
 use app\util\GlobalCode;
 use support\Request;
 use Webman\Route;
@@ -47,3 +51,10 @@ Route::fallback(function (Request $request) {
 Route::get('/', function (Request $request) {
     return view('index/view');
 });
+
+// 前台开放接口的根路径挂载（与 laravel 版一致），控制器注解里的 /open/* 路径继续保留，兼容旧调用方
+$openMiddleware = [CrossDomain::class, ApiLog::class];
+Route::get('/test', [TestController::class, 'index'])->middleware($openMiddleware);
+Route::post('/uploadPic', [IndexController::class, 'uploadPic'])->middleware($openMiddleware);
+Route::post('/uploadFile', [IndexController::class, 'uploadFile'])->middleware($openMiddleware);
+Route::post('/messageUploadPic', [IndexController::class, 'messageUploadPic'])->middleware($openMiddleware);

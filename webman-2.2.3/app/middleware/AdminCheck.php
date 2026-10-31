@@ -35,6 +35,9 @@ class  AdminCheck implements MiddlewareInterface
             if ((int)time() > ((int)strtotime($admin->token_time) + (int)GlobalCode::TOKEN_TIME)) {
                 throw new Exception('token过期，请重新登录');
             }
+            if ((int)$admin->status !== 10) {
+                throw new Exception('账号已停用，请联系管理员');
+            }
 
             $request->admin_id = $admin->id;
             $request->token = $token;
