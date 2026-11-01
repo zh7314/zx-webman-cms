@@ -11,6 +11,8 @@
 # 可调参数、构建代理与常见问题见 README「2.1 Docker」与 .env.example。
 # ---------------------------------------------------------------------------
 
+name: zx-webman-cms
+
 services:
   webman:
     build:
@@ -22,10 +24,11 @@ services:
         NO_PROXY: "${BUILD_NO_PROXY:-localhost,127.0.0.1,mysql,redis}"
         PHP_IMAGE: "${PHP_IMAGE:-php:8.4-cli-alpine3.20}"
     image: zx-webman-cms:2.2.3
-    container_name: cms-webman
+    container_name: zx-webman-cms-webman
     restart: unless-stopped
     ports:
-      - "${APP_PORT:-8787}:8787"
+      # 宿主 8787 归 ai-crm，本栈用 8790
+      - "${APP_PORT:-8790}:8787"
     volumes:
       # 源码挂载，宿主机 vendor/ 一并带入，容器首启无需联网 composer install
       - ./:/app
@@ -48,7 +51,7 @@ services:
 
   mysql:
     image: mysql:8.0
-    container_name: cms-mysql
+    container_name: zx-webman-cms-mysql
     restart: unless-stopped
     # 字符集/排序规则与 config/database.php 保持一致
     command: --character-set-server=utf8mb4 --collation-server=utf8mb4_general_ci
@@ -57,8 +60,8 @@ services:
       MYSQL_DATABASE: "${DB_DATABASE:-web}"
       TZ: Asia/Shanghai
     ports:
-      # 默认 33060，避开宿主机已装的 MySQL(3306)
-      - "${MYSQL_PORT:-33060}:3306"
+      # 默认 33062：避开宿主机 3306 与 data-hub 栈的 33060
+      - "${MYSQL_PORT:-33062}:3306"
     volumes:
       - mysql-data:/var/lib/mysql
       # 仅当数据卷为空（首次初始化）时执行导入
@@ -72,11 +75,12 @@ services:
 
   redis:
     image: redis:7-alpine
-    container_name: cms-redis
+    container_name: zx-webman-cms-redis
     restart: unless-stopped
     command: ["redis-server", "--appendonly", "yes"]
     ports:
-      - "${REDIS_PORT:-63790}:6379"
+      # 默认 63792：避开宿主机 6379 与 data-hub 栈的 63790
+      - "${REDIS_PORT:-63792}:6379"
     volumes:
       - redis-data:/data
 

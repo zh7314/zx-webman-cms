@@ -96,9 +96,9 @@
 
 | 服务 | 镜像 | 容器名 | 宿主端口 → 容器端口 |
 | --- | --- | --- | --- |
-| 应用 | `php:8.4-cli-alpine3.22`（构建期再用 `composer:2` 取 composer 二进制） | `cms-webman` | 8787 → 8787 |
-| MySQL | `mysql:8.0`（`utf8mb4` / `utf8mb4_general_ci`） | `cms-mysql` | 33060 → 3306 |
-| Redis | `redis:7-alpine`（`--appendonly yes`） | `cms-redis` | 63790 → 6379 |
+| 应用 | `php:8.4-cli-alpine3.22`（构建期再用 `composer:2` 取 composer 二进制） | `zx-webman-cms-webman` | 8790 → 8787 |
+| MySQL | `mysql:8.0`（`utf8mb4` / `utf8mb4_general_ci`） | `zx-webman-cms-mysql` | 33062 → 3306 |
+| Redis | `redis:7-alpine`（`--appendonly yes`） | `zx-webman-cms-redis` | 63792 → 6379 |
 
 > 基础镜像 tag 由 `.env` 的 `PHP_IMAGE` 覆盖（`Dockerfile` 中默认 `php:8.4-cli-alpine3.20`）。
 > 该小版本 tag 在部分镜像源上不可用，可换成同系列的 `php:8.4-cli-alpine3.22`——扩展编译方式一致，仅基础系统小版本不同。
@@ -153,10 +153,10 @@ docker compose logs -f webman
 
 | 服务 | 地址 |
 | --- | --- |
-| 应用 | http://localhost:8787 |
-| 接口 | http://localhost:8787/api/admin/... |
-| MySQL | 127.0.0.1:33060（root/root，库名 `web`） |
-| Redis | 127.0.0.1:63790 |
+| 应用 | http://localhost:8790 |
+| 接口 | http://localhost:8790/api/admin/... |
+| MySQL | 127.0.0.1:33062（root/root，库名 `web`） |
+| Redis | 127.0.0.1:63792 |
 
 - MySQL **首次**初始化时会自动导入 `doc/sql_bak/web_20261031_0205.sql`（与 zx-laravel-cms 同一份数据）。
 - `vendor/` 直接复用宿主机已安装的依赖（`./:/app` 挂载带进去），容器首启**不需要联网**。
@@ -172,7 +172,7 @@ docker compose logs -f webman
 | 容器报 `Your lock file does not contain a compatible set of packages` | 基础镜像 PHP 版本低于 lock 要求。本工程 lock 是按 PHP 8.5 解析的，`symfony/* v8.1` 要求 **>= 8.4.1**，必须用 PHP 8.4+ 镜像 |
 | 容器报 `could not read Username for 'https://gitee.com'` | `zx/php-tools` 只有 gitee 源，容器直连会被鉴权拦截。复用宿主机 `vendor/` 即可规避；若必须容器内安装，给容器配代理 |
 | 构建时 `apk add` 慢 | 已把 apk 源换成阿里云镜像，国内直连可用，不需要代理 |
-| `33060` 端口被占用 | 用 `MYSQL_PORT=33061 docker compose up -d` 换端口；同理 `APP_PORT` / `REDIS_PORT` 均可覆盖 |
+|  `33062` 端口被占用 | 用 `MYSQL_PORT=33061 docker compose up -d` 换端口；同理 `APP_PORT` / `REDIS_PORT` 均可覆盖 |
 
 ### 2.2 本机运行
 
@@ -333,7 +333,7 @@ docker compose down -v       # 连数据库一起删除
 | 8 | `request_log` / `admin_log` 落库校验（按基线 id 只校验本轮新增记录） |
 
 ```bash
-# 默认 http://127.0.0.1:8787
+# 默认 http://127.0.0.1:8790
 python tests/smoke_test.py
 
 # 指定地址（Docker 映射端口或远程环境）
@@ -342,7 +342,7 @@ SMOKE_BASE=http://127.0.0.1:8080 python tests/smoke_test.py
 ```
 
 > 登录接口已启用图形验证码（答案只存服务端 Redis，接口不下发），
-> 因此第 2 组用例通过 `docker exec cms-redis redis-cli GET admin_captcha:<key>` 读取答案。
+> 因此第 2 组用例通过 `docker exec zx-webman-cms-redis redis-cli GET admin_captcha:<key>` 读取答案。
 > Redis 不在本机 docker 编排时，用环境变量覆盖读取命令：
 > `SMOKE_REDIS_CMD="docker exec <容器名> redis-cli GET" python tests/smoke_test.py`。
 > 第 6 组写入的测试数据（`nick_name = smoke_test_2026`）会在用例结束时删除。
@@ -353,7 +353,7 @@ SMOKE_BASE=http://127.0.0.1:8080 python tests/smoke_test.py
 
 ## 8. 配套前端
 
-前端 `SCUI` 位于仓库上级目录 `../scui`，代理到本服务的 `8787` 端口即可；
+前端位于本仓库 `admin_ui/`，直连本服务的 `8790` 端口即可；
 后台登录接口为 `POST /api/admin/login`，鉴权头 `X-Token`。
 
 ### 菜单数据契约（重要）

@@ -8,7 +8,7 @@ import urllib.request
 import urllib.error
 
 # 服务地址可用环境变量 SMOKE_BASE 或第一个命令行参数覆盖
-BASE = (os.environ.get("SMOKE_BASE") or (sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8787")).rstrip("/")
+BASE = (os.environ.get("SMOKE_BASE") or (sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8790")).rstrip("/")
 TOKEN = None
 
 # 关闭代理
