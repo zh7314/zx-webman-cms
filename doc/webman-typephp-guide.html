@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Webman × TypePHP 集成完整说明</title>
+<style>
+:root{--bg:#ffffff;--fg:#1f2328;--muted:#5b6570;--border:#e3e7ec;--soft:#f6f8fa;--accent:#185fa5;--code:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.layout{display:flex;max-width:1240px;margin:0 auto;gap:0}
+.toc{width:252px;flex:0 0 252px;position:sticky;top:0;height:100vh;overflow-y:auto;padding:28px 18px 40px 20px;border-right:1px solid var(--border);background:var(--soft)}
+.toc-title{font-size:12px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;margin-bottom:14px;font-weight:600}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc li{margin:2px 0}
+.toc a{display:block;padding:4px 8px;border-radius:6px;color:var(--muted);text-decoration:none;font-size:13px;line-height:1.5}
+.toc a:hover{background:#e9eef4;color:var(--accent)}
+.toc .lv2{font-weight:600;color:var(--fg);margin-top:12px}
+.toc .lv2 a{color:var(--fg);font-size:13.5px}
+.toc .lv3{padding-left:12px}
+.toc a.active{background:#e3edf8;color:var(--accent)}
+.content{flex:1;min-width:0;padding:40px 52px 100px;max-width:940px}
+h1{font-size:28px;font-weight:650;letter-spacing:-.01em;margin:0 0 28px;padding-bottom:18px;border-bottom:2px solid var(--accent)}
+h2{font-size:21px;font-weight:650;margin:44px 0 16px;padding-bottom:9px;border-bottom:1px solid var(--border);scroll-margin-top:20px}
+h3{font-size:17px;font-weight:650;margin:30px 0 12px;scroll-margin-top:20px}
+h4{font-size:15px;font-weight:650;margin:22px 0 8px}
+p{margin:12px 0}
+a{color:var(--accent)}
+hr{border:0;border-top:1px solid var(--border);margin:30px 0}
+code{background:#f0f3f6;color:var(--code);padding:2px 5px;border-radius:4px;font:13px/1.5 "SFMono-Regular",Consolas,"Liberation Mono",monospace}
+pre{background:var(--soft);border:1px solid var(--border);border-radius:8px;padding:16px 18px;overflow-x:auto;margin:16px 0}
+pre code{background:none;color:var(--fg);padding:0;font-size:13px;line-height:1.65}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13.5px}
+.table-wrap{overflow-x:auto}
+th,td{border:1px solid var(--border);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:650;white-space:nowrap}
+tbody tr:nth-child(even){background:#fbfcfd}
+td code{font-size:12.5px;white-space:nowrap}
+blockquote{margin:16px 0;padding:12px 18px;background:#f2f7fc;border-left:3px solid var(--accent);border-radius:0 6px 6px 0;color:#33404d}
+blockquote p{margin:0}
+ul,ol{margin:12px 0;padding-left:26px}
+li{margin:5px 0}
+ul.tasklist{list-style:none;padding-left:4px}
+li.task{display:flex;align-items:flex-start;gap:9px;margin:7px 0}
+li.task input{margin-top:6px;accent-color:var(--accent)}
+strong{font-weight:650}
+.meta{color:var(--muted);font-size:13px}
+@media(max-width:900px){.toc{display:none}.content{padding:24px 20px 60px}}
+@media print{.toc{display:none}.content{max-width:none;padding:0}a{color:inherit;text-decoration:none}}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="toc"><div class="toc-title">目录</div><ul><li class="lv2"><a href="#sec-2">0. 一页结论</a></li><li class="lv3"><a href="#sec-3">能力决策矩阵</a></li><li class="lv3"><a href="#sec-4">推荐路线</a></li><li class="lv2"><a href="#sec-5">1. 概念校准</a></li><li class="lv3"><a href="#sec-6">1.1 TypePHP 是什么</a></li><li class="lv3"><a href="#sec-7">1.2 混合执行三模式</a></li><li class="lv3"><a href="#sec-8">1.3 产物形态（插件）</a></li><li class="lv3"><a href="#sec-9">1.4 五个常见误解</a></li><li class="lv2"><a href="#sec-10">2. 基线：本项目实测</a></li><li class="lv3"><a href="#sec-11">2.1 环境</a></li><li class="lv3"><a href="#sec-12">2.2 代码规模</a></li><li class="lv3"><a href="#sec-13">2.3 关键配置</a></li><li class="lv3"><a href="#sec-14">2.4 现有运行编排</a></li><li class="lv2"><a href="#sec-15">3. 官方能力边界</a></li><li class="lv3"><a href="#sec-16">3.1 硬限制清单（<code>compatible.md</code>）</a></li><li class="lv3"><a href="#sec-17">3.2 协程 / 事件回调的异常边界（官方强制）</a></li><li class="lv3"><a href="#sec-18">3.3 <code>--nano</code> 模式</a></li><li class="lv3"><a href="#sec-19">3.4 官方性能口径</a></li><li class="lv2"><a href="#sec-20">4. 兼容性分析：webman 源码的静态化冲突</a></li><li class="lv3"><a href="#sec-21">4.1 冲突点定位（本地源码行号，实测）</a></li><li class="lv3"><a href="#sec-22">4.2 社区实战总结的五类改造（Tinywan，2026-08）</a></li><li class="lv3"><a href="#sec-23">4.3 插件 Phase 1 明确不承诺</a></li><li class="lv2"><a href="#sec-24">5. 并发模型</a></li><li class="lv3"><a href="#sec-25">5.1 分层：AOT 不负责并发</a></li><li class="lv3"><a href="#sec-26">5.2 多进程（Workerman 默认形态）— ✅ 可用</a></li><li class="lv3"><a href="#sec-27">5.3 Swoole 协程 — 🟡 编译通过，运行未证</a></li><li class="lv3"><a href="#sec-28">5.4 多线程 / C++ 线程 — ❌ 不建议</a></li><li class="lv3"><a href="#sec-29">5.5 并发手段性价比排序</a></li><li class="lv2"><a href="#sec-30">6. 路线与工期</a></li><li class="lv3"><a href="#sec-31">6.1 四条路线</a></li><li class="lv3"><a href="#sec-32">6.2 路线 C 的 WBS</a></li><li class="lv3"><a href="#sec-33">6.3 决定工期的三个变量</a></li><li class="lv3"><a href="#sec-34">6.4 并发对工期的修正</a></li><li class="lv2"><a href="#sec-35">7. 落地实施：A 路线 PoC</a></li><li class="lv3"><a href="#sec-36">7.1 前置条件</a></li><li class="lv3"><a href="#sec-37">7.2 步骤</a></li><li class="lv3"><a href="#sec-38">7.3 产物契约</a></li><li class="lv3"><a href="#sec-39">7.4 启动与检查</a></li><li class="lv3"><a href="#sec-40">7.5 并发基线压测</a></li><li class="lv3"><a href="#sec-41">7.6 排错速查</a></li><li class="lv2"><a href="#sec-42">8. 验证 Gate 清单</a></li><li class="lv3"><a href="#sec-43">G1 构建与启动</a></li><li class="lv3"><a href="#sec-44">G2 多进程与运行时门禁（本项目重点）</a></li><li class="lv3"><a href="#sec-45">G3 业务功能</a></li><li class="lv3"><a href="#sec-46">G4 协程（可选，仅在 G2 全绿后）</a></li><li class="lv3"><a href="#sec-47">G5 并发与长稳</a></li><li class="lv2"><a href="#sec-48">9. 风险登记</a></li><li class="lv2"><a href="#sec-49">10. 决策建议</a></li><li class="lv2"><a href="#sec-50">附录 A 参考资料</a></li><li class="lv2"><a href="#sec-51">附录 B 术语表</a></li><li class="lv2"><a href="#sec-52">附录 C 版本与常量速查</a></li></ul></nav>
+<main class="content"><h1 id="sec-1">Webman × TypePHP 集成完整说明</h1>
+<div class="table-wrap"><table><thead><tr><th>证据等级</th><th>本地实测 / 官方文档 / 社区开源实现 / 推断（文中逐项标注）</th></tr></thead><tbody></tbody></table></div>
+<hr>
+<h2 id="sec-2">0. 一页结论</h2>
+<p><strong>三句话：</strong></p>
+<ol><li><strong>webman 能被 TypePHP 编译成原生二进制并对外提供 HTTP 服务</strong>——已有公开实战与专用构建插件，不需要从零写框架。</li><li><strong>编译不改变并发模型</strong>。高并发来自 Workerman 的多进程 + 事件循环、或 Swoole 协程；AOT 只把请求内的业务函数变成机器码。官方口径：IO 密集提升仅 <strong>1~1.5 倍</strong>，135 倍来自纯 CPU 的递归 Fibonacci。</li><li><strong>能编进去 ≠ 能跑起来</strong>。多进程已验证可跑；协程只到「编译通过」；多线程是实验性第三方适配；注解路由与反射 DI 属于插件明确不承诺的部分。</li></ol>
+<h3 id="sec-3">能力决策矩阵</h3>
+<div class="table-wrap"><table><thead><tr><th>CPU 密集子任务下沉到 C++ 库</th><th>✅ 可以</th><th>官方支持</th><th>TypePHP 基于 C++ ABI，可链 C/C++/Rust/Go 库</th></tr></thead><tbody></tbody></table></div>
+<h3 id="sec-4">推荐路线</h3>
+<blockquote><strong>先做 A 路线 PoC（3~7 人天）</strong>：用现有插件编译当前 <code>webman-2.2.3</code>，在 Docker 产物上验证多 worker 启动与并发基线。PoC 通过后再决定是否投入 B（源码适配）或 C（自研框架）。<strong>不要一上来做协程、注解路由或多线程。</strong></blockquote>
+<hr>
+<h2 id="sec-5">1. 概念校准</h2>
+<h3 id="sec-6">1.1 TypePHP 是什么</h3>
+<p>TypePHP（Swoole 团队，2026-01 开源，前称 Swoole AOT）是一个<strong>把 PHP 源码编译成 C++17、再编成原生机器码的 AOT 编译器</strong>。它不是新语言，也不是新运行时：</p>
+<ul><li>编译器本身完全用 PHP 编写并自举（<code>tpc</code> 由 TypePHP 编译自身源码得到）。</li><li>产物形态三种：<strong>原生可执行 bin</strong>、<strong>PHP 扩展 .so/.dll</strong>、<strong>共享库 lib</strong>。</li><li>输出目标：Linux / Windows / macOS（x64、ARM64）、WASI 0.2、Android/iOS 原生、浏览器 Jco。</li><li>动态 PHP 值、内置函数、反射、对象元数据仍通过 <strong>PHPX</strong> 桥接回 Zend 运行时；<strong>每个二进制都带着 ZendVM</strong>，所以部署需要 <code>libphp</code>。</li></ul>
+<blockquote>同名混淆：<code>typephp-php.github.io</code> 是一个纯 PHP 的 DocBlock 运行时类型检查库，与本文无关。</blockquote>
+<h3 id="sec-7">1.2 混合执行三模式</h3>
+<div class="table-wrap"><table><thead><tr><th>③ ZendVM 解释执行</th><th><code>include</code>/<code>require</code>、<code>eval</code>、动态类定义</th><th>与标准 PHP 相同</th></tr></thead><tbody></tbody></table></div>
+<p><strong>关键推论</strong>：配置文件、视图模板属于模式 ③，不参与编译；把它们放在动态加载层是设计约定，不是缺陷。</p>
+<h3 id="sec-8">1.3 产物形态（插件）</h3>
+<div class="table-wrap"><table><thead><tr><th>全静态单文件</th><th><code>typephp:package --static</code></th><th>约 17 MB ELF 静态链接，零外部依赖，Alpine/BusyBox 可直接跑</th></tr></thead><tbody></tbody></table></div>
+<p>两者都保留 <code>config/</code>、<code>public/</code>、<code>app/view/</code>、<code>runtime/</code> 作为运行时资源目录（可改配置、热生效）。</p>
+<h3 id="sec-9">1.4 五个常见误解</h3>
+<div class="table-wrap"><table><thead><tr><th>「ZTS 包 = 有多线程 API」</th><th>ZTS 只是 Zend 线程安全 ABI；用户态线程来自 <code>Swoole\Thread</code>，且 AOT 下仍属实验</th></tr></thead><tbody></tbody></table></div>
+<hr>
+<h2 id="sec-10">2. 基线：本项目实测</h2>
+<blockquote>以下数据由本机命令实测（2026-11-04），非估算。</blockquote>
+<h3 id="sec-11">2.1 环境</h3>
+<div class="table-wrap"><table><thead><tr><th>监听</th><th><code>8787</code>，<code>start.php</code> → <code>support\App::run()</code></th></tr></thead><tbody></tbody></table></div>
+<blockquote><strong>注意</strong>：TypePHP 官方发布包只有 <strong>ZTS</strong> 构建（PHP 8.4 ZTS / 8.5 ZTS，不提供 NTS 与 32 位 x86）。宿主 PHP 是 NTS，<strong>不满足线程相关编译基线</strong>；但 A 路线在固定 Docker builder 内编译，与宿主 PHP 无关。</blockquote>
+<h3 id="sec-12">2.2 代码规模</h3>
+<div class="table-wrap"><table><thead><tr><th>---</th><th>---:</th><th>---:</th></tr></thead><tbody><tr><td><code>vendor/workerman/workerman</code></td><td>29</td><td>12,187</td></tr><tr><td><code>vendor/workerman/coroutine</code></td><td>—</td><td>5,101</td></tr><tr><td><code>app/</code>（业务）</td><td>—</td><td>11,799</td></tr><tr><td><code>config/</code></td><td>17</td><td>500</td></tr></tbody></table></div>
+<p>框架两层合计 <strong>20,239 行</strong>。这是「从零写同类框架」不能按周计的直接依据。</p>
+<h3 id="sec-13">2.3 关键配置</h3>
+<p><code>config/process.php</code>（本项目已按 webman 2.2 约定注解化改造）：</p>
+<pre><code class="language-php">&#x27;webman&#x27; =&gt; [
+    &#x27;handler&#x27;   =&gt; Http::class,
+    &#x27;listen&#x27;    =&gt; getenv(&#x27;SERVER_LISTEN&#x27;) ?: &#x27;http://0.0.0.0:8787&#x27;,
+    &#x27;count&#x27;     =&gt; (int)(getenv(&#x27;SERVER_COUNT&#x27;) ?: cpu_count() * 4),
+    &#x27;eventLoop&#x27; =&gt; &#x27;&#x27;,   // 空 = 自动选 Select/Event，协程默认关闭
+    ...
+]</code></pre>
+<ul><li><code>count = cpu_count()*4</code> → 默认已是多进程并行。</li><li><code>eventLoop =&gt; ''</code> → 协程默认关闭；要开协程须显式写 <code>Workerman\Events\Swoole::class</code>。</li><li>本地 <code>vendor/workerman/workerman/src/Events/</code> 含 7 个驱动：<code>Ev / Event / EventInterface / Fiber / Select / Swoole / Swow</code>。</li></ul>
+<h3 id="sec-14">2.4 现有运行编排</h3>
+<p>Docker 编排已跑通：<code>cms-webman</code>(8787) / <code>cms-mysql</code>(33060) / <code>cms-redis</code>(63790)；SQL 备份首启自动导入 24 表；Redis 客户端用 <strong>predis</strong>（运行镜像无 ext-redis）；登录验证码答案存 Redis。前端 SCUI 走 <code>/api/admin</code>、<code>X-Token</code>，dev server 9000。</p>
+<hr>
+<h2 id="sec-15">3. 官方能力边界</h2>
+<h3 id="sec-16">3.1 硬限制清单（<code>compatible.md</code>）</h3>
+<p>以下在 TypePHP 静态子集中<strong>不支持</strong>：</p>
+<div class="table-wrap"><table><thead><tr><th><code>strict_types</code></th><th>强制</th></tr></thead><tbody></tbody></table></div>
+<h3 id="sec-17">3.2 协程 / 事件回调的异常边界（官方强制）</h3>
+<p>官方文档 <em>Coroutine Entry Points Must Catch Exceptions</em> 明确：<strong>必须在每个协程入口内部捕获 <code>\Throwable</code></strong>，不能依赖外层 <code>try/catch</code>，异常不得 rethrow 越界。适用于 <code>Coroutine\run()</code>、<code>Coroutine::create()</code>、<code>go()</code>、Server 的 <code>onRequest/onMessage/onTask</code>、Timer/Event/Process 回调。</p>
+<pre><code class="language-php">// 正确
+\Swoole\Coroutine\run(static function (): void {
+    try {
+        runApplication();
+    } catch (\Throwable $e) {
+        error_log((string) $e);
+    }
+});
+
+// 错误：外层 catch 接不住，进程直接
+// terminate called after throwing an instance of &#x27;_zend_object*&#x27;</code></pre>
+<p><strong>对 webman 的含义</strong>：全局 <code>ExceptionHandler</code> 在协程内可能失效，每个入口都要就地兜底，且必须捕 <code>\Throwable</code>（不是 <code>\Exception</code>）。</p>
+<h3 id="sec-18">3.3 <code>--nano</code> 模式</h3>
+<p>明确排除 <code>yield</code> / <code>yield from</code> / Generator / Fiber，同时排除 sockets、DNS、网络客户端与服务端、进程与 <code>fork</code>。<strong>nano 下协程、网络服务、多进程全部不可用</strong>——Web 框架不能用 nano。</p>
+<h3 id="sec-19">3.4 官方性能口径</h3>
+<div class="table-wrap"><table><thead><tr><th>IO 密集 Web 应用</th><th><strong>1~1.5×</strong></th></tr></thead><tbody></tbody></table></div>
+<p>官方 FAQ 与插件作者均提示：<strong>IO 密集型业务收益有限</strong>；AOT 主要赢在分发便利、源码保护、CPU 密集计算。</p>
+<hr>
+<h2 id="sec-20">4. 兼容性分析：webman 源码的静态化冲突</h2>
+<h3 id="sec-21">4.1 冲突点定位（本地源码行号，实测）</h3>
+<div class="table-wrap"><table><thead><tr><th>视图 <code>Raw.php</code></th><th>—</th><th><code>extract()</code> / <code>$$</code></th><th>模板不参与编译</th></tr></thead><tbody></tbody></table></div>
+<blockquote>本项目额外约定：路由全部用注解（<code>#[RouteGroup]</code> / <code>#[Post]</code> / <code>#[Middleware]</code>），<code>config/route.php</code> 只保留 <code>disableDefaultRoute()</code> 与 fallback。<strong>这意味着 §4.1 的注解路由冲突在本项目是主线问题，不是边角。</strong></blockquote>
+<h3 id="sec-22">4.2 社区实战总结的五类改造（Tinywan，2026-08）</h3>
+<div class="table-wrap"><table><thead><tr><th>5</th><th>Raw 视图引擎去掉 <code>extract / $$</code></th><th>静态子集禁止</th></tr></thead><tbody></tbody></table></div>
+<blockquote><strong>本项目已免做第 3 项</strong>：本地 <code>Worker.php:641</code> 已经是 <code>in_array(PHP_SAPI, ['cli', 'micro', 'embed'])</code>，原生放行 embed。</blockquote>
+<h3 id="sec-23">4.3 插件 Phase 1 明确不承诺</h3>
+<p>摘自 <code>TYPEPHP_PLUGIN_PROPOSAL.md</code> 第一阶段契约：</p>
+<blockquote>不保证反射、运行时 <code>require</code>、动态类名或动态路由、未列出的 Composer 包及未列出的 PHP 扩展。</blockquote>
+<p>第一阶段验收标准只有 5 条：固定镜像构建成功、Linux x86_64 启动产物并完成 <strong>HTTP 冒烟</strong> + 正常停止、检查 <code>dist/</code> 与 manifest 可追溯、覆盖配置/路径/镜像/输出保护边界、Pest 测试。<strong>没有多 worker、并发、压测、长稳、协程任何一项。</strong></p>
+<p>第二阶段路线（依赖审计、兼容预检、扩展矩阵、ARM64、增量缓存）也<strong>没有列协程或并发验证</strong>。</p>
+<hr>
+<h2 id="sec-24">5. 并发模型</h2>
+<h3 id="sec-25">5.1 分层：AOT 不负责并发</h3>
+<pre><code>并发调度层   事件循环 · pcntl_fork 多进程 · 协程调度     ← 并发能力来源（Workerman / Swoole）
+    ↓
+请求处理层   路由 · 中间件 · 控制器 · 业务逻辑           ← AOT 唯一改动（变机器码）
+    ↓
+I/O 层       MySQL · Redis · curl — PHPX + Zend hook    ← 真正的瓶颈</code></pre>
+<p><strong>结论：并发上限不变，单次请求 CPU 开销下降。</strong> 想提高并发，改的是上层和 I/O 层，不是编译。</p>
+<h3 id="sec-26">5.2 多进程（Workerman 默认形态）— ✅ 可用</h3>
+<p><strong>启动链路</strong>（<code>Worker::runAll()</code>，<code>Worker.php:605-627</code>）：</p>
+<pre><code>checkSapiEnv → init → parseCommand → initWorkers → installSignal
+→ saveMasterPid → displayUI → forkWorkers → monitorWorkers</code></pre>
+<p><code>forkWorkersForLinux()</code>（<code>:1584</code>）用 <code>pcntl_fork()</code> 按 <code>$worker-&gt;count</code> 起子进程，每个子进程独立进入事件循环。</p>
+<p><strong>四个硬门禁（实测行号）</strong>：</p>
+<div class="table-wrap"><table><thead><tr><th>fork 后状态</th><th>推断</th><th>AOT 编译代码是机器码 + 静态只读数据，COW 无写共享问题，也不涉及 opcache SHM 重映射；但 PHPX 全局 registry / libphp 持有的 fd 是否需子进程重建，<strong>待验证</strong></th></tr></thead><tbody></tbody></table></div>
+<p><strong>产物侧</strong>：<code>dist/php.ini</code> 与 <code>dist/ext/</code> 必须带 pcntl/posix 且不禁用上述函数，否则 <code>./start.sh start</code> 直接退出。这是最易踩、但完全可控的一项。</p>
+<p><strong>已验证 vs 未验证</strong>：</p>
+<ul><li>✅ 已验证：产物能启动、<code>start.sh status/stop/restart</code> 可用、4 个 HTTP 接口（首页 / JSON / 视图 / 404）冒烟通过。</li><li>❓ 未验证：<code>count = cpu_count()*4</code> 的多 worker 启动、并发压测、长稳内存、多实例下的 Redis/DB 连接隔离。</li></ul>
+<h3 id="sec-27">5.3 Swoole 协程 — 🟡 编译通过，运行未证</h3>
+<p><strong>四层门禁</strong>：</p>
+<div class="table-wrap"><table><thead><tr><th>L3 生产可用</th><th>❌</th><th>PDO/Redis/curl 的 <code>Runtime::enableCoroutine()</code> hook、连接池、<code>support\Context</code> 隔离、并发压测、长稳</th><th>1~2 个月</th></tr></thead><tbody></tbody></table></div>
+<p><strong>两个结构性障碍</strong>：</p>
+<ol><li><code>vendor/workerman/coroutine</code>（5,101 行）有 Swoole / Swow / Fiber 三套驱动，<code>Barrier.php:42-45</code> 在<strong>运行时</strong>按 <code>Worker::$eventLoopClass</code> 选驱动 → 属动态类名，与静态子集冲突。需在编译期固定 Swoole 驱动并生成专用 AOT 源。</li><li>AOT 函数跑在 C++ 原生栈，Swoole 协程切换的是 C 栈 + Zend VM 栈；跨 <code>Timer::sleep()</code> / IO 让出点需 PHPX 保存恢复各协程的 lexical/fake scope。第三方线程适配里出现 <code>swoole.enable_fiber_mock=On</code> 这类专门开关，不是配置一下就有的。</li></ol>
+<blockquote><strong>Fiber 驱动更别选</strong>：TypePHP 用自实现的 <code>FiberGenerator</code>，与 Zend Fiber 不是一回事。</blockquote>
+<p><strong>两种「Swoole」必须区分</strong>：</p>
+<div class="table-wrap"><table><thead><tr><th>直接起 <code>Swoole\Http\Server</code></th><th>Swoole 自管 master/manager/worker，<strong>禁用 <code>pcntl_*</code></strong>（与 signalfd 冲突）</th><th>❌ 与 Workerman fork 模型冲突，等于换掉网络层</th></tr></thead><tbody></tbody></table></div>
+<h3 id="sec-28">5.4 多线程 / C++ 线程 — ❌ 不建议</h3>
+<p><strong>裸 <code>std::thread</code> 不能执行 AOT 编译的 PHP 函数</strong>：Zend 的 EG/CG、VM stack、对象存储、GC 按 TSRM 请求绑定，裸线程没有 TSRM 资源与激活的 request，直接调编译函数会崩溃。官方 <code>compatible.md</code> 只承诺协程与事件回调入口，<strong>没有 ZTS / 原生线程 / 任意线程进入编译代码</strong>的条款——这是未承诺，不是允许。</p>
+<p><strong>唯一公开实现</strong>：<code>zoujingli/typeapp</code> 的 compiled-business-threads，实验性，门槛如下：</p>
+<div class="table-wrap"><table><thead><tr><th>状态</th><th>Windows 完整线程生命周期未验收；验证是 11 线程 / 8 次重建看 FD、OS 线程、RSS 不累积</th></tr></thead><tbody></tbody></table></div>
+<p>文档自承：「增加线程<strong>不能复制部署总连接额度</strong>」「这<strong>不是端到端吞吐或延迟结论</strong>……不据此宣称性能提升」。</p>
+<p><strong>C++ 多线程唯一正当用法</strong>：把 CPU 密集子任务（图像、加密、报表聚合）写成 C++ 库，库内 <code>std::thread</code> 并行，PHP 侧只传纯数据取结果，线程内绝不碰 PHPX/Zend 对象。TypePHP 基于 C++ ABI，可直接链接 C/C++/Rust/Go 的 <code>.so</code>/<code>.a</code>。<strong>这是写原生扩展，不是让 webman 多线程。</strong></p>
+<h3 id="sec-29">5.5 并发手段性价比排序</h3>
+<div class="table-wrap"><table><thead><tr><th>4</th><th>编译后业务线程</th><th>锁三库版本 + 上游补丁 + 三平台验收</th><th>2~3 个月高风险，<strong>不提高吞吐，建议砍掉</strong></th></tr></thead><tbody></tbody></table></div>
+<hr>
+<h2 id="sec-30">6. 路线与工期</h2>
+<h3 id="sec-31">6.1 四条路线</h3>
+<div class="table-wrap"><table><thead><tr><th><strong>D</strong> 连事件循环 / 多进程 / 协议栈一起自研</th><th>约 20k 行</th><th>180~260</th><th>9~12 个月</th><th>很高</th></tr></thead><tbody></tbody></table></div>
+<p>MVP 切片（C 的前三阶段 + 极简路由）：<strong>20~30 人天 / 4~6 周</strong>，能跑 JSON API。2~3 人并行可把 C 压到 2.5~3.5 个月，但构建链与兼容验证难以并行。</p>
+<h3 id="sec-32">6.2 路线 C 的 WBS</h3>
+<div class="table-wrap"><table><thead><tr><th></th><th><strong>合计</strong></th><th></th><th><strong>87~129</strong></th><th>≈ 4.5~6 个月</th></tr></thead><tbody></tbody></table></div>
+<h3 id="sec-33">6.3 决定工期的三个变量</h3>
+<ol><li><strong>是否复用 Workerman 网络层</strong>（最大变量）：自研事件循环 / 多进程 / TCP·HTTP·WS 协议栈（12,187 行）直接 +3~6 个月。</li><li><strong>是否保留注解路由 + 反射 DI</strong>：保留需编译期代码生成（+2~4 周）；改显式注册省 3~4 周，但就不像 webman 了。</li><li><strong>目标平台数</strong>：Linux portable-dir 是基线；Windows embed SAPI、macOS、全静态单文件各 +1~2 周。</li></ol>
+<h3 id="sec-34">6.4 并发对工期的修正</h3>
+<div class="table-wrap"><table><thead><tr><th>多线程</th><th><strong>+2~3 个月且高风险</strong>，建议从路线 C 砍掉</th></tr></thead><tbody></tbody></table></div>
+<hr>
+<h2 id="sec-35">7. 落地实施：A 路线 PoC</h2>
+<blockquote>以下命令来自 <code>tinywan/webman-typephp</code> README（v0.9.4）；执行前请确认宿主机 Docker daemon 可用。</blockquote>
+<h3 id="sec-36">7.1 前置条件</h3>
+<div class="table-wrap"><table><thead><tr><th>目标机</th><th>Linux x86_64 / glibc 2.31+（动态形态）；或任意 Linux x86_64（静态形态）</th></tr></thead><tbody><tr><td>项目</td><td>Webman 2.x；<strong>建议先切到显式注册路由的最小 fixture</strong>，避开注解反射</td></tr></tbody></table></div>
+<h3 id="sec-37">7.2 步骤</h3>
+<pre><code class="language-bash">cd webman-2.2.3
+
+# 1 安装（仅开发依赖）
+composer require tinywan/webman-typephp --dev
+
+# 2 环境体检：PHP 版本 / Docker CLI / daemon
+php webman typephp:doctor
+
+# 3 编译打包（默认输出 dist/）
+php webman typephp:package
+
+# 常用变体
+php webman typephp:package --force          # dist 已存在时覆盖
+php webman typephp:package --refresh-main  # 用最新官方 stub 重置 main.php（旧文件备份 .bak）
+php webman typephp:package --static        # 全静态单二进制
+php webman typephp:package --image=...     # 指定已验证镜像
+php webman typephp:init-ci                 # 生成 GitHub Actions 工作流</code></pre>
+<p>插件配置位于 <code>config/plugin/tinywan/typephp/app.php</code>：</p>
+<pre><code class="language-php">return [
+    &#x27;enable&#x27; =&gt; true,
+    &#x27;docker&#x27; =&gt; [
+        &#x27;enabled&#x27;      =&gt; true,
+        &#x27;image&#x27;        =&gt; &#x27;tinywan/typephp-webman-builder:v0.9.4&#x27;,
+        &#x27;static_image&#x27; =&gt; &#x27;tinywan/typephp-webman-builder-static:v0.9.4&#x27;,
+    ],
+    &#x27;build&#x27; =&gt; [
+        &#x27;output_name&#x27; =&gt; &#x27;webman-server&#x27;,
+        &#x27;dist_dir&#x27;    =&gt; &#x27;dist&#x27;,
+        &#x27;clean_build&#x27; =&gt; true,
+    ],
+];</code></pre>
+<h3 id="sec-38">7.3 产物契约</h3>
+<p>动态便携目录（<code>typephp:package</code>）：</p>
+<pre><code>dist/
+├── webman-server.bin      # TypePHP 生成的 ELF 原生可执行文件
+├── webman-server          # 包装脚本：设置 LD_LIBRARY_PATH / PHPRC
+├── start.sh               # Workerman 标准启停脚本
+├── libphp.so / libphpx.so
+├── php.ini                # 自包含运行时配置
+├── ext/                   # 随包 PHP 扩展 (.so)
+├── lib/                   # ldd 收集的系统依赖库
+├── build-manifest.json    # 输入、镜像、时间等构建元数据
+├── config/  public/  app/view/  app/functions.php
+└── runtime/               # logs, views</code></pre>
+<p>静态单文件（<code>--static</code>）去掉 <code>lib/</code>、<code>ext/</code>、<code>php.ini</code>、<code>libphp.so</code>，只留约 17 MB 的 <code>webman-server</code>。</p>
+<h3 id="sec-39">7.4 启动与检查</h3>
+<pre><code class="language-bash">cd dist
+./start.sh start          # 前台
+./start.sh start -d       # 守护进程
+./start.sh status         # ← 重点看 workers 数是否等于 SERVER_COUNT
+./start.sh stop / restart
+# 或
+./webman-server start</code></pre>
+<p><code>start.sh</code> 会自动指定 <code>PHPRC</code> 加载随包 <code>php.ini</code>，并把 <code>lib/</code> 加入动态库搜索路径。</p>
+<h3 id="sec-40">7.5 并发基线压测</h3>
+<pre><code class="language-bash"># 编译版
+SERVER_COUNT=&lt;cpu*4&gt; ./start.sh start -d
+wrk -t8 -c200 -d30s http://127.0.0.1:8787/&lt;某个 JSON 接口&gt;
+
+# 对照组：未编译的原生 webman（同一台机器、同一 DB/Redis）
+php start.php start -d
+wrk -t8 -c200 -d30s http://127.0.0.1:8787/&lt;同一个接口&gt;</code></pre>
+<p>记录 <strong>QPS / P99 / RSS / CPU</strong>，对比后才有资格判断「编译值不值」。官方口径预期 IO 密集只有 1~1.5 倍。</p>
+<h3 id="sec-41">7.6 排错速查</h3>
+<div class="table-wrap"><table><thead><tr><th>启动后无子进程</th><th><code>disable_functions</code> 禁了 <code>pcntl_fork</code> 等</th><th>清理 <code>php.ini</code> 的 <code>disable_functions</code></th></tr></thead><tbody><tr><td>注解路由 404</td><td>反射/注解未被编译</td><td>改显式注册路由，或做编译期路由表生成</td></tr><tr><td>协程内异常导致进程退出</td><td>未就地捕 <code>\Throwable</code></td><td>按 §3.2 在每个协程入口加异常边界</td></tr><tr><td><code>SAFE_DELETE_BULK_CONFIRM_REQUIRED</code></td><td>本机 shell 注入的删除守卫 shim</td><td>长驻 node 进程用 <code>NODE_OPTIONS=</code> 清掉，或在沙箱外执行</td></tr></tbody></table></div>
+<hr>
+<h2 id="sec-42">8. 验证 Gate 清单</h2>
+<blockquote>建议按顺序执行；未通过前一项不要进入下一项。</blockquote>
+<h3 id="sec-43">G1 构建与启动</h3>
+<ul class="tasklist"><li class="task"><input type="checkbox" disabled><span><code>typephp:doctor</code> 全绿</span></li><li class="task"><input type="checkbox" disabled><span><code>typephp:package</code> 成功，<code>build-manifest.json</code> 记录了镜像与工具链版本</span></li><li class="task"><input type="checkbox" disabled><span><code>dist/</code> 含 <code>webman-server.bin</code>、<code>libphp.so</code>、<code>libphpx.so</code>、<code>php.ini</code>、<code>ext/</code>、<code>lib/</code></span></li><li class="task"><input type="checkbox" disabled><span><code>./start.sh start -d</code> 成功，<code>./start.sh status</code> 显示进程</span></li><li class="task"><input type="checkbox" disabled><span><code>./start.sh stop</code> 能干净停止</span></li></ul>
+<h3 id="sec-44">G2 多进程与运行时门禁（本项目重点）</h3>
+<ul class="tasklist"><li class="task"><input type="checkbox" disabled><span><code>dist/ext/</code> 含 <code>pcntl.so</code>、<code>posix.so</code>，<code>php.ini</code> 已启用</span></li><li class="task"><input type="checkbox" disabled><span><code>disable_functions</code> 未禁 <code>pcntl_fork</code> / <code>pcntl_signal</code> / <code>stream_socket_*</code> / <code>posix_*</code></span></li><li class="task"><input type="checkbox" disabled><span><code>SERVER_COUNT=&lt;cpu*4&gt;</code> 启动，<code>status</code> 中 workers 数吻合</span></li><li class="task"><input type="checkbox" disabled><span>各 worker 独立持有 Redis / DB 连接，无串号</span></li><li class="task"><input type="checkbox" disabled><span>杀掉一个 worker 后 master 能自动拉起</span></li></ul>
+<h3 id="sec-45">G3 业务功能</h3>
+<ul class="tasklist"><li class="task"><input type="checkbox" disabled><span>首页 / JSON 接口 / 视图 / 404 四个冒烟</span></li><li class="task"><input type="checkbox" disabled><span>登录（图形验证码 → Redis key 校验）链路通过</span></li><li class="task"><input type="checkbox" disabled><span><code>/api/admin</code> 菜单接口返回带 <code>meta</code> 的节点（SCUI 前端契约）</span></li><li class="task"><input type="checkbox" disabled><span>数据库 CRUD、Redis 读写正常</span></li><li class="task"><input type="checkbox" disabled><span>修改 <code>dist/config/</code> 后配置热生效</span></li></ul>
+<h3 id="sec-46">G4 协程（可选，仅在 G2 全绿后）</h3>
+<ol><li><code>dist/ext/swoole.so</code> 存在且可加载，版本 ≥ 5.0</li><li>启动日志 <code>Event-Loop</code> 显示 <code>Workerman\Events\Swoole</code>（不是 Select/Event）</li><li>单个 <code>go()</code> + <code>Timer::sleep(0.1)</code> 执行顺序正确</li><li>两个并发请求的 <code>support\Context</code> 不串号</li><li>协程内抛异常，进程不出现 <code>terminate called after throwing...</code></li><li>PDO / Redis 在 <code>Runtime::enableCoroutine()</code> hook 下不报 <code>Socket already been bound to another coroutine</code></li><li>并发压测 + 长稳无内存增长</li></ol>
+<h3 id="sec-47">G5 并发与长稳</h3>
+<ul class="tasklist"><li class="task"><input type="checkbox" disabled><span><code>wrk</code> 编译版 vs 未编译版 QPS / P99 / RSS 对比表</span></li><li class="task"><input type="checkbox" disabled><span>30 分钟长稳：RSS 无持续增长、无 fd 泄漏</span></li><li class="task"><input type="checkbox" disabled><span>与原生 webman 的功能回归对比无差异</span></li></ul>
+<hr>
+<h2 id="sec-48">9. 风险登记</h2>
+<div class="table-wrap"><table><thead><tr><th>R8</th><th>GPL-3.0 许可（TypePHP 编译器）</th><th>待评估</th><th>法务确认编译产物的许可影响</th></tr></thead><tbody></tbody></table></div>
+<hr>
+<h2 id="sec-49">10. 决策建议</h2>
+<ol><li><strong>本周执行 §7 的 A 路线 PoC</strong>，用真实构建结果校准 §6 的工期估算，重点跑 G2（多进程门禁）。</li><li><strong>代码侧先做减法</strong>：显式注册路由、避开注解反射与动态类名、视图与配置留在动态层。这是编译版唯一稳的形态。</li><li><strong>协程暂缓</strong>：插件路线图未覆盖，且只有在压测证明 CPU 是瓶颈时才值得投入。</li><li><strong>多线程从路线图中砍掉</strong>：实验性、高风险、不提高吞吐。</li><li>若目标是<strong>单二进制分发 / 源码保护</strong>，A 路线已够；若目标是<strong>性能</strong>，先压测，大概率结论是「不值得为 IO 密集业务做 AOT」。</li><li>若最终走 C（自研框架），按 4~6 周交付 MVP JSON API，别一开始做注解路由与视图。</li></ol>
+<hr>
+<h2 id="sec-50">附录 A 参考资料</h2>
+<div class="table-wrap"><table><thead><tr><th>腾讯云开发者社区《解码 TypePHP 04·编译原理》</th><th>混合执行三模式</th></tr></thead><tbody><tr><td>本地 <code>webman-2.2.3/vendor/workerman</code> 源码</td><td>行号、代码量、SAPI / fork / 事件循环驱动实测</td></tr></tbody></table></div>
+<h2 id="sec-51">附录 B 术语表</h2>
+<div class="table-wrap"><table><thead><tr><th>TSRM</th><th>Zend 线程安全资源管理器，ZTS 下每线程独立 VM 状态</th></tr></thead><tbody><tr><td>embed SAPI</td><td>把 PHP 嵌入原生可执行程序的 SAPI；编译产物以它运行</td></tr><tr><td>portable-dir</td><td>动态便携目录产物，二进制 + <code>libphp.so</code> + 扩展 + 资源</td></tr><tr><td>FiberGenerator</td><td>TypePHP 自实现的生成器，非 Zend <code>Generator</code></td></tr><tr><td>nullable-static AOT source</td><td>插件为绕过静态限制，把静态属性可空化后生成的 AOT 源</td></tr><tr><td>Gate</td><td>本文 §8 的可勾选验收项</td></tr></tbody></table></div>
+<h2 id="sec-52">附录 C 版本与常量速查</h2>
+<div class="table-wrap"><table><thead><tr><th>默认进程数</th><th><code>cpu_count() * 4</code>（<code>SERVER_COUNT</code> 可覆盖）</th></tr></thead><tbody></tbody></table></div></main>
+</div>
+<script>
+var links=[].slice.call(document.querySelectorAll('.toc a'));
+var targets=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+function mark(){var y=window.scrollY+120,idx=0;targets.forEach(function(t,k){if(t&&t.offsetTop<=y)idx=k});links.forEach(function(a,k){a.classList.toggle('active',k===idx)})}
+window.addEventListener('scroll',mark,{passive:true});mark();
+</script>
+</body>
+</html>
