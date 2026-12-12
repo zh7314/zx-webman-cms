@@ -6,8 +6,8 @@
 			</div>
 			<div class="right-panel">
 				<div class="right-panel-search">
-					<el-input v-model="search.name" placeholder="登录名" clearable></el-input>
-					<el-input v-model="search.real_name" placeholder="真实姓名" clearable></el-input>
+					<el-input v-model="search.title" placeholder="标题" clearable></el-input>
+					<el-input v-model="search.keyword" placeholder="关键词" clearable></el-input>
 					<el-button type="primary" icon="el-icon-search" @click="upsearch">搜索</el-button>
 				</div>
 			</div>

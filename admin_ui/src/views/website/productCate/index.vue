@@ -64,7 +64,7 @@ export default {
 				add: false,
 				save: false
 			},
-			apiObj: this.$API.website.newsCate.getTree,
+			apiObj: this.$API.website.productCate.getTree,
 			selection: [],
 			search: {}
 		}
@@ -87,7 +87,7 @@ export default {
 		//删除
 		async del(row) {
 			var reqData = {id: row.id}
-			var res = await this.$API.website.newsCate.delete.post(reqData);
+			var res = await this.$API.website.productCate.delete.post(reqData);
 			if (res.code == 200) {
 				this.$refs.table.refresh()
 				this.$message.success("删除成功")

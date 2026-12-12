@@ -135,7 +135,7 @@ export default {
 		//删除
 		async del(row) {
 			var reqData = {id: row.id}
-			var res = await this.$API.website.news.delete.post(reqData)
+			var res = await this.$API.website.video.delete.post(reqData)
 
 			if (res.code == 200) {
 				this.$refs.table.refresh()

@@ -125,7 +125,7 @@ export default {
 		},
 		//加载树数据
 		async getDownloadCate() {
-			var res = await this.$API.website.newsCate.getTree.get();
+			var res = await this.$API.website.productCate.getTree.get();
 			this.options = res.data ?? [];
 			this.options.unshift(this.topOptions)
 		},
@@ -134,7 +134,7 @@ export default {
 			this.$refs.dialogForm.validate(async (valid) => {
 				if (valid) {
 					this.isSaveing = true;
-					var res = await this.$API.website.newsCate.save.post(this.form);
+					var res = await this.$API.website.productCate.save.post(this.form);
 					this.isSaveing = false;
 					if (res.code == 200) {
 						this.$emit('success', this.form)
